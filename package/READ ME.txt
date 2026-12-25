@@ -1,6 +1,7 @@
 PIXOO FACES
 Pictures, GIFs and live info for the Divoom Pixoo 64.
 Help and new versions: https://github.com/DaOrangeeee/pixoo-faces
+Questions and ideas:   https://discord.gg/GNHTNJZ9vy
 
 START IT
 1. If you are looking at this inside a zip file, close it, right-click the

@@ -172,6 +172,7 @@ namespace PixooFaces
             Get<Button>("UpdateNews").Click += delegate { OpenPath(Updater.ProjectPage + "/releases/latest"); };
             Get<Button>("UpdateLater").Click += delegate { Get<Border>("UpdateBox").Visibility = Visibility.Collapsed; };
             Get<Button>("Star").Click += delegate { OpenPath(Updater.ProjectPage); }; Get<Button>("StepStar").Click += delegate { OpenPath(Updater.ProjectPage); };
+            Get<Button>("OpenDiscord").Click += delegate { OpenPath("https://discord.gg/GNHTNJZ9vy"); };
             Get<Button>("OpenProject").Click += delegate { OpenPath(Updater.ProjectPage); };
             daily = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Program.UpdateServer != null ? 1 : 3) };
             daily.Tick += delegate { daily.Interval = TimeSpan.FromHours(24); if (c.Settings.CheckForUpdates) LookForUpdate(false); };

@@ -6,7 +6,7 @@
 
 **Live scores, chats, clocks and your own pixel art on a Divoom Pixoo 64.**<br>A free Windows app. No ads, and no account needed.
 
-[![Latest version](https://img.shields.io/github/v/release/DaOrangeeee/pixoo-faces?label=version&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/releases/latest) [![Stars](https://img.shields.io/github/stars/DaOrangeeee/pixoo-faces?label=stars&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/stargazers) [![License: MIT](https://img.shields.io/badge/license-MIT-ffc03a)](LICENSE)
+[![Latest version](https://img.shields.io/github/v/release/DaOrangeeee/pixoo-faces?label=version&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/releases/latest) [![Stars](https://img.shields.io/github/stars/DaOrangeeee/pixoo-faces?label=stars&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/stargazers) [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/GNHTNJZ9vy) [![License: MIT](https://img.shields.io/badge/license-MIT-ffc03a)](LICENSE)
 
 </div>
 
@@ -16,7 +16,7 @@
 
 Don't have a Pixoo 64 yet? [See it on Amazon](https://www.amazon.com/dp/B09H3YWPCH).
 
-[How it works](#how-it-works) · [Install](#install) · [Get faces](#get-faces) · [Set up a live face](#set-up-a-live-face) · [Make your own](#make-your-own) · [Share it](#share-your-faces) · [Everyday use](#everyday-use) · [Help](#something-not-working)
+[How it works](#how-it-works) · [Install](#install) · [Get faces](#get-faces) · [Set up a live face](#set-up-a-live-face) · [Make your own](#make-your-own) · [Share it](#share-your-faces) · [Everyday use](#everyday-use) · [Help](#something-not-working) · [Discord](https://discord.gg/GNHTNJZ9vy)
 
 ## How it works
 
@@ -156,7 +156,7 @@ Windows warns about apps without a paid certificate, and this one is free. The c
 - **Gallery:** a person looks at every face and its script before it is added, and the app checks each download against its fingerprint.
 - **Check it yourself:** drop the zip on [virustotal.com](https://www.virustotal.com/gui/home/upload), which asks about 70 virus scanners. New free apps sometimes get a false alarm from one or two of them.
 
-**Something else?** [Ask or report it here.](https://github.com/DaOrangeeee/pixoo-faces/issues)
+**Something else, or an idea?** [Join the Discord](https://discord.gg/GNHTNJZ9vy) to ask questions and suggest new faces, or [report it here](https://github.com/DaOrangeeee/pixoo-faces/issues).
 
 **Everything working?** If you like Pixoo Faces, give it a ⭐ with the **Star** button at the top of this page. It helps other Pixoo owners find it.
 
