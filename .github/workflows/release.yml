@@ -66,3 +66,10 @@ jobs:
           [IO.File]::WriteAllText("$pwd\notes.md", $notes, (New-Object Text.UTF8Encoding $false))
           gh release create $env:TAG PixooFaces.zip --title "Pixoo Faces $v" --notes-file notes.md
           if ($LASTEXITCODE) { throw 'release failed' }
+  announce:
+    needs: release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/announce.yml
+    secrets:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

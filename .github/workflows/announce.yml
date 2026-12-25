@@ -1,0 +1,19 @@
+# Posts the newest version in the Discord server. Runs after each release, or by hand.
+name: Announce in Discord
+on:
+  workflow_call:
+    secrets:
+      DISCORD_WEBHOOK:
+        required: false
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 tools/announce.py
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

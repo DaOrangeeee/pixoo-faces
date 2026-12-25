@@ -53,4 +53,4 @@ Commit and push `gallery` afterwards. That is all it takes; the app reads it fro
 
 ## Publish a version
 
-Change `VERSION` and `CHANGELOG.md`, push, then push a tag with the same number, such as `v1.2.0`. GitHub tests it, builds it and makes the release.
+Change `VERSION` and `CHANGELOG.md`, push, then push a tag with the same number, such as `v1.2.0`. GitHub tests it, builds it and makes the release. Then it posts the news in the Discord server, if the project has a `DISCORD_WEBHOOK` secret.
