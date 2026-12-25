@@ -10,6 +10,8 @@
 
 ### [Download for Windows](https://github.com/DaOrangeeee/pixoo-faces/releases/latest/download/PixooFaces.zip)
 
+Don't have a Pixoo 64 yet? [See it on Amazon](https://www.amazon.com/dp/B09H3YWPCH).
+
 [How it works](#how-it-works) · [Install](#install) · [Get faces](#get-faces) · [Set up a live face](#set-up-a-live-face) · [Make your own](#make-your-own) · [Share it](#share-your-faces) · [Everyday use](#everyday-use) · [Help](#something-not-working)
 
 ## How it works
@@ -35,7 +37,7 @@ What that means for you:
 
 ## Install
 
-**You need** a PC with Windows 10 or 11, and a Pixoo 64 that already works with the Divoom phone app. Both must be on the same Wi-Fi.
+**You need** a PC with Windows 10 or 11, and a [Pixoo 64](https://www.amazon.com/dp/B09H3YWPCH) that already works with the Divoom phone app. Both must be on the same Wi-Fi.
 
 1. **[Download PixooFaces.zip](https://github.com/DaOrangeeee/pixoo-faces/releases/latest/download/PixooFaces.zip).**
 2. Right-click the file and choose **Extract All**. Pick a place where it can stay, like Documents.
