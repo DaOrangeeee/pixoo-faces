@@ -21,7 +21,8 @@ def message(release):
     if len(text) > 3500:
         text = text[:3500].rsplit('\n', 1)[0] + '\n...'
     return {
-        'username': 'Pixoo Faces', 'avatar_url': RAW + 'icon.png', 'allowed_mentions': {'parse': []},
+        # its name and picture are the ones set in Discord
+        'allowed_mentions': {'parse': []},
         'embeds': [
             {'color': 0xFFC03A, 'image': {'url': RAW + 'news.png'}},
             {'color': 0xFFC03A, 'title': f"{release['name']} is out \U0001F389", 'url': release['html_url'], 'description': text,
