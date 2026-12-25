@@ -66,6 +66,12 @@ For larger examples with live data, look in [faces](../faces).
 
 `type` is `text`, `choice`, `number` or `switch`. The script gets each one as an environment variable: `FACE_SET_CITY`, `FACE_SET_UNITS`. A switch is `1` or `0`. A long list of options can sit in its own file: `"options": "teams.json"`.
 
+An option can also have a picture from the face's folder. **Set up** then shows the choices as pictures, which suits different looks of a face:
+
+```json
+{ "value": "flip", "label": "Flip cards", "picture": "styles/flip.png" }
+```
+
 ## Alerts: pop up over any face
 
 For messages, scores or reminders:

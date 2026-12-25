@@ -267,6 +267,7 @@ namespace PixooFaces
                 }, out wrong);
                 if (f.Problem != null) return;
                 if (wrong != null) { f.Problem = wrong; return; }
+                foreach (var o in list.SelectMany(s => s.Options)) o.Picture = PictureOf(dir, o.Picture);
                 f.Settings = list;
             }
             if (j.TryGetValue("alertSeconds", out seconds) && seconds != null)
@@ -290,6 +291,21 @@ namespace PixooFaces
                 f.Keys = list.Cast<string>().Distinct().ToList();
             }
             f.Script = f.scriptFile;
+        }
+
+        /// <summary>A choice's picture as a full path. Anything but a picture in the face's own folder is left out.</summary>
+        static string PictureOf(string folder, string file)
+        {
+            if (string.IsNullOrEmpty(file)) return null;
+            try
+            {
+                string full = Path.GetFullPath(Path.Combine(folder, file));
+                return new[] { ".png", ".gif", ".jpg", ".jpeg", ".bmp" }.Contains(Path.GetExtension(full).ToLowerInvariant()) && File.Exists(full) && IsInside(folder, full) ? full : null;
+            }
+            catch (ArgumentException) { return null; }
+            catch (NotSupportedException) { return null; }
+            catch (IOException) { return null; }
+            catch (UnauthorizedAccessException) { return null; }
         }
 
         static bool Text(Dictionary<string, object> j, string key, Face f, out string value)

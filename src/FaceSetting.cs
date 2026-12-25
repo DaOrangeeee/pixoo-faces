@@ -8,7 +8,8 @@ using System.Web.Script.Serialization;
 
 namespace PixooFaces
 {
-    public sealed class FaceOption { public string Value, Label; public override string ToString() { return Label; } }
+    /// <summary>Picture shows what the choice looks like. In face.json it is a file in the face's folder; FaceStore makes it a full path, or null.</summary>
+    public sealed class FaceOption { public string Value, Label, Picture; public override string ToString() { return Label; } }
 
     /// <summary>One thing a person can choose for a face, such as a team or a city. Described in face.json.</summary>
     public sealed class FaceSetting
@@ -56,7 +57,7 @@ namespace PixooFaces
                     if (many != null) foreach (var one in many)
                     {
                         var e = one as Dictionary<string, object>;
-                        if (e != null && Str(e, "value") != null) s.Options.Add(new FaceOption { Value = Str(e, "value"), Label = Str(e, "label") ?? Str(e, "value") });
+                        if (e != null && Str(e, "value") != null) s.Options.Add(new FaceOption { Value = Str(e, "value"), Label = Str(e, "label") ?? Str(e, "value"), Picture = Str(e, "picture") });
                     }
                     if (s.Options.Count == 0 || s.Options.Count > 2000) { problem = "The setting " + s.Name + " needs a list of options, each with a \"value\" and a \"label\"."; return null; }
                 }

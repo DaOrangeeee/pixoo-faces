@@ -36,8 +36,9 @@ foreach ($f in $All) {
         $wrong = $null; [void][Management.Automation.Language.Parser]::ParseInput($text, [ref]$null, [ref]$wrong); if ($wrong) { throw "$($file.Name): $($wrong[0].Message) (line $($wrong[0].Extent.StartLineNumber))" }
         [IO.File]::WriteAllText((Join-Path $out $file.Name), $text, $Plain)
     }
+    if (Test-Path "$from\styles") { New-Item -ItemType Directory -Force "$out\styles" | Out-Null; Copy-Item "$from\styles\*.png" "$out\styles" -Force }
     # everything face.json names must be there
     $j = Get-Content -Raw (Join-Path $out 'face.json') | ConvertFrom-Json
-    foreach ($n in @($j.script, $j.preview, $j.guide) + @($j.settings | ForEach-Object { $_.options } | Where-Object { $_ -is [string] })) { if ($n -and -not (Test-Path (Join-Path $out $n))) { Write-Warning "$f has no $n" } }
+    foreach ($n in @($j.script, $j.preview, $j.guide) + @($j.settings | ForEach-Object { $_.options } | Where-Object { $_ -is [string] }) + @($j.settings | ForEach-Object { $_.options } | ForEach-Object { $_.picture })) { if ($n -and -not (Test-Path (Join-Path $out $n))) { Write-Warning "$f has no $n" } }
 }
 Write-Output "$($All.Count) faces in $To"

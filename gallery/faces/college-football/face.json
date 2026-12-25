@@ -1,9 +1,9 @@
 {
     "name":  "College football",
-    "description":  "Live scores of today\u0027s games, or one team: its last or live game, record, ranking and next games.",
+    "description":  "Live scores of today\u0027s games, or one team: its last or live game, record, ranking and next games. Four styles.",
     "category":  "Sports",
     "script":  "college-football.ps1",
-    "preview":  "preview.png",
+    "preview":  "preview.gif",
     "alertSeconds":  8,
     "settings":  [
                      {
@@ -13,6 +13,35 @@
                          "default":  "all",
                          "options":  "teams.json",
                          "help":  "All games shows every game today, a few at a time."
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "list",
+                         "options":  [
+                                         {
+                                             "value":  "list",
+                                             "label":  "List",
+                                             "picture":  "styles/list.png"
+                                         },
+                                         {
+                                             "value":  "colors",
+                                             "label":  "Team colors",
+                                             "picture":  "styles/colors.png"
+                                         },
+                                         {
+                                             "value":  "stadium",
+                                             "label":  "Stadium board",
+                                             "picture":  "styles/stadium.png"
+                                         },
+                                         {
+                                             "value":  "field",
+                                             "label":  "Football field",
+                                             "picture":  "styles/field.png"
+                                         }
+                                     ],
+                         "help":  "All but the list show one game at a time."
                      },
                      {
                          "name":  "POPUPS",
@@ -39,6 +68,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2026-12-25",
-                    "revision":  1
+                    "revision":  2
                 }
 }

@@ -28,47 +28,77 @@
     {
       "id": "clock",
       "name": "Clock",
-      "description": "A big, colorful clock with the day and date.",
+      "description": "A big, colorful clock with the day and date. Six styles.",
       "category": "Time and weather",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "clock.ps1",
-          "size": 21640,
-          "sha256": "1dade67b1e3ccbbc62b81d8d8230cb23ae66ed8d9cb014f491e1efc9e9d17df3"
+          "size": 36087,
+          "sha256": "c4f2dbf1fc5c9f4ecb7cf09cef0e776a50b863fdbe257562af03849b17aa11d9"
         },
         {
           "path": "face.json",
-          "size": 3028,
-          "sha256": "5ba761aa79da1585730a1b597f969cefa58e72c2a0d6eaf32ff1f8ba738258e4"
+          "size": 5312,
+          "sha256": "2dff9880b90492b21b0b3d67dacad95b66bc75452bab3c91c9da99b249c7db5b"
         },
         {
-          "path": "preview.png",
+          "path": "preview.gif",
+          "size": 8337,
+          "sha256": "8fc3410df4e48b67620f3c68883f1f14673fdf4d778c4eafc65454a6dd178be6"
+        },
+        {
+          "path": "styles/digits.png",
           "size": 576,
           "sha256": "73cae31d5d104ac0824df57bff990964c73a92fed196e280f3340025a0b780d7"
+        },
+        {
+          "path": "styles/flip.png",
+          "size": 1208,
+          "sha256": "6c75e38be3c201cc912707900d05955c6c3f4bcbd82bbd5cc571a92ac830ded0"
+        },
+        {
+          "path": "styles/landscape.png",
+          "size": 1749,
+          "sha256": "9b686eeff68580859df4f9eb9649fd306413df4ac4b0c9d5c5807c1e67a29cc1"
+        },
+        {
+          "path": "styles/round.png",
+          "size": 1661,
+          "sha256": "f81e0c44fd344c06332271662c1ed325b3d20e2911404ac4dcff5b631873ac59"
+        },
+        {
+          "path": "styles/stacked.png",
+          "size": 672,
+          "sha256": "770307f2c5adae3b1dbc8bc6985c9e4df7fd1d0c65404941a1ecd924e18bc024"
+        },
+        {
+          "path": "styles/words.png",
+          "size": 991,
+          "sha256": "e14230d723c727c55c10d3db0b04c0622bc54ca4f456096cd35738168922874a"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "college-basketball",
       "name": "Men's college basketball",
-      "description": "Live scores of today's games, or one team: its last or live game, record, ranking and next games.",
+      "description": "Live scores of today's games, or one team: its last or live game, record, ranking and next games. Four styles.",
       "category": "Sports",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "college-basketball.ps1",
-          "size": 41447,
-          "sha256": "8260c833ef1a0348648732170c366271939869d5d86b2ff0a1132d0fb96c8094"
+          "size": 58493,
+          "sha256": "1055f36d4c2c4bef069ebeb953ecbaf8f0502b544f984e37b9d772046c8ae371"
         },
         {
           "path": "colors.json",
@@ -77,13 +107,33 @@
         },
         {
           "path": "face.json",
-          "size": 2029,
-          "sha256": "f6bd6ca3314766dc32dd310fc728fc48bad9fa4fbb82c8197b9ecf04ab7c9a65"
+          "size": 3631,
+          "sha256": "74fa1242288716c59ffdf06e395262648549fdd35dc44e259cbc2fa80bb3416f"
         },
         {
-          "path": "preview.png",
-          "size": 874,
-          "sha256": "ef917476aee39dc105168dc3b07e057be4bcaf72545adca4140071e8f86ad749"
+          "path": "preview.gif",
+          "size": 4911,
+          "sha256": "7b0200308075f70faac8b469d9112d35ca4b16da019e91480eb1be7ee7766143"
+        },
+        {
+          "path": "styles/colors.png",
+          "size": 1642,
+          "sha256": "96e98f191fb9a07133f899f5d732ed7e54f7b99b19b838988285f601cc3b38d9"
+        },
+        {
+          "path": "styles/field.png",
+          "size": 984,
+          "sha256": "3b42ff003413dd510ce32a1a49b8d1b85bceb879f5f07d85bdc32b2eeb91d0d6"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 712,
+          "sha256": "288c3087c5fce12f35415db83a4c03c60a0ef9f2a6936058ba332222cbad8a69"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 717,
+          "sha256": "c05500c142fcc72cea4cacaf724dbec900aaf11d35aa6c8f4e928da30345400b"
         },
         {
           "path": "teams.json",
@@ -91,23 +141,23 @@
           "sha256": "41ae1b2b0eeb79933dbf510df518c201ef3bd8048159e9a8de75a16b572dbfb9"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "college-football",
       "name": "College football",
-      "description": "Live scores of today's games, or one team: its last or live game, record, ranking and next games.",
+      "description": "Live scores of today's games, or one team: its last or live game, record, ranking and next games. Four styles.",
       "category": "Sports",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "college-football.ps1",
-          "size": 41432,
-          "sha256": "88431eedf3df4a72118e92d0dcdf40d3bfc26097427517de71cb37dbcc94b8a2"
+          "size": 58478,
+          "sha256": "c1434e4efd92614ab7c1d1c68b9833cbdf2186307c034f22c2170f92ce582ca1"
         },
         {
           "path": "colors.json",
@@ -116,13 +166,33 @@
         },
         {
           "path": "face.json",
-          "size": 1997,
-          "sha256": "9caeea96a6650f0d76796ad5c140f3b48df3db9f5e380c0e0f3bced7c574711a"
+          "size": 3608,
+          "sha256": "825c308ff6d377f037252b46fbd137c79ae1f5d2c6a0fbe9140ed6b5306883ec"
         },
         {
-          "path": "preview.png",
-          "size": 691,
-          "sha256": "62733bad1059da9ec092b32535165a3482eb035adac41466fd99fdea1d4981d6"
+          "path": "preview.gif",
+          "size": 4842,
+          "sha256": "408d66d7a660f6829dd52e5e186e8384fab20b64d5a27f90309e390060975103"
+        },
+        {
+          "path": "styles/colors.png",
+          "size": 1563,
+          "sha256": "5aa96d514ea273842dccc8cc8413d3892a62af625f4f38c8b3e11cbd373462d3"
+        },
+        {
+          "path": "styles/field.png",
+          "size": 730,
+          "sha256": "d5f5f65fea72623401d24a44c7e02cdbf59e8df9588e3cb1096d8dc8cb33e363"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 707,
+          "sha256": "41532d58629071186c6101d8b2d8312df62597d15a9987aed397dd0172c2a141"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 744,
+          "sha256": "26998f80a9612d71bfa8ff86efe49b43fc3133b6f288ca3b668e1db79e229b2b"
         },
         {
           "path": "teams.json",
@@ -130,7 +200,7 @@
           "sha256": "36d2e70fc49fdd3616dfa229f6133a1aba1213ed197bfb1b3e62db47f8ba7fd8"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "deep-space",
@@ -159,12 +229,12 @@
     {
       "id": "discord",
       "name": "Discord",
-      "description": "The newest messages from your own Discord server. Needs a free bot; the guide shows how to make one.",
+      "description": "The newest messages from your own Discord server. Needs a free bot; the guide shows how to make one. Four styles.",
       "category": "Chat and social",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [
         "Discord bot token"
       ],
@@ -176,21 +246,41 @@
         },
         {
           "path": "discord.ps1",
-          "size": 35596,
-          "sha256": "30d657065bf1b4f72390855ab956e82d0de9e1c46678d106c1cabf109ad03eb1"
+          "size": 45413,
+          "sha256": "f9fc7a11269b119d97ce2b57f0e8d7ec29c9a6dc7e6697899487c2d603fc14b8"
         },
         {
           "path": "face.json",
-          "size": 3219,
-          "sha256": "9ddddc8352afb406e24a539a64d7bd8398370397d34c19da3a9bd94ac35d1af0"
+          "size": 4753,
+          "sha256": "c25c3940454a341dfdc4a55780e152ee281412068c646191ddca776f946ce41b"
         },
         {
-          "path": "preview.png",
-          "size": 706,
-          "sha256": "ff300941cc81b9d93fbf77873852f378c8eea9c9744fd026601904762ea8d27f"
+          "path": "preview.gif",
+          "size": 4665,
+          "sha256": "510864300ac96384d1c6c4b58effcd9a4863e44e1b97a2eef5c2a0e3f0b4dc91"
+        },
+        {
+          "path": "styles/big.png",
+          "size": 1219,
+          "sha256": "165d2c4bcb922442911d3442976728a17c523917409ce7da146de42c8f090ae6"
+        },
+        {
+          "path": "styles/bubbles.png",
+          "size": 1114,
+          "sha256": "e714d8d073431735a95bb3a1bd640cd531b786e66916ed5660d8eee6c102fea6"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 904,
+          "sha256": "91e34d4bf72280a2b673621ea5cc6be98d6dbf2de5362a73f5bfce5dcf1db8c0"
+        },
+        {
+          "path": "styles/terminal.png",
+          "size": 1010,
+          "sha256": "730a9c5f68c85a7920052e2b997af6fce9d4311b9d73507134b1fe88fd076247"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "fireplace",
@@ -219,41 +309,56 @@
     {
       "id": "minecraft-server",
       "name": "Minecraft server",
-      "description": "Players online now and over the last 12 hours, for any Minecraft Java server. Run it in the background to hear when it goes down.",
+      "description": "Players online now and over the last 12 hours, for any Minecraft Java server. Run it in the background to hear when it goes down. Three styles.",
       "category": "Games",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 1581,
-          "sha256": "66867255ea79d4daedfc023e655f9a16869c560332333d77d292fb81b83c866d"
+          "size": 2813,
+          "sha256": "6d769d42b19a87ee327657e802be9a50c3fa986dcd2a50428bf65239c62e4f46"
         },
         {
           "path": "minecraft-server.ps1",
-          "size": 27395,
-          "sha256": "51c983697fc1d37110bb61e1c389f1aadb951f5a41c15fe62af92c42d4272785"
+          "size": 38354,
+          "sha256": "11dd81c803ea11ad0b3710bcf6a633dff216633b17183cdc8a8604949d495f11"
         },
         {
-          "path": "preview.png",
+          "path": "preview.gif",
+          "size": 4465,
+          "sha256": "76af8559bf1ddc99deba96924ce7ee982e696f116e4b82ff34c542d99c64af26"
+        },
+        {
+          "path": "styles/chart.png",
           "size": 1324,
           "sha256": "712355e65619869ee7cd11c0c6dd3f6c28ccc7297710d688f88a9fd30b767a3e"
+        },
+        {
+          "path": "styles/hearts.png",
+          "size": 902,
+          "sha256": "39bd41aa9875b3c574a86965afa148be19f09476151f0877e276a1ba34b264e8"
+        },
+        {
+          "path": "styles/world.png",
+          "size": 1346,
+          "sha256": "c6c97434524513f255b5e04b36c331f6797397ed7ba4cbed06fe2d6de603f1fd"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "mlb",
       "name": "MLB baseball",
-      "description": "Live scores of today's games, or one team: its last or live game, record and next games.",
+      "description": "Live scores of today's games, or one team: its last or live game, record and next games. Four styles.",
       "category": "Sports",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
@@ -263,18 +368,38 @@
         },
         {
           "path": "face.json",
-          "size": 1971,
-          "sha256": "796e3081847a7d7f6d528a09922b2503e219a00a492f42e36983399734006497"
+          "size": 3576,
+          "sha256": "76c2032aead9d066d6a83ff972c1cc3eb587b479c13ac947c2655e5423ce2a00"
         },
         {
           "path": "mlb.ps1",
-          "size": 41406,
-          "sha256": "f761bed340d01eb063b96580654ea51619cb97cf39acd057fa54448458961157"
+          "size": 58452,
+          "sha256": "dd51782aa317368d47cafbcf31de786bbcd03b4c48e86e9c587f417c92453bd1"
         },
         {
-          "path": "preview.png",
-          "size": 845,
-          "sha256": "4b3cddb54f8017eb305d9695c2216e7307e73204f1061de720b76967040adcaf"
+          "path": "preview.gif",
+          "size": 4878,
+          "sha256": "37cae4ea664c2e819fafdafd71a30d809fa80317baebc78510d25d9868c343ab"
+        },
+        {
+          "path": "styles/colors.png",
+          "size": 1574,
+          "sha256": "aae05fe760593ef6eb78be5aec5dc22684e9d3f8f9e54d172983a81354ce99f8"
+        },
+        {
+          "path": "styles/field.png",
+          "size": 1208,
+          "sha256": "9620fb41ba835d6a016c80dde2f4a40bd08911bb2f528d4b6a8ff71a1ac2f7e9"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 656,
+          "sha256": "def53e68c9921cb95eee128f43b8a1b8045fcda815204692b66430be01336b5d"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 707,
+          "sha256": "2a37d54855fb2dae1e98080d5b56fd43fcc3b1a58c837358959e35aef17132c5"
         },
         {
           "path": "teams.json",
@@ -282,17 +407,17 @@
           "sha256": "56b467d6dc82387b69db88b6d8dfc08bb4925e78582fdc061895d148f59cabae"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "nba",
       "name": "NBA",
-      "description": "Live scores of today's games, or one team: its last or live game, record and next games.",
+      "description": "Live scores of today's games, or one team: its last or live game, record and next games. Four styles.",
       "category": "Sports",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
@@ -302,18 +427,38 @@
         },
         {
           "path": "face.json",
-          "size": 1979,
-          "sha256": "113fd3ef2db900686f5c0da6113d81192377cc395dd08f313857459e551270a7"
+          "size": 3581,
+          "sha256": "baa7a9e0f1378ac617f8132dcba2d4f08af9c770352644d16f6f60efa493e32e"
         },
         {
           "path": "nba.ps1",
-          "size": 41401,
-          "sha256": "4c697059eaa980944217a2bb94ded43d632013d9ed1ec361b8c09ee3ed0e835f"
+          "size": 58447,
+          "sha256": "ceecf4142244baf374d5e91323689948d4ce603c1493ef79ee75fecd2e672b84"
         },
         {
-          "path": "preview.png",
-          "size": 693,
-          "sha256": "d8ccaa8a3434ed4687218cf215c6941927a2f17439f62b48767b37c29891ee14"
+          "path": "preview.gif",
+          "size": 4792,
+          "sha256": "4362478c6681faede79f02b333d0f8991b092ff3e1e3696f384f2e0ed1775250"
+        },
+        {
+          "path": "styles/colors.png",
+          "size": 1582,
+          "sha256": "9f14cdb37dbc3b27183ce33064946f754ae28be9f54fea0251429892d77a74ef"
+        },
+        {
+          "path": "styles/field.png",
+          "size": 972,
+          "sha256": "8ff2f0fa7dc16b09e500b250097a0e32e646b5c978021ac042d461cd77380c05"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 696,
+          "sha256": "e5810fa5ad80987762483f8ca7c050873f533398c202f6a3f25d9d14e9397808"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 727,
+          "sha256": "4070a3f52e350210a909901d84c92b5d3910b3142cad1f5c26c296ca702f8014"
         },
         {
           "path": "teams.json",
@@ -321,17 +466,17 @@
           "sha256": "9461ecd6b1ce2e89923f82e48c78e86c47854638cd6d030945961f1fe6fc46be"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "nfl",
       "name": "NFL",
-      "description": "Live scores of today's games, or one team: its last or live game, record and next games.",
+      "description": "Live scores of today's games, or one team: its last or live game, record and next games. Four styles.",
       "category": "Sports",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
@@ -341,18 +486,38 @@
         },
         {
           "path": "face.json",
-          "size": 1962,
-          "sha256": "c20c0ef3d28afe4e38efb3ef4568218f8e63004100e50ff3bf295e050f0792f0"
+          "size": 3573,
+          "sha256": "7fbae1725117f1d00124e0b32a299e4e2e276f996e06656ee080c55a9604349c"
         },
         {
           "path": "nfl.ps1",
-          "size": 41397,
-          "sha256": "81f8752a6a7c7b32d067a25cc770a302de4badc2ecc0787f1b598c5bc9635cbb"
+          "size": 58443,
+          "sha256": "1efdbc02f109b3e3007340053785a77ae5aacf7228a0aa0fadf14e73fe573e96"
         },
         {
-          "path": "preview.png",
-          "size": 715,
-          "sha256": "e7a20aea3e3131a2fd004ddc07440b6cfd4eed646d3a6db199e3e3b57ccdb432"
+          "path": "preview.gif",
+          "size": 4809,
+          "sha256": "8620382f58f7c289558ccaab3b19a41f78e7393724fb1dd019ad1b2f741fd8c8"
+        },
+        {
+          "path": "styles/colors.png",
+          "size": 1651,
+          "sha256": "5d7c790108c5735897630f76b259a4e4b4491d0be13dde63233d092b383638af"
+        },
+        {
+          "path": "styles/field.png",
+          "size": 719,
+          "sha256": "d0d9995d729c602e40ca50d44c67ae173bb4ed89690afe5bf2d2db1686dbbd78"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 703,
+          "sha256": "97404460f59f2e42f54cd89f1e2bb09c6b9f2ef315b5040d5c8590e9988b08f7"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 724,
+          "sha256": "2580523225b943ae62e29f7b8ea14c0898f5e0b508102c7f89ff188e228ce4c7"
         },
         {
           "path": "teams.json",
@@ -360,17 +525,17 @@
           "sha256": "5c6e22bc757d7bbbc07456126a01203332d1734e5a8ddfdd47b3dd389b882c7c"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "nhl",
       "name": "NHL hockey",
-      "description": "Live scores of today's games, or one team: its last or live game, record and next games.",
+      "description": "Live scores of today's games, or one team: its last or live game, record and next games. Four styles.",
       "category": "Sports",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
@@ -380,18 +545,38 @@
         },
         {
           "path": "face.json",
-          "size": 1969,
-          "sha256": "4a30f63db27cdb0e05826564f1c902d69bbf905e3d91844eb965e627055375e1"
+          "size": 3574,
+          "sha256": "96e228833a667f545b3839d42c83fa3dba8f0a229b91fb8c75de63839d01424a"
         },
         {
           "path": "nhl.ps1",
-          "size": 41400,
-          "sha256": "e52624e90c3fc325ebf5715d1ac3816889e7f1a449ea2a03b5721ecdb8795848"
+          "size": 58446,
+          "sha256": "a469bae9222e652c7e38704c59ba167ce7da7e67faba47e4ec990ce4c4ff4f0a"
         },
         {
-          "path": "preview.png",
-          "size": 889,
-          "sha256": "bdc751f9e520879c7569b89048e9beb54bb09031e11793631844a34ed0d318b6"
+          "path": "preview.gif",
+          "size": 4943,
+          "sha256": "41a592c09a5d214b4530272f9d5a0308c5ee7a47429fdc9e3c595fb5a826774b"
+        },
+        {
+          "path": "styles/colors.png",
+          "size": 1515,
+          "sha256": "9ed27cadb978d7195509347f53cdeb63639323d14e78d637afcab77d7800c0f7"
+        },
+        {
+          "path": "styles/field.png",
+          "size": 965,
+          "sha256": "4fcd0bf5d4e3c1e002f44b5038b371030aaa902d04fc17bfe87331ad9083ae73"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 678,
+          "sha256": "4025d4610ecf99129a7a07591f6ce6493065f8ef0149ebd0db41a4c389c4183b"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 704,
+          "sha256": "89ef4b81ab1cab62294f33f52f5224f1da1c2090316f085b9c07213acfddd4e0"
         },
         {
           "path": "teams.json",
@@ -399,7 +584,7 @@
           "sha256": "09af90f1fcc20add9af5951a80deaadfaf0ce94a9a0164e026655b875886517f"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "rainy-city",
@@ -428,70 +613,110 @@
     {
       "id": "twitch",
       "name": "Twitch chat",
-      "description": "The newest messages in the chat of any Twitch channel. No account needed.",
+      "description": "The newest messages in the chat of any Twitch channel. No account needed. Four styles.",
       "category": "Chat and social",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 2298,
-          "sha256": "e984fa42d05bfb5f8b7a75af8d78d1852db8910a8bc7a36dd7a59be0c25fa02e"
+          "size": 3832,
+          "sha256": "198cd45973deb56dbaf39c096be4574fbe42e0d9e869e7b986b04a8d1adb96f5"
         },
         {
-          "path": "preview.png",
-          "size": 916,
-          "sha256": "a852448021067f6fcfb5a97d47d1c8a1a0bb5fb9b16d0358f0243896bf6278a8"
+          "path": "preview.gif",
+          "size": 4610,
+          "sha256": "13a9880ac20d25a8f2b97cbdad1032e54ef6bddce8e08c6c129cfd74b7609ed4"
+        },
+        {
+          "path": "styles/big.png",
+          "size": 1170,
+          "sha256": "d5922cb57731b0ba8ee56aebb26a90e0937cc9784a99ea80583e1a9d2c570252"
+        },
+        {
+          "path": "styles/bubbles.png",
+          "size": 1118,
+          "sha256": "49cababa12929e8dd4f6a8a5150f0e4b420cfbfd20d8a8bf7708a240689684aa"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 925,
+          "sha256": "63de5dbf9a3a22d56fc5de10dd4d0f40a448922119ea96a698be44dac280db8e"
+        },
+        {
+          "path": "styles/terminal.png",
+          "size": 994,
+          "sha256": "274b89fd49554e62e2c8424d5f43373dc6d6ce7df144141c829afc40305d9b61"
         },
         {
           "path": "twitch.ps1",
-          "size": 29034,
-          "sha256": "14e54b7d59c4066ca2cd4f3bd48160cff479810143a45a25c5acf76dfb661ac4"
+          "size": 38843,
+          "sha256": "7fdc85695d3f6228f1e02eb3322deeb82c3510a69af7166c502874283dc0da7a"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "weather",
       "name": "Weather",
-      "description": "The weather in your city now, today's high and low, and the next three days.",
+      "description": "The weather in your city now, today's high and low, and the next three days. Four styles.",
       "category": "Time and weather",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 1544,
-          "sha256": "a3dade27d5e1e388929b8c61663a8ae48323b9787f0a8ba16aba7eb77371cc1d"
+          "size": 3087,
+          "sha256": "e5aa32ee8d1e4cf2b412e26e865bac02142cdd7a965a8c38253945478a5f2533"
         },
         {
-          "path": "preview.png",
-          "size": 775,
-          "sha256": "188b0c2d961f7dc671649c3de185ef3b93b8263a7b492875d3e66e376c66268c"
+          "path": "preview.gif",
+          "size": 7691,
+          "sha256": "8ae10d2fafd86c63b580db4a8b9aef98af04626e716f0e610d2d41360f749423"
+        },
+        {
+          "path": "styles/forecast.png",
+          "size": 779,
+          "sha256": "0da303a58d6ce6c9f9ad3be8ba62430b178ad86775194028d98f16461108688e"
+        },
+        {
+          "path": "styles/hours.png",
+          "size": 3499,
+          "sha256": "76e00b008bebeb641e10036f31fb8adad2924d2703c708683e8f7ec12c3002f3"
+        },
+        {
+          "path": "styles/scene.png",
+          "size": 2592,
+          "sha256": "a0ee929fb5bf0fa601fee4084a672bc009555699835c575298acb5fca251e4cf"
+        },
+        {
+          "path": "styles/simple.png",
+          "size": 996,
+          "sha256": "239d2fcdfe0ca0f1b23eccf88412351767577904f2329a869c03f81468740f17"
         },
         {
           "path": "weather.ps1",
-          "size": 25723,
-          "sha256": "b8a84df74426d0b8a96e7acf4c19fcd3303c53e1ceb8596e30946e310460eb41"
+          "size": 40900,
+          "sha256": "a2e18fde53111751f8b187de416a4f45fca274b3d0c438304fdbb145c5f242f9"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "womens-college-basketball",
       "name": "Women's college basketball",
-      "description": "Live scores of today's games, or one team: its last or live game, record, ranking and next games.",
+      "description": "Live scores of today's games, or one team: its last or live game, record, ranking and next games. Four styles.",
       "category": "Sports",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
@@ -501,13 +726,33 @@
         },
         {
           "path": "face.json",
-          "size": 2038,
-          "sha256": "fc2d46424119ae8a552e15dc67440d061233306f2bad80e7dc2ab776e28f56c8"
+          "size": 3640,
+          "sha256": "12273e25691ce7dbb7bc4161e9e8e1661a9ade62580bb06e812ba03559711526"
         },
         {
-          "path": "preview.png",
-          "size": 945,
-          "sha256": "7784a06d5e96eddb29fe0fab4145cdd155d505b5bc359663637f255977377c40"
+          "path": "preview.gif",
+          "size": 4848,
+          "sha256": "c6a639b764ce3002dc5f3e5a227c083ca69c19914074f96ba47ab002f7b9a74a"
+        },
+        {
+          "path": "styles/colors.png",
+          "size": 1551,
+          "sha256": "43e530085deac6b1b6cecc4e7fbb197ac887e75a163ff1dcd9e9109bed448967"
+        },
+        {
+          "path": "styles/field.png",
+          "size": 990,
+          "sha256": "a36668139c845592b0cdd6cbb6dc19d37f4ac05154338b7b07c87c4353e4ae95"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 739,
+          "sha256": "f47a3a0df67ca5778b94a6736e03b6089bc74dd78b3b4e54c86b95213a62c053"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 752,
+          "sha256": "538e3c5d0bac94b634d2743c8e7a50a3a97837783452208d1adb9dbe9a81d457"
         },
         {
           "path": "teams.json",
@@ -516,21 +761,21 @@
         },
         {
           "path": "womens-college-basketball.ps1",
-          "size": 41456,
-          "sha256": "47570265feb8150610f51173d0cad15c1111f63b19bfe837247590383480f720"
+          "size": 58502,
+          "sha256": "6f275d0e56f5f7719060bb4babd24a2dd015c7f08060f333b47f54d065f2a676"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     },
     {
       "id": "youtube",
       "name": "YouTube live chat",
-      "description": "The newest chat messages while a YouTube channel is live. Needs a free Google key; the guide shows how to get one.",
+      "description": "The newest chat messages while a YouTube channel is live. Needs a free Google key; the guide shows how to get one. Four styles.",
       "category": "Chat and social",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [
         "Google API key"
       ],
@@ -542,21 +787,41 @@
         },
         {
           "path": "face.json",
-          "size": 2578,
-          "sha256": "63123ffe206bc3675b52382b20e6618983aab837ab0430d79c7886c1966957c3"
+          "size": 4112,
+          "sha256": "4a979d6dab1ba6041f47e024d89a8d889e0d339ee3d0fe78933ca3f2505b0e69"
         },
         {
-          "path": "preview.png",
-          "size": 899,
-          "sha256": "e111b72c2e8698888d12fc853825da944c5c233a464e10ecdb2eb0dce0c9c843"
+          "path": "preview.gif",
+          "size": 4595,
+          "sha256": "4ac95db0c6c47dbfce33a5458a600c4fca9a9b2f1bbe4b78437c91685711ba1b"
+        },
+        {
+          "path": "styles/big.png",
+          "size": 1153,
+          "sha256": "d2a9aaa750e1c8437c84dcb1f6e9af4a8c063783a15a48b6cb93abb36b344c1e"
+        },
+        {
+          "path": "styles/bubbles.png",
+          "size": 1027,
+          "sha256": "b9bc93e26118b6973a914e68f88ef91fd921e127088de6e1576057272f3674ac"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 904,
+          "sha256": "877d0e4c48209fcccaf4395ee89e120ae04d5c8b24dd626060c347396f0897dd"
+        },
+        {
+          "path": "styles/terminal.png",
+          "size": 956,
+          "sha256": "53a7f4c88ea11399ae45ab3f9fadfc13c8ab5585eb52d91b79e8fa69ed4c18e2"
         },
         {
           "path": "youtube.ps1",
-          "size": 30962,
-          "sha256": "7a2af70a9e28aeb0cb1dad391d140c6f5725b15a67e4429cce2b98a9d28c0fa8"
+          "size": 40771,
+          "sha256": "f5317c47aa4cbdec1656eff1327d730cd925f995969ae16890ae0d2260c8e6e5"
         }
       ],
-      "preview": "preview.png"
+      "preview": "preview.gif"
     }
   ]
 }

@@ -1,10 +1,49 @@
 {
     "name":  "Clock",
-    "description":  "A big, colorful clock with the day and date.",
+    "description":  "A big, colorful clock with the day and date. Six styles.",
     "category":  "Time and weather",
     "script":  "clock.ps1",
-    "preview":  "preview.png",
+    "preview":  "preview.gif",
     "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "digits",
+                         "options":  [
+                                         {
+                                             "value":  "digits",
+                                             "label":  "Big digits",
+                                             "picture":  "styles/digits.png"
+                                         },
+                                         {
+                                             "value":  "stacked",
+                                             "label":  "Stacked",
+                                             "picture":  "styles/stacked.png"
+                                         },
+                                         {
+                                             "value":  "flip",
+                                             "label":  "Flip cards",
+                                             "picture":  "styles/flip.png"
+                                         },
+                                         {
+                                             "value":  "round",
+                                             "label":  "Round clock",
+                                             "picture":  "styles/round.png"
+                                         },
+                                         {
+                                             "value":  "landscape",
+                                             "label":  "Landscape",
+                                             "picture":  "styles/landscape.png"
+                                         },
+                                         {
+                                             "value":  "words",
+                                             "label":  "In words",
+                                             "picture":  "styles/words.png"
+                                         }
+                                     ],
+                         "help":  "The landscape follows the time of day."
+                     },
                      {
                          "name":  "HOURS",
                          "label":  "Hours",
@@ -51,7 +90,8 @@
                                              "value":  "night",
                                              "label":  "Dark red, for the bedroom"
                                          }
-                                     ]
+                                     ],
+                         "help":  "The landscape has its own colors."
                      },
                      {
                          "name":  "DATE",
@@ -63,6 +103,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2026-12-25",
-                    "revision":  1
+                    "revision":  2
                 }
 }

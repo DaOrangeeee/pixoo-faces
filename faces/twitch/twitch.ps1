@@ -26,7 +26,7 @@ function Read-ChatLine([string]$tags, [string]$nick, [string]$text) {
     $hex = Read-Tag $tags 'color'; $user = Read-Tag $tags 'user-id'
     $color = if ($hex -match '^#[0-9A-Fa-f]{6}$') { Get-Bright @(1, 3, 5 | ForEach-Object { [Convert]::ToInt32($hex.Substring($_, 2), 16) }) } else { Get-NameColor $nick }
     $m = @{ Id = (Read-Tag $tags 'id'); UserId = $user; Name = $name; Color = $color; Text = $words; Time = [DateTimeOffset]::Now; Where = "#$Channel"; Picture = '' }
-    $script:Latest = @(@($script:Latest) + $m | Select-Object -Last 3); $script:Changed = $true
+    $script:Latest = @(@($script:Latest) + $m | Select-Object -Last $KeepLast); $script:Changed = $true
     if ($PopUp -eq 'all' -or ($PopUp -eq 'mentions' -and (Test-Mention $text $Word))) { [void]$script:Waiting.Add($m) }
 }
 function Remove-Messages($which) {

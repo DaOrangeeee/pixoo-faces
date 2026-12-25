@@ -1,9 +1,9 @@
 {
     "name":  "Minecraft server",
-    "description":  "Players online now and over the last 12 hours, for any Minecraft Java server. Run it in the background to hear when it goes down.",
+    "description":  "Players online now and over the last 12 hours, for any Minecraft Java server. Run it in the background to hear when it goes down. Three styles.",
     "category":  "Games",
     "script":  "minecraft-server.ps1",
-    "preview":  "preview.png",
+    "preview":  "preview.gif",
     "alertSeconds":  10,
     "settings":  [
                      {
@@ -22,6 +22,29 @@
                          "help":  "Short names are easiest to read. Empty means the server address."
                      },
                      {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "chart",
+                         "options":  [
+                                         {
+                                             "value":  "chart",
+                                             "label":  "Last 12 hours",
+                                             "picture":  "styles/chart.png"
+                                         },
+                                         {
+                                             "value":  "world",
+                                             "label":  "Block world",
+                                             "picture":  "styles/world.png"
+                                         },
+                                         {
+                                             "value":  "hearts",
+                                             "label":  "Health bar",
+                                             "picture":  "styles/hearts.png"
+                                         }
+                                     ]
+                     },
+                     {
                          "name":  "POPUPS",
                          "label":  "Pop up when the server goes down or comes back",
                          "type":  "switch",
@@ -32,6 +55,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2026-12-25",
-                    "revision":  1
+                    "revision":  2
                 }
 }

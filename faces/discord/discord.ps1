@@ -100,7 +100,7 @@ function Read-History {
         catch { if ("$_" -like 'STOP:*') { throw } }        # a channel the bot may not read
     }
     $have = @{}; foreach ($m in $all + $script:Latest) { $have[$m.Id] = $m }
-    $script:Latest = @($have.Values | Sort-Object { [decimal]$_.Id } | Select-Object -Last 3)
+    $script:Latest = @($have.Values | Sort-Object { [decimal]$_.Id } | Select-Object -Last $KeepLast)
     Show-Newest
     if ($Wanted.Count -and -not @($script:Places.Values | Where-Object { Test-Channel $_.Id }).Count) { Write-Output "problem: The bot sees no channel named $($Wanted -join ' or '). Check the names under Set up." }
     elseif ($PopUp -eq 'mentions' -and -not $MyName) { Write-Output 'problem: To pop up only for mentions, type your Discord username under Set up.' }
@@ -124,7 +124,7 @@ function Read-Event([string]$kind, $d) {
                 $m = Read-Message $d
                 if (-not @($script:Latest | Where-Object { $_.Id -eq $m.Id }).Count) {
                     if (Test-PopUp $d) { [void]$script:Waiting.Add($m); Send-Waiting }
-                    $script:Latest = @(@($script:Latest) + $m | Select-Object -Last 3); Show-Newest
+                    $script:Latest = @(@($script:Latest) + $m | Select-Object -Last $KeepLast); Show-Newest
                 }
             }
         }

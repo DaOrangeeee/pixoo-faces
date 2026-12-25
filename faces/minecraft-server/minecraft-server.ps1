@@ -7,6 +7,7 @@
 $Server = (Get-Setting 'SERVER' '') -replace '^\w+://', '' -replace '[/\s].*$', ''
 $Title = Get-Setting 'TITLE' ''
 $PopUps = (Get-Setting 'POPUPS' '1') -eq '1'
+$Style = Get-Setting 'STYLE' 'chart'         # chart, world or hearts
 $CheckEvery = 60                        # seconds
 $DownAfter = 120                        # seconds without an answer before it says DOWN, so restarts don't alarm
 if ($env:PIXOO_FACE_TEST -and $Server -match '^127\.0\.0\.1:\d+$') { $CheckEvery = 1; $DownAfter = 3 }      # automated tests on this PC
@@ -79,7 +80,65 @@ function Show-Head {
     $y = 11 - [Math]::Floor(($lines.Count * $try[1] - 2) / 2); foreach ($l in $lines) { Write-Text $l 24 $y $try[0] $White; $y += $try[1] }
 }
 function Format-Many([int]$n) { if ($n -lt 1000) { return [string]$n }; if ($n -lt 10000) { return ([Math]::Floor($n / 100) / 10).ToString($Inv) + 'K' }; return [string][Math]::Floor($n / 1000) + 'K' }
+function Get-Name { $n = $Title; if (-not $n) { $n = $Server -replace ':\d+$', ''; if ($n -match '[a-z]') { $n = $n -replace '^(play|mc|join|www)\.(?=.+\.)', '' -replace '\.[a-z]+$', '' } }; return (Get-Plain $n).Trim() }
+function Get-Since($downSince) { $m = [int][Math]::Floor(([datetime]::UtcNow - $downSince).TotalMinutes); if ($m -ge 120) { return "$([Math]::Floor($m / 60)) HOURS" }; if ($m -lt 1) { return 'JUST NOW' }; return "$m MIN" }
+
+# world: a small place made of blocks. The players who are online stand in it
+function Draw-Block($x, $y, [bool]$grass) {
+    Fill-Box $x $y 8 8 (121, 85, 58); foreach ($p in (1, 4), (5, 3), (3, 6), (6, 6)) { Fill-Box ($x + $p[0]) ($y + $p[1]) 1 1 (150, 108, 74) }; foreach ($p in (3, 4), (6, 5), (1, 6), (4, 7)) { Fill-Box ($x + $p[0]) ($y + $p[1]) 1 1 (92, 63, 42) }
+    if ($grass) { Fill-Box $x $y 8 3 (94, 180, 66); foreach ($p in (0, 3), (3, 3), (4, 3), (7, 3)) { Fill-Box ($x + $p[0]) ($y + $p[1]) 1 1 (80, 158, 56) }; foreach ($p in (1, 0), (5, 1), (6, 0), (3, 1)) { Fill-Box ($x + $p[0]) ($y + $p[1]) 1 1 (124, 210, 88) } }
+}
+function Draw-Person($x, $y, $shirt, $hair) {
+    # 4 wide and 9 high: hair, face with eyes, shirt with arms, trousers
+    Fill-Box $x $y 4 1 $hair; Fill-Box $x ($y + 1) 4 2 (236, 188, 150); Fill-Box $x ($y + 1) 1 1 $hair; Fill-Box ($x + 1) ($y + 2) 1 1 (50, 60, 120); Fill-Box ($x + 3) ($y + 2) 1 1 (50, 60, 120)
+    Fill-Box $x ($y + 3) 4 3 $shirt; Fill-Box $x ($y + 5) 1 1 (236, 188, 150); Fill-Box ($x + 3) ($y + 5) 1 1 (236, 188, 150); Fill-Box $x ($y + 6) 4 3 (58, 66, 140); Fill-Box ($x + 2) ($y + 7) 1 2 (40, 46, 104)
+}
+function Show-World($s, $downSince) {
+    $now = [datetime]::Now.Hour + [datetime]::Now.Minute / 60; $night = $downSince -or $now -lt 6 -or $now -ge 20
+    Clear-Face $null
+    if ($night) { Fill-Down 0 0 64 56 (6, 8, 30) (34, 38, 88); foreach ($p in (4, 17), (12, 27), (22, 20), (37, 24), (58, 21), (50, 31), (29, 30), (60, 34), (8, 36)) { Set-Dot $p[0] $p[1] (255, 255, 255) 0.7 }; Fill-Box 53 11 7 7 (222, 228, 246); Fill-Box 55 13 2 2 (190, 198, 224) }
+    else { Fill-Down 0 0 64 56 (86, 156, 255) (180, 218, 255); Fill-Box 52 10 9 9 (255, 236, 140); Fill-Box 53 11 7 7 (255, 250, 206); foreach ($b in @(2, 25, 14, 3), @(5, 23, 8, 2), @(35, 29, 12, 3), @(38, 27, 6, 2)) { Fill-Box $b[0] $b[1] $b[2] $b[3] (255, 255, 255) } }
+    for ($x = 0; $x -lt 64; $x += 8) { Draw-Block $x 56 $true }; Draw-Block 0 48 $true; Draw-Block 0 56 $false
+    # an oak
+    $leaf = if ($night) { @(34, 92, 40), @(26, 74, 32) } else { @(72, 160, 58), @(56, 132, 46) }
+    Fill-Box 55 43 3 13 (104, 76, 44); Fill-Box 55 44 1 11 (84, 60, 34); foreach ($b in @(49, 36, 15, 8), @(52, 31, 9, 6)) { for ($j = 0; $j -lt $b[3]; $j++) { for ($k = 0; $k -lt $b[2]; $k++) { Set-Dot ($b[0] + $k) ($b[1] + $j) $leaf[(($k * 3 + $j * 5) % 7 -gt 3) -as [int]] } } }
+    if ($night) { Fill-Shade 0 48 64 16 (8, 10, 40) 0.42 }
+    if ($downSince) { Write-Fit2 'OFFLINE' 13 (255, 96, 96); Write-Clear (Get-Since $downSince) (32 - [Math]::Floor((Get-Width (Get-Since $downSince) $Small) / 2)) 25 $Small (255, 220, 220) }
+    elseif ($s) {
+        $shirts = (0, 170, 170), (214, 70, 60), (236, 180, 50), (140, 90, 210), (70, 160, 80), (230, 120, 170); $hairs = (74, 48, 30), (222, 176, 90), (36, 30, 34), (150, 70, 36)
+        $n = [Math]::Min(7, $s.Online); for ($i = 0; $i -lt $n; $i++) { Draw-Person (10 + $i * 6) (47 - ($i * 5 % 3 -eq 1)) $shirts[($i * 5 + $s.Online) % 6] $hairs[($i * 3 + 1) % 4] }
+        $text = Format-Many $s.Online; $scale = if ((Get-Width $text $Big) -le 20) { 2 } else { 1 }; $wide = ((Get-Width $text $Big) + 1) * $scale; $x = [Math]::Max(2, 24 - [Math]::Floor(($wide + 2) / 2)); Write-Clear $text $x 11 $Big (255, 255, 255) $scale
+        $most = 'ONLINE'; Write-Clear $most (24 - [Math]::Floor((Get-Width $most $Small) / 2)) 28 $Small $(if ($s.Online) { 150, 255, 130 } else { 210, 214, 224 })
+    } else { Write-Fit2 'LOADING' 14 (255, 255, 255) }
+    # the name on a wooden sign over the whole width
+    Fill-Box 0 0 64 9 (134, 98, 56); Fill-Box 0 0 64 1 (168, 128, 78); Fill-Box 0 8 64 1 (84, 58, 32); foreach ($p in (9, 3), (30, 6), (47, 2), (58, 5)) { Fill-Box $p[0] $p[1] 5 1 (116, 82, 46) }
+    $name = Limit-Name (Get-Name) $Small 60; Write-Clear $name (32 - [Math]::Floor((Get-Width $name $Small) / 2)) 2 $Small (255, 246, 220) 1 (66, 44, 24)
+}
+function Write-Fit2([string]$text, $y, $c) { Write-Clear $text (32 - [Math]::Floor((Get-Width $text $Big) / 2)) $y $Big $c }
+
+# hearts: how full the server is, as a health bar
+$HeartRows = '.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'
+function Draw-Heart($x, $y, [int]$halves) {
+    for ($r = 0; $r -lt 6; $r++) { for ($k = 0; $k -lt 7; $k++) { if ($HeartRows[$r][$k] -ne '#') { continue }
+        $full = ($halves -eq 2) -or ($halves -eq 1 -and $k -lt 4); $c = if ($full) { if (($r -eq 1 -and $k -eq 1) -or ($r -eq 1 -and $k -eq 2)) { 255, 190, 190 } elseif ($r -gt 2) { 190, 20, 28 } else { 240, 44, 48 } } else { 52, 44, 48 }
+        Fill-Box ($x + $k) ($y + $r) 1 1 $c } }
+}
+function Show-Hearts($s, $downSince) {
+    Clear-Face $null; for ($y = 0; $y -lt 64; $y += 8) { for ($x = 0; $x -lt 64; $x += 8) { Draw-Block $x $y $false } }; Fill-Shade 0 0 64 64 (8, 8, 12) 0.72
+    $name = Get-Name; $f = if ((Get-Width $name $Mid) -le 60) { $Mid } else { $Small }; $name = Limit-Name $name $f 60; Write-Clear $name (32 - [Math]::Floor((Get-Width $name $f) / 2)) $(if ($f -eq $Mid) { 3 } else { 4 }) $f (255, 255, 255)
+    if ($downSince) { foreach ($i in 0..9) { Draw-Heart (3 + ($i % 5) * 12) (38 + [Math]::Floor($i / 5) * 9) 0 }; Write-Fit2 'OFFLINE' 15 (255, 90, 90); $t = Get-Since $downSince; Write-Clear $t (32 - [Math]::Floor((Get-Width $t $Small) / 2)) 27 $Small (220, 200, 200); return }
+    if (-not $s) { Write-Fit2 'LOADING' 22 (255, 255, 255); return }
+    $text = Format-Many $s.Online; $scale = if ((Get-Width $text $Big) -le 22) { 2 } else { 1 }; $most = "/$(Format-Many $s.Max)"; $wide = ((Get-Width $text $Big) + 1) * $scale; $all = $wide + 1 + (Get-Width $most $Mid); $x = [Math]::Max(1, 32 - [Math]::Floor($all / 2))
+    Write-Clear $text $x $(if ($scale -eq 2) { 14 } else { 18 }) $Big (255, 255, 255) $scale; if ($x + $all -le 64) { Write-Clear $most ($x + $wide + 1) $(if ($scale -eq 2) { 21 } else { 18 }) $Mid (190, 196, 206) }
+    $part = if ($s.Max) { [Math]::Min(1.0, $s.Online / $s.Max) } else { 0.0 }; $halves = [int][Math]::Ceiling($part * 20)
+    foreach ($i in 0..9) { Draw-Heart (3 + ($i % 5) * 12) (34 + [Math]::Floor($i / 5) * 9) ([Math]::Max(0, [Math]::Min(2, $halves - $i * 2))) }
+    # the green bar under it: now, compared with the busiest moment of the last 12 hours
+    $top = 1; foreach ($e in $script:Seen) { $top = [Math]::Max($top, $e[1]) }; $long = [int][Math]::Round(58 * [Math]::Min(1.0, $s.Online / $top))
+    Fill-Round 2 54 60 5 (18, 24, 14); if ($long) { Fill-Box 3 55 $long 3 (126, 236, 60); Fill-Box 3 55 $long 1 (190, 255, 130) }; for ($x = 8; $x -lt 60; $x += 6) { Fill-Box $x 55 1 3 (40, 60, 24) }
+}
 function Show-Server($s, $downSince) {
+    if ($Style -eq 'world') { Show-World $s $downSince; Save-Face $env:FACE_OUTPUT; return }
+    if ($Style -eq 'hearts') { Show-Hearts $s $downSince; Save-Face $env:FACE_OUTPUT; return }
     Show-Head
     if ($downSince) {
         Fill-Box 0 26 64 24 (80, 14, 18); Write-Middle 'OFFLINE' 30 $Big $White

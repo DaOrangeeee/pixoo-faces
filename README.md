@@ -73,6 +73,16 @@ Faces from the community appear here too, with their maker's name. A person look
 
 Some faces need to know something first, like your city. Their card shows **Set up**. To change it later, open the **⋯** menu on the card and choose **Set up**.
 
+### Pick a style
+
+Every live face comes in several looks.
+
+![Styles of the live faces](docs/styles.png)
+
+Open **Set up** on a face, click the look you like and choose **Save**.
+
+<img src="docs/set-up.png" width="380" alt="Choosing a style for the clock">
+
 | Face | What it needs |
 |---|---|
 | Clock | Nothing. You can pick colors and 12 or 24 hours |

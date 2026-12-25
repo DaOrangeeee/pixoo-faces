@@ -1,9 +1,9 @@
 {
     "name":  "Weather",
-    "description":  "The weather in your city now, today\u0027s high and low, and the next three days.",
+    "description":  "The weather in your city now, today\u0027s high and low, and the next three days. Four styles.",
     "category":  "Time and weather",
     "script":  "weather.ps1",
-    "preview":  "preview.png",
+    "preview":  "preview.gif",
     "settings":  [
                      {
                          "name":  "CITY",
@@ -12,6 +12,34 @@
                          "default":  "",
                          "required":  true,
                          "help":  "Add the state or country if there are several, like Portland, Maine."
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "forecast",
+                         "options":  [
+                                         {
+                                             "value":  "forecast",
+                                             "label":  "Next days",
+                                             "picture":  "styles/forecast.png"
+                                         },
+                                         {
+                                             "value":  "scene",
+                                             "label":  "The sky now",
+                                             "picture":  "styles/scene.png"
+                                         },
+                                         {
+                                             "value":  "hours",
+                                             "label":  "Hour by hour",
+                                             "picture":  "styles/hours.png"
+                                         },
+                                         {
+                                             "value":  "simple",
+                                             "label":  "One big number",
+                                             "picture":  "styles/simple.png"
+                                         }
+                                     ]
                      },
                      {
                          "name":  "UNITS",
@@ -33,6 +61,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2026-12-25",
-                    "revision":  1
+                    "revision":  2
                 }
 }

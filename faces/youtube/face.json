@@ -1,18 +1,57 @@
 {
   "name": "YouTube live chat",
-  "description": "The newest chat messages while a YouTube channel is live. Needs a free Google key; the guide shows how to get one.",
+  "description": "The newest chat messages while a YouTube channel is live. Needs a free Google key; the guide shows how to get one. Four styles.",
   "category": "Chat and social",
   "script": "youtube.ps1",
-  "preview": "preview.png",
+  "preview": "preview.gif",
   "guide": "READ ME.txt",
   "alertSeconds": 8,
-  "keys": [ { "name": "YOUTUBE_KEY", "label": "Google API key", "help": "Free from Google. Open the guide for the steps." } ],
+  "keys": [
+    {
+      "name": "YOUTUBE_KEY",
+      "label": "Google API key",
+      "help": "Free from Google. Open the guide for the steps."
+    }
+  ],
   "settings": [
-    { "name": "CHANNEL", "label": "Channel or video link", "type": "text", "default": "", "required": true, "help": "Like @name, or a link to a channel or a live video." },
-    { "name": "POPUPS", "label": "What pops up over other faces", "type": "choice", "default": "none", "options": [
-      { "value": "none", "label": "Nothing" },
-      { "value": "mentions", "label": "Messages with my word" },
-      { "value": "all", "label": "Every message" } ], "help": "Pop-ups also need Run in background, in the menu of this face." },
-    { "name": "WORD", "label": "My word", "type": "text", "default": "", "help": "Used for Messages with my word, for example your name." }
+    {
+      "name": "CHANNEL",
+      "label": "Channel or video link",
+      "type": "text",
+      "default": "",
+      "required": true,
+      "help": "Like @name, or a link to a channel or a live video."
+    },
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "list",
+      "options": [
+        { "value": "list", "label": "List", "picture": "styles/list.png" },
+        { "value": "bubbles", "label": "Speech bubbles", "picture": "styles/bubbles.png" },
+        { "value": "big", "label": "One big message", "picture": "styles/big.png" },
+        { "value": "terminal", "label": "Old terminal", "picture": "styles/terminal.png" }
+      ]
+    },
+    {
+      "name": "POPUPS",
+      "label": "What pops up over other faces",
+      "type": "choice",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "Nothing" },
+        { "value": "mentions", "label": "Messages with my word" },
+        { "value": "all", "label": "Every message" }
+      ],
+      "help": "Pop-ups also need Run in background, in the menu of this face."
+    },
+    {
+      "name": "WORD",
+      "label": "My word",
+      "type": "text",
+      "default": "",
+      "help": "Used for Messages with my word, for example your name."
+    }
   ]
 }

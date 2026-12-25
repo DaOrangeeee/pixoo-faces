@@ -1,9 +1,9 @@
 {
     "name":  "Twitch chat",
-    "description":  "The newest messages in the chat of any Twitch channel. No account needed.",
+    "description":  "The newest messages in the chat of any Twitch channel. No account needed. Four styles.",
     "category":  "Chat and social",
     "script":  "twitch.ps1",
-    "preview":  "preview.png",
+    "preview":  "preview.gif",
     "alertSeconds":  8,
     "settings":  [
                      {
@@ -13,6 +13,34 @@
                          "default":  "",
                          "required":  true,
                          "help":  "The name at the end of the channel\u0027s address, like twitch.tv/name."
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "list",
+                         "options":  [
+                                         {
+                                             "value":  "list",
+                                             "label":  "List",
+                                             "picture":  "styles/list.png"
+                                         },
+                                         {
+                                             "value":  "bubbles",
+                                             "label":  "Speech bubbles",
+                                             "picture":  "styles/bubbles.png"
+                                         },
+                                         {
+                                             "value":  "big",
+                                             "label":  "One big message",
+                                             "picture":  "styles/big.png"
+                                         },
+                                         {
+                                             "value":  "terminal",
+                                             "label":  "Old terminal",
+                                             "picture":  "styles/terminal.png"
+                                         }
+                                     ]
                      },
                      {
                          "name":  "POPUPS",
@@ -46,6 +74,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2026-12-25",
-                    "revision":  1
+                    "revision":  2
                 }
 }

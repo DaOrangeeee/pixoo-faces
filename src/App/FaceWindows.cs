@@ -60,6 +60,26 @@ namespace PixooFaces
             return delegate { return picked; };
         }
 
+        /// <summary>Choices shown as pictures, such as the styles of a face.</summary>
+        static Func<string> Gallery(Window w, StackPanel p, FaceSetting s, string now, ref Control first)
+        {
+            var room = new WrapPanel { Margin = new Thickness(-4, 0, -4, 0) }; AutomationProperties.SetName(room, s.Label); KeyboardNavigation.SetDirectionalNavigation(room, KeyboardNavigationMode.Contained); p.Children.Add(room);
+            string picked = now;
+            foreach (var x in s.Options)
+            {
+                var o = x; var all = new StackPanel(); ImageSource shown = null;
+                if (o.Picture != null)
+                    try { var to = new System.Windows.Media.Imaging.WriteableBitmap(256, 256, 96, 96, PixelFormats.Bgr32, null); FaceCard.Blow(FaceImage.Decode(FaceImage.ReadShared(o.Picture)).Frames[0], to); shown = to; }
+                    catch (System.IO.InvalidDataException e) { Log.Write("Style picture: " + e.Message); } catch (System.IO.IOException e) { Log.Write("Style picture: " + e.Message); } catch (UnauthorizedAccessException e) { Log.Write("Style picture: " + e.Message); }
+                var i = new Image { Source = shown, Width = 92, Height = 92 }; RenderOptions.SetBitmapScalingMode(i, BitmapScalingMode.HighQuality);
+                all.Children.Add(new Border { Background = Brushes.Black, CornerRadius = new CornerRadius(5), Padding = new Thickness(2), Child = i });
+                all.Children.Add(new TextBlock { Text = o.Label, FontSize = 12.5, Width = 96, MaxHeight = 34, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 4, 0, 6) });
+                var b = new RadioButton { Style = S(w, "Tile"), Content = all, GroupName = "tiles-" + s.Name, IsChecked = o.Value == now, Margin = new Thickness(0, 0, 0, 4) }; AutomationProperties.SetName(b, o.Label);
+                b.Checked += delegate { picked = o.Value; }; room.Children.Add(b); if (o.Value == now) first = first ?? b;
+            }
+            return delegate { return picked; };
+        }
+
         public static void SetUp(Window owner, Controller c, Face f, Action<string> openGuide, Action<string> notice, Action after)
         {
             StackPanel all; DockPanel foot; var d = New(owner, "Set up " + f.Name, 480, out all, out foot);
@@ -77,7 +97,8 @@ namespace PixooFaces
                 else
                 {
                     Head(all, s.Label + (s.Required ? "" : ""));
-                    if (s.Type == "choice" && s.Options.Count > 12) read[s.Name] = Picker(owner, all, s, now[s.Name]);
+                    if (s.Type == "choice" && s.Options.Count <= 24 && s.Options.Any(o => o.Picture != null)) read[s.Name] = Gallery(owner, all, s, now[s.Name], ref first);
+                    else if (s.Type == "choice" && s.Options.Count > 12) read[s.Name] = Picker(owner, all, s, now[s.Name]);
                     else if (s.Type == "choice")
                     {
                         var b = new ComboBox { ItemsSource = s.Options, SelectedItem = s.Options.FirstOrDefault(o => o.Value == now[s.Name]) }; AutomationProperties.SetName(b, s.Label);

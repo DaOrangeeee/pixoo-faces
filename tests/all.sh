@@ -19,7 +19,7 @@ if want "$1" logic; then        # no windows
   timeout 110 sh tests/run-maker-tests.sh engine > build/t-maker.txt 2>&1 &
   timeout 110 sh tests/run-community-tests.sh > build/t-community.txt 2>&1 &
   wait; show t-engine t-gallery t-maker t-community
-  command -v python > /dev/null && { timeout 110 python tests/faces_test.py > build/t-faces.txt 2>&1; show t-faces; }
+  command -v python > /dev/null && { timeout 110 python tests/faces_test.py > build/t-faces.txt 2>&1; timeout 290 python tests/face_styles.py > build/t-styles.txt 2>&1; show t-faces t-styles; }
 fi
 if want "$1" windows; then      # these can share the screen
   for x in window default lost; do timeout 90 $PS tests/app-tests.ps1 -Part $x < /dev/null > build/t-$x.txt 2>&1 & done

@@ -1,5 +1,5 @@
-"""Puts the faces together with tools/build-faces.ps1 and runs them against stand-in servers on this PC. Usage: python tests/faces_test.py [start of a test's name] [--previews]
-Everything is made up. No real server is contacted. --previews also saves the previews the faces ship with. Pictures land in build/faces-agent/shots."""
+"""Puts the faces together with tools/build-faces.ps1 and runs them against stand-in servers on this PC. Usage: python tests/faces_test.py [start of a test's name]
+Everything is made up. No real server is contacted. tests/face_styles.py makes the pictures the faces ship with. Pictures land in build/faces-agent/shots."""
 import atexit, base64, collections, hashlib, http.server, json, math, os, random, re, shutil, socket, struct, subprocess, sys, tempfile, threading, time, urllib.parse, zlib
 from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TOKEN = 'made-up-token-for-tests'
@@ -11,6 +11,7 @@ class Face:
         if '.' not in script: script = os.path.join(BUILT, script, script + '.ps1')
         env = dict(env, **{'FACE_SET_' + k: v for k, v in sets.items()})
         FACES.append(s); s.dir = tempfile.mkdtemp(prefix='pixoo face '); s.out = os.path.join(s.dir, 'face.png'); s.alerts = os.path.join(s.dir, 'Alerts'); os.mkdir(s.alerts); s.lines = []
+        if '_before' in env: env.pop('_before')(s.dir)
         e = dict(os.environ, FACE_OUTPUT=s.out, FACE_ALERTS=s.alerts, **env)
         s.p = subprocess.Popen(['powershell', '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', script], env=e, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
         threading.Thread(target=lambda: [s.lines.append(l.strip()) for l in s.p.stdout], daemon=True).start()
@@ -158,7 +159,7 @@ class Web:
                 code, body = r if isinstance(r, tuple) else (200, r); b = json.dumps(body).encode()
                 try: h.send_response(code); h.send_header('Content-Length', str(len(b))); h.end_headers(); h.wfile.write(b)
                 except OSError: pass
-        s.h = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); s.h.daemon_threads = True; s.url = 'http://127.0.0.1:%d' % s.h.server_port; threading.Thread(target=s.h.serve_forever, daemon=True).start()
+        s.h = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); s.h.daemon_threads = True; s.h.handle_error = lambda *a: None; s.url = 'http://127.0.0.1:%d' % s.h.server_port; threading.Thread(target=s.h.serve_forever, daemon=True).start()
     def env(s, **k): return dict({'PIXOO_FACE_TEST': s.url}, **k)
 def down_and_back(f, w, words):
     w.down = True; until('says it is down', lambda: words in f.last()); before = open(f.out, 'rb').read(); time.sleep(1.5); assert open(f.out, 'rb').read() == before; w.down = False; until('ok again', lambda: f.last() == 'ok')
@@ -322,7 +323,9 @@ class Sky(Web):
     def reply(s, p, q):
         if p == '/v1/search': return {'results': [{'name': 'Port Alder', 'latitude': 44.5, 'longitude': -68.25}]} if q['name'] in ('Port Alder', 'Port Alder, Maine') else {'results': [{'name': 'Port Alder Meadows', 'latitude': 1, 'longitude': 1}]} if q['name'] == 'Port Alder ME' else {'generationtime_ms': 1}
         assert q['latitude'] == '44.5' and q['longitude'] == '-68.25' and q['temperature_unit'] in ('celsius', 'fahrenheit'); d = datetime(2026, 6, 13)
-        return {'current': {'temperature_2m': s.now, 'weather_code': s.code, 'is_day': s.day}, 'daily': {'time': [(d + timedelta(i)).strftime('%Y-%m-%d') for i in range(4)], 'weather_code': s.codes, 'temperature_2m_max': s.hi, 'temperature_2m_min': s.lo}}
+        if 'hourly' in q: assert q['hourly'] == 'temperature_2m,precipitation_probability' and q['forecast_hours'] == '13'
+        n = 13 if 'hourly' in q else 0; hours = {'time': [(d + timedelta(hours=10 + i)).strftime('%Y-%m-%dT%H:%M') for i in range(n)], 'temperature_2m': [round(s.now + 7 * math.sin(i / 3.2) - i / 3, 1) for i in range(n)], 'precipitation_probability': [None if i == 12 else max(0, int(80 * math.sin((i - 5) / 2.4))) if i > 4 else 0 for i in range(n)]}
+        return {'current': {'temperature_2m': s.now, 'weather_code': s.code, 'is_day': s.day}, 'daily': {'time': [(d + timedelta(i)).strftime('%Y-%m-%d') for i in range(4)], 'weather_code': s.codes, 'temperature_2m_max': s.hi, 'temperature_2m_min': s.lo}, 'hourly': hours}
 def weather():
     w = Sky(); f = Face('weather', w.env(), CITY='Port Alder ME', UNITS='f')
     try:
@@ -359,22 +362,23 @@ def face_files():
         assert '_shared' not in open(os.path.join(p, j['script']), encoding='utf-8').read(); assert all(os.path.exists(os.path.join(p, j[k])) for k in ('preview', 'guide') if k in j), d
         for s in j['settings']:
             assert set(s) <= {'name', 'label', 'type', 'default', 'options', 'help', 'required'} and s['type'] in ('text', 'choice', 'number', 'switch') and re.fullmatch('[A-Z]+', s['name']), s
-            if s['type'] == 'choice': o = json.load(open(os.path.join(p, s['options']), encoding='utf-8')) if isinstance(s['options'], str) else s['options']; v = [x['value'] for x in o]; assert s['default'] in v and len(set(v)) == len(v) and all(set(x) == {'value', 'label'} and x['label'] for x in o), s
+            if s['type'] == 'choice': o = json.load(open(os.path.join(p, s['options']), encoding='utf-8')) if isinstance(s['options'], str) else s['options']; v = [x['value'] for x in o]; assert s['default'] in v and len(set(v)) == len(v) and all(set(x) - {'picture'} == {'value', 'label'} and x['label'] and os.path.exists(os.path.join(p, x.get('picture', ''))) for x in o), s
     ok('every face.json follows the rules')
 
-PREVIEWS = {'discord': 'discord-2-pop', 'twitch': 'twitch-2-chat', 'youtube': 'youtube-2-chat', 'clock': 'clock-1', 'weather': 'weather-1', 'minecraft-server': 'minecraft-6-history'}
 bad = 0; room = threading.Semaphore(14)      # more at once only makes them wait for each other
 def run(t):
     global bad
     with room:
         try: t()
         except Exception as e: bad += 1; print('FAIL', t.__name__, type(e).__name__, e)
-want = next((a for a in sys.argv[1:] if a[0] != '-'), '')
-shutil.rmtree(BUILT, ignore_errors=True)
-b = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(ROOT, 'tools', 'build-faces.ps1'), '-To', BUILT], stdin=subprocess.DEVNULL, capture_output=True, text=True)
-if b.returncode: sys.exit(b.stdout + b.stderr)
-ts = [threading.Thread(target=run, args=(t,)) for t in (clock_minute, youtube_main, sports_team, twitch_main, discord_main, discord_wrong, discord_intent, discord_no_server, discord_filters, sports_all, sports_quiet, sports_no_games, sports_not_found, sports_off_season, sports_baseball, sports_crowded,
-    twitch_busy, twitch_wrong, youtube_wrong, youtube_link, clock_looks, weather, weather_wrong, minecraft_main, minecraft_other, face_files) if t.__name__.startswith(want)]
-[(t.start(), time.sleep(.2)) for t in ts]; [t.join() for t in ts]
-if '--previews' in sys.argv and not bad: [shutil.copy(shot(s), os.path.join(ROOT, 'faces', f, 'preview.png')) for f, s in PREVIEWS.items() if os.path.exists(shot(s))]
-print('ALL PASSED' if not bad else '%d FAILED' % bad); sys.exit(bad)
+def build(to=BUILT):
+    shutil.rmtree(to, ignore_errors=True)
+    b = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(ROOT, 'tools', 'build-faces.ps1'), '-To', to], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if b.returncode: sys.exit(b.stdout + b.stderr)
+def main():
+    want = next((a for a in sys.argv[1:] if a[0] != '-'), ''); build()
+    ts = [threading.Thread(target=run, args=(t,)) for t in (clock_minute, youtube_main, sports_team, twitch_main, discord_main, discord_wrong, discord_intent, discord_no_server, discord_filters, sports_all, sports_quiet, sports_no_games, sports_not_found, sports_off_season, sports_baseball, sports_crowded,
+        twitch_busy, twitch_wrong, youtube_wrong, youtube_link, clock_looks, weather, weather_wrong, minecraft_main, minecraft_other, face_files) if t.__name__.startswith(want)]
+    [(t.start(), time.sleep(.2)) for t in ts]; [t.join() for t in ts]
+    print('ALL PASSED' if not bad else '%d FAILED' % bad); sys.exit(bad)
+if __name__ == '__main__': main()

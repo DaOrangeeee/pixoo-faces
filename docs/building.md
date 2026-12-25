@@ -30,7 +30,7 @@ sh tests/all.sh windows    # these open the app; leave the mouse alone
 sh tests/all.sh alone
 ```
 
-The tests of the live faces also need Python.
+The tests of the live faces also need Python. `python tests/face_styles.py` draws every style of every live face, also with long names and odd weather, into one sheet: `build/faces-agent/styles.png`. With `--save` it also remakes the pictures the faces ship with.
 
 ## Faces people share
 

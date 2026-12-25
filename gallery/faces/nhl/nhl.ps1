@@ -299,6 +299,46 @@ function Limit-Words([string]$plain, $font, $width) {
     return Limit-Text $plain $font $width
 }
 
+# ---------------- NICER DRAWING, for the styles ----------------
+function Mix-Color($a, $b, [double]$f) { return , @([int]($a[0] + ($b[0] - $a[0]) * $f), [int]($a[1] + ($b[1] - $a[1]) * $f), [int]($a[2] + ($b[2] - $a[2]) * $f)) }
+function Fill-Down($x, $y, $w, $h, $from, $to) { for ($n = 0; $n -lt $h; $n++) { Fill-Box $x ($y + $n) $w 1 (Mix-Color $from $to ($n / [Math]::Max(1, $h - 1))) } }
+function Fill-Round($x, $y, $w, $h, $c) { Fill-Box ($x + 1) $y ($w - 2) $h $c; Fill-Box $x ($y + 1) $w ($h - 2) $c }      # a box without its corners
+function Set-Dot([int]$x, [int]$y, $c, [double]$a = 1) {
+    if ($x -lt 0 -or $x -gt 63 -or $y -lt 0 -or $y -gt 63 -or $a -le 0) { return }; if ($a -gt 1) { $a = 1 }
+    $i = ($y * 64 + $x) * 3; $b = 1 - $a
+    $script:Px[$i] = [byte]($c[2] * $a + $script:Px[$i] * $b); $script:Px[$i + 1] = [byte]($c[1] * $a + $script:Px[$i + 1] * $b); $script:Px[$i + 2] = [byte]($c[0] * $a + $script:Px[$i + 2] * $b)
+}
+function Fill-Shade($x, $y, $w, $h, $c, [double]$a) { for ($j = $y; $j -lt $y + $h; $j++) { for ($k = $x; $k -lt $x + $w; $k++) { Set-Dot $k $j $c $a } } }      # see-through
+function Fill-Disc([double]$cx, [double]$cy, [double]$r, $c, [double]$a = 1) {
+    # a round shape with soft edges
+    for ($j = [int][Math]::Floor($cy - $r - 1); $j -le $cy + $r + 1; $j++) { for ($k = [int][Math]::Floor($cx - $r - 1); $k -le $cx + $r + 1; $k++) {
+        $d = $r + 0.5 - [Math]::Sqrt(($k - $cx) * ($k - $cx) + ($j - $cy) * ($j - $cy)); if ($d -gt 0) { Set-Dot $k $j $c ([Math]::Min(1.0, $d) * $a) }
+    } }
+}
+function Draw-Line([double]$x0, [double]$y0, [double]$x1, [double]$y1, [double]$thick, $c) {
+    # a smooth line of any direction
+    $dx = $x1 - $x0; $dy = $y1 - $y0; $long = [Math]::Max(0.001, $dx * $dx + $dy * $dy); $half = $thick / 2
+    for ($j = [int][Math]::Floor([Math]::Min($y0, $y1) - $half - 1); $j -le [Math]::Max($y0, $y1) + $half + 1; $j++) { for ($k = [int][Math]::Floor([Math]::Min($x0, $x1) - $half - 1); $k -le [Math]::Max($x0, $x1) + $half + 1; $k++) {
+        $t = (($k - $x0) * $dx + ($j - $y0) * $dy) / $long; if ($t -lt 0) { $t = 0 } elseif ($t -gt 1) { $t = 1 }
+        $ex = $k - $x0 - $t * $dx; $ey = $j - $y0 - $t * $dy; $d = $half + 0.5 - [Math]::Sqrt($ex * $ex + $ey * $ey); if ($d -gt 0) { Set-Dot $k $j $c $d }
+    } }
+}
+function Write-Shaded([string]$plain, $x, $y, $font, $from, $to, $scale = 1) {
+    # letters that change colour from top to bottom
+    foreach ($ch in $plain.ToCharArray()) {
+        $g = $font[[string]$ch]; if (-not $g) { $x += 3 * $scale; continue }
+        for ($r = 0; $r -lt $g.Length; $r++) { $c = Mix-Color $from $to ($r / [Math]::Max(1, $g.Length - 1)); $row = $g[$r]; for ($k = 0; $k -lt $row.Length; $k++) { if ($row[$k] -eq '#') { Fill-Box ($x + $k * $scale) ($y + $r * $scale) $scale $scale $c } } }
+        $x += ($g[0].Length + 1) * $scale
+    }
+}
+function Test-Letters([string]$plain, $font) { foreach ($ch in $plain.ToCharArray()) { if ($ch -ne ' ' -and -not $font[[string]$ch]) { return $false } }; return $true }      # can this font draw all of it?
+function Limit-Name([string]$plain, $font, $width) { $t = Limit-Words $plain $font $width; if ((Get-Width $t $font) * 2 -lt $width -and $t -ne $plain) { $t = (Limit-Text $plain $font $width).TrimEnd() }; return $t }      # whole words, unless too little would be left
+function Write-Clear([string]$plain, $x, $y, $font, $c, $scale = 1, $edge = @(0, 0, 0)) {
+    # letters with a dark edge, to read well on a picture
+    foreach ($d in @(1, 0), @(0, 1), @(1, 1), @(-1, 0), @(0, -1)) { Write-Text $plain ($x + $d[0]) ($y + $d[1]) $font $edge $scale }
+    Write-Text $plain $x $y $font $c $scale
+}
+
 # ---------------- PLAIN PICTURES ----------------
 $White = 240, 240, 240; $Muted = 150, 156, 176; $Ground = 14, 15, 24
 function Get-Light($c) { return ($c[0] * 299 + $c[1] * 587 + $c[2] * 114) / 1000 }
@@ -369,6 +409,8 @@ $Sport = 'hockey/nhl'; $Title = 'NHL'; $Kind = 'hockey'; $Everyone = ''; $Colleg
 # ---------------- SETTINGS, chosen in the app ----------------
 $Team = Get-Setting 'TEAM' 'all'            # 'all' or a team's number in the feed
 $PopUp = Get-Setting 'POPUPS' 'finals'      # 'finals', 'scores' or 'none'
+$Style = Get-Setting 'STYLE' 'list'         # 'list', or one game at a time: 'colors', 'stadium' or 'field'
+$OneByOne = $Style -in 'colors', 'stadium', 'field'; $PerPage = if ($OneByOne) { 1 } else { 3 }
 
 $Feed = "https://site.api.espn.com/apis/site/v2/sports/$Sport"; $Idle = 600; $LiveTeam = 30; $LiveAll = 45; $PageTime = 8; $PopGap = 12; $Retry = 60
 if ($TestWeb) { $Feed = "$TestWeb/$Sport"; $Idle = 2; $LiveTeam = 1; $LiveAll = 1; $PageTime = 1; $PopGap = 1; $Retry = 1 }
@@ -571,6 +613,133 @@ function Show-All($games, [int]$page) {
     Save-Face $env:FACE_OUTPUT
 }
 
+# ---------------- ONE GAME, IN THREE STYLES ----------------
+function Get-Facts($g) {
+    # what every style needs to know: the scores, who leads, and one line about how it stands
+    $w = Get-State $g; $a = 0; $b = 0; [void][int]::TryParse($g.First.Score, [ref]$a); [void][int]::TryParse($g.Second.Score, [ref]$b)
+    $score = $g.State -ne 'pre' -and $Dead -notcontains $g.Status; $live = $g.State -eq 'in'; $over = $g.Done -and $score
+    $line = ($w | Where-Object { $_ }) -join ' '; $brief = $line
+    if ($g.State -eq 'pre' -and $Dead -notcontains $g.Status) { $line = $(if ($g.Local.Date -eq [datetime]::Today) { 'TODAY' } elseif (($g.Local.Date - [datetime]::Today).TotalDays -le 6) { $g.Local.ToString('ddd', $Inv).ToUpperInvariant() } else { Format-Day $g.Local }) + ' ' + $w[0] }
+    elseif ($over -and $g.Local.Date -ne [datetime]::Today) { $line += ' ' + (Format-Day $g.Local) }
+    return @{ Score = $score; Live = $live; Over = $over; Line = $line; Brief = $brief; Word = $w[0]; More = $w[1]; LostFirst = ($over -and $a -lt $b); LostSecond = ($over -and $b -lt $a) }
+}
+function Get-Fitting([string]$text, $room, $fonts) { foreach ($f in $fonts) { if ((Test-Letters $text $f[0]) -and (Get-Width $text $f[0]) * $f[1] + $f[1] - 1 -le $room) { return $f } }; return $fonts[-1] }
+function Write-Fitting([string]$text, $x, $y, $tall, $room, $c, $fonts, [bool]$middle, $edge) {
+    # the largest letters that fit, in the middle of the space's height
+    $f = Get-Fitting $text $room $fonts; if ((Get-Width $text $f[0]) * $f[1] -gt $room) { $text = Limit-Text $text $f[0] $room }
+    $wide = ((Get-Width $text $f[0]) + 1) * $f[1] - $f[1]; $high = $(if ($f[0] -eq $Small) { 5 } else { 7 }) * $f[1]
+    if ($middle) { $x += [Math]::Floor(($room - $wide) / 2) }; $y += [Math]::Floor(($tall - $high) / 2)
+    if ($edge) { Write-Clear $text $x $y $f[0] $c $f[1] $edge } else { Write-Text $text $x $y $f[0] $c $f[1] }
+}
+$Sizes = @(@($Big, 2), @($Mid, 2), @($Big, 1), @($Mid, 1), @($Small, 1))
+function Write-Foot([int]$page, [int]$pages, $c) {
+    # which game this is: small dots, or numbers when there are many
+    if ($pages -le 1) { return }
+    if ($pages -le 12) { $x = 32 - [Math]::Floor(($pages * 4 - 2) / 2); for ($i = 0; $i -lt $pages; $i++) { Fill-Box ($x + $i * 4) 62 2 1 $(if ($i -eq $page) { $White } else { $c }) } }
+    else { Fill-Box 0 62 64 1 (Mix-Color (0, 0, 0) $c 0.6); Fill-Box ([Math]::Floor($page * 64 / $pages)) 62 ([Math]::Max(3, [Math]::Ceiling(64 / $pages))) 1 $White }
+}
+
+# team colours: the two teams as blocks of their own colour
+function Show-Colors($g, [int]$page, [int]$pages) {
+    Clear-Face (6, 7, 12); $f = Get-Facts $g; $y = 0
+    foreach ($side in @($g.First, $f.LostFirst), @($g.Second, $f.LostSecond)) {
+        $t = $side[0]; $c = Get-Bright $t.Color 45; $lost = $side[1]; if ($lost) { $c = Mix-Color $c (10, 11, 18) 0.62 }
+        Fill-Down 0 $y 64 23 (Mix-Color $c (255, 255, 255) 0.10) (Mix-Color $c (0, 0, 0) 0.22); Fill-Box 0 $y 64 1 (Mix-Color $c (255, 255, 255) 0.35)
+        # slanted stripes, like on a jersey
+        for ($n = 0; $n -lt 23; $n++) { $x = 60 - $n; foreach ($k in 0, 1, 2, 6, 7) { Set-Dot ($x + $k - 6) ($y + $n) (255, 255, 255) 0.07 } }
+        $ink = if ((Get-Light $c) -gt 150) { @(12, 14, 24) } elseif ($lost) { @(150, 154, 170) } else { @(255, 255, 255) }
+        $room = 60; if ($f.Score) { $s = Get-Fitting $t.Score 36 $Sizes; $wide = ((Get-Width $t.Score $s[0]) + 1) * $s[1] - $s[1]; Fill-Shade (60 - $wide) ($y + 1) ($wide + 4) 22 $(if ($ink[0] -lt 40) { @(255, 255, 255) } else { @(0, 0, 0) }) 0.24; Write-Text $t.Score (62 - $wide) ($y + 12 - [Math]::Floor(7 * $s[1] / 2)) $s[0] $ink $s[1]; $room -= $wide + 5 }
+        $rank = if ($t.Rank) { [string]$t.Rank } else { '' }
+        if ($rank -and -not $f.Score) { $wide = Get-Width "#$rank" $Mid; Write-Text "#$rank" (62 - $wide) ($y + 9) $Mid (Mix-Color $ink $c 0.25); $room -= $wide + 3; $rank = '' }
+        if ($rank) { Write-Text $rank 2 ($y + 2) $Small (Mix-Color $ink $c 0.25) }
+        Write-Fitting $t.Abbr 2 ($y + $(if ($rank) { 6 } else { 1 })) $(if ($rank) { 17 } else { 22 }) $room $ink $(if ($rank) { , @($Big, 1) + $Sizes[3..4] } else { $Sizes }) $false $null
+        $y += 24
+    }
+    if ($f.Live) { Fill-Round 1 50 62 11 $Red; Write-Fitting $f.Line 3 50 11 58 $White $Sizes[2..4] $true $null }
+    else { Write-Fitting $f.Line 1 49 12 62 $(if ($f.Over) { @(200, 206, 222) } elseif ($f.Score) { $Muted } else { $Gold }) $Sizes[2..4] $true $null }
+    Write-Foot $page $pages (70, 76, 100)
+}
+
+# stadium: a board of light bulbs, with the unlit ones showing
+$Segments = @{ '0' = 'abcdef'; '1' = 'bc'; '2' = 'abged'; '3' = 'abgcd'; '4' = 'fgbc'; '5' = 'afgcd'; '6' = 'afgedc'; '7' = 'abc'; '8' = 'abcdefg'; '9' = 'abfgcd'; ' ' = '' }
+function Draw-Segments([string]$ch, $x, $y, $w, $h, $on, $off) {
+    $half = [Math]::Floor(($h - 3) / 2); $lit = [string]$Segments[$ch]
+    foreach ($s in @('a', 1, 0, ($w - 2), 2), @('g', 1, ($half + 1), ($w - 2), 2), @('d', 1, ($h - 2), ($w - 2), 2), @('f', 0, 1, 2, $half), @('b', ($w - 2), 1, 2, $half), @('e', 0, ($half + 2), 2, $half), @('c', ($w - 2), ($half + 2), 2, $half)) { if (-not $lit.Contains($s[0])) { Fill-Box ($x + $s[1]) ($y + $s[2]) $s[3] $s[4] $off } }
+    foreach ($s in @('a', 1, 0, ($w - 2), 2), @('g', 1, ($half + 1), ($w - 2), 2), @('d', 1, ($h - 2), ($w - 2), 2), @('f', 0, 1, 2, $half), @('b', ($w - 2), 1, 2, $half), @('e', 0, ($half + 2), 2, $half), @('c', ($w - 2), ($half + 2), 2, $half)) { if ($lit.Contains($s[0])) { Fill-Box ($x + $s[1]) ($y + $s[2]) $s[3] $s[4] $on } }
+}
+function Show-Stadium($g, [int]$page, [int]$pages) {
+    $f = Get-Facts $g; $amber = 255, 176, 40; $bulb = 255, 74, 48; $board = 10, 22, 20
+    Clear-Face (3, 5, 6); Fill-Round 0 0 64 64 (92, 100, 112); Fill-Box 1 1 62 62 (38, 44, 52); Fill-Box 2 2 60 60 $board; for ($y = 3; $y -lt 62; $y += 2) { Fill-Box 2 $y 60 1 (8, 18, 17) }
+    Write-Middle $Title 4 $Small (Mix-Color $board $amber 0.8); Fill-Box 5 11 54 1 (40, 66, 58)
+    $x = 3
+    foreach ($side in @($g.First, $f.LostFirst), @($g.Second, $f.LostSecond)) {
+        $t = $side[0]; $on = if ($side[1]) { Mix-Color $board $bulb 0.55 } else { $bulb }
+        Write-Fitting $t.Abbr $x 13 9 28 $(if ($side[1]) { Mix-Color $board $amber 0.6 } else { $amber }) $Sizes[2..4] $true $null
+        $s = if ($f.Score) { [string]$t.Score } else { '' }; if ($s.Length -gt 3) { $s = $s.Substring(0, 3) }; $wide = if ($s.Length -eq 3) { 7 } else { 11 }; $count = if ($s.Length -eq 3) { 3 } else { 2 }; $s = $s.PadLeft($count); $left = $x + [Math]::Floor((28 - ($count * ($wide + 2) - 2)) / 2)
+        for ($i = 0; $i -lt $count; $i++) { Draw-Segments ([string]$s[$i]) ($left + $i * ($wide + 2)) 24 $wide 17 $on (30, 20, 20) }
+        Fill-Box ($x + 2) 43 24 1 (Get-Bright $t.Color 110); $x += 30
+    }
+    foreach ($y in 29, 35) { Fill-Box 31 $y 2 2 $(if ($f.Live) { $amber } else { Mix-Color $board $amber 0.25 }) }
+    Fill-Round 4 47 56 12 (4, 9, 9); Write-Fitting $(if ((Get-Width $f.Line $Small) -le 52) { $f.Line } else { $f.Brief }) 6 47 12 52 $(if ($f.Live) { @(110, 255, 140) } else { $amber }) $Sizes[2..4] $true $null
+    if ($pages -gt 1) { if ($pages -le 12) { $x = 32 - [Math]::Floor(($pages * 4 - 2) / 2); for ($i = 0; $i -lt $pages; $i++) { Fill-Box ($x + $i * 4) 60 2 1 $(if ($i -eq $page) { $amber } else { 50, 60, 54 }) } } }
+}
+
+# field: where the game is played, seen from above
+function Draw-Field($g) {
+    $one = Get-Bright $g.First.Color 40; $two = Get-Bright $g.Second.Color 40; $chalk = 255, 255, 255
+    if ($Kind -eq 'football') {
+        for ($x = 0; $x -lt 64; $x++) { $c = if ([Math]::Floor(($x - 8) / 6) % 2) { 34, 122, 52 } else { 28, 106, 46 }; Fill-Box $x 0 1 64 $c }
+        Fill-Box 0 0 7 64 $one; Fill-Box 57 0 7 64 $two; Fill-Box 7 0 1 64 $chalk; Fill-Box 56 0 1 64 $chalk
+        for ($x = 14; $x -lt 56; $x += 6) { for ($y = 0; $y -lt 64; $y++) { Set-Dot $x $y $chalk 0.38 } }
+        for ($x = 9; $x -lt 56; $x += 2) { foreach ($y in 21, 42) { Set-Dot $x $y $chalk 0.5 } }
+    } elseif ($Kind -in 'basketball', 'halves') {
+        for ($y = 0; $y -lt 64; $y++) { $c = (@(206, 140, 78), @(198, 132, 72), @(212, 147, 84))[[Math]::Floor($y / 4) % 3]; Fill-Box 0 $y 64 1 $c }
+        for ($y = 0; $y -lt 64; $y += 4) { for ($x = ($y * 7) % 19; $x -lt 64; $x += 19) { Fill-Box $x $y 1 4 (178, 116, 62) } }
+        Fill-Box 0 21 13 22 $one; Fill-Box 51 21 13 22 $two; foreach ($b in @(0, 21, 13, 1), @(0, 42, 13, 1), @(13, 21, 1, 22), @(51, 21, 13, 1), @(51, 42, 13, 1), @(50, 21, 1, 22), @(31, 0, 2, 64)) { Fill-Box $b[0] $b[1] $b[2] $b[3] $chalk }
+        for ($n = 0; $n -lt 90; $n++) { $a = $n * [Math]::PI / 45; Set-Dot ([int](31.5 + 11 * [Math]::Cos($a))) ([int](31.5 + 11 * [Math]::Sin($a))) $chalk }
+        for ($n = -30; $n -le 30; $n++) { $a = $n * [Math]::PI / 60; $dx = 25 * [Math]::Cos($a); $dy = 27 * [Math]::Sin($a); Set-Dot ([int]$dx) ([int](31.5 + $dy)) $chalk 0.8; Set-Dot ([int](63 - $dx)) ([int](31.5 + $dy)) $chalk 0.8 }
+    } elseif ($Kind -eq 'baseball') {
+        for ($y = 0; $y -lt 64; $y++) { for ($x = 0; $x -lt 64; $x++) { $c = if ([Math]::Floor(($x + $y) / 7) % 2) { 40, 128, 58 } else { 34, 114, 50 }; Set-Dot $x $y $c } }
+        Fill-Disc 31.5 46 25 (176, 116, 70); for ($n = 0; $n -lt 17; $n++) { Fill-Box (31 - $n) (30 + $n) (2 + 2 * $n) 1 (38, 122, 55); Fill-Box (31 - $n) (63 - $n) (2 + 2 * $n) 1 (38, 122, 55) }
+        Fill-Disc 31.5 46 3 (176, 116, 70); Draw-Line 31.5 63 -14 17.5 1 $chalk; Draw-Line 31.5 63 77 17.5 1 $chalk; foreach ($b in @(30, 28), @(13, 45), @(47, 45), @(30, 61)) { Fill-Box $b[0] $b[1] 3 3 $chalk }
+        Fill-Box 0 0 32 4 $one; Fill-Box 32 0 32 4 $two
+    } else {
+        Fill-Down 0 0 64 64 (226, 240, 250) (204, 226, 242); Fill-Box 0 0 5 64 $one; Fill-Box 59 0 5 64 $two; Fill-Box 5 0 1 64 (200, 40, 50); Fill-Box 58 0 1 64 (200, 40, 50)
+        Fill-Box 20 0 2 64 (40, 90, 200); Fill-Box 42 0 2 64 (40, 90, 200); Fill-Box 31 0 2 64 (210, 40, 50)
+        for ($n = 0; $n -lt 90; $n++) { $a = $n * [Math]::PI / 45; Set-Dot ([int](31.5 + 10 * [Math]::Cos($a))) ([int](31.5 + 10 * [Math]::Sin($a))) (40, 90, 200) }
+        foreach ($p in @(13, 14), @(13, 49), @(50, 14), @(50, 49)) { Fill-Disc $p[0] $p[1] 1.6 (210, 40, 50) }
+    }
+}
+function Show-Field($g, [int]$page, [int]$pages) {
+    Clear-Face $null; Draw-Field $g; $f = Get-Facts $g; $x = 2
+    foreach ($side in @($g.First, $f.LostFirst), @($g.Second, $f.LostSecond)) {
+        $t = $side[0]; $c = Get-Bright $t.Color 60; $ink = if ((Get-Light $c) -gt 150) { @(12, 14, 24) } else { @(255, 255, 255) }
+        Fill-Shade ($x + 1) 15 28 32 (0, 0, 0) 0.45; Fill-Round $x 14 29 32 (13, 15, 24); Fill-Round $x 14 29 11 $c; Fill-Box $x 24 29 1 (Mix-Color $c (0, 0, 0) 0.45)
+        Write-Fitting $t.Abbr ($x + 1) 14 10 27 $ink $Sizes[2..4] $true $null
+        if ($f.Score) { Write-Fitting $t.Score ($x + 1) 26 19 27 $(if ($side[1]) { @(130, 136, 156) } else { @(255, 255, 255) }) $Sizes $true $null }
+        elseif ($t.Rank) { Write-Fitting "#$($t.Rank)" ($x + 1) 26 19 27 $RankColor $Sizes[3..4] $true $null } else { Write-Fitting $(if ($x -eq 2) { 'AWAY' } else { 'HOME' }) ($x + 1) 26 19 27 $Muted $Sizes[4..4] $true $null }
+        $x += 31
+    }
+    $k = Get-Fitting $f.Line 58 $Sizes[2..4]; $wide = [Math]::Min(62, (Get-Width $f.Line $k[0]) + 6); $left = 32 - [Math]::Floor($wide / 2)
+    Fill-Round $left 49 $wide 11 $(if ($f.Live) { $Red } else { @(13, 15, 24) }); Write-Fitting $f.Line ($left + 1) 49 11 ($wide - 2) $(if ($f.Live -or $f.Over) { @(255, 255, 255) } else { $Gold }) $Sizes[2..4] $true $null
+    Fill-Round 20 2 24 9 (13, 15, 24); Write-Fitting $Title 21 2 9 22 (225, 230, 240) $Sizes[4..4] $true $null
+    Write-Foot $page $pages (120, 126, 140)
+}
+function Show-Game($g, [int]$page, [int]$pages) {
+    switch ($Style) { 'colors' { Show-Colors $g $page $pages } 'stadium' { Show-Stadium $g $page $pages } default { Show-Field $g $page $pages } }
+    Save-Face $env:FACE_OUTPUT
+}
+function Get-TeamPages($games) {
+    # one team, one game at a time: the game being played, else the last one and the next two
+    $good = @($games | Where-Object { $Dead -notcontains $_.Status }); $live = @($good | Where-Object { $_.State -eq 'in' }); if ($live.Count) { return @($live[0]) }
+    return @(@($good | Where-Object { $_.Done } | Select-Object -Last 1) + @($good | Where-Object { $_.State -eq 'pre' -and $_.Utc -gt [datetime]::UtcNow.AddHours(-12) } | Select-Object -First 2))
+}
+function Show-Page($games, [int]$page) {
+    # whatever this face shows right now
+    if (-not $OneByOne) { if ($Team -eq 'all') { Show-All $games $page } else { Show-Team $games }; return }
+    if ($games.Count) { Show-Game $games[$page] $page $games.Count } elseif ($Team -eq 'all') { Show-All $games 0 } else { Show-Notice $Title $BarColors[$Kind] ('NO GAMES', 'SET YET') }
+}
+
 # ---------------- POP-UPS ----------------
 $script:Before = @{}        # game -> what it looked like at the last look
 $script:Pops = New-Object Collections.ArrayList; $script:NextPop = [datetime]::MinValue
@@ -610,18 +779,19 @@ function Show-Pop($g, [string]$what) {
 function Send-Pops { if ($script:Pops.Count -and [datetime]::UtcNow -ge $script:NextPop) { $p = $script:Pops[0]; $script:Pops.RemoveAt(0); $script:NextPop = [datetime]::UtcNow.AddSeconds($PopGap); Show-Pop $p.Game $p.What } }
 
 # ---------------- RUN ----------------
-$script:Mine = $null; $games = @(); $drawn = $false; $page = 0; $flip = [datetime]::MaxValue; $scheduleAt = [datetime]::MinValue; $fails = 0
+$script:Mine = $null; $games = @(); $shown = @(); $pages = 1; $drawn = $false; $page = 0; $flip = [datetime]::MaxValue; $scheduleAt = [datetime]::MinValue; $fails = 0
 if ($Team -notmatch '^(all|\d+)$') { $Team = 'all' }
 while ($true) {
     try {
         if ($Team -eq 'all') {
-            $games = @(Get-Today); $pages = [Math]::Max(1, [Math]::Ceiling($games.Count / 3)); if ($page -ge $pages) { $page = 0 }
-            $wait = Get-Wait $games $LiveAll; Show-All $games $page; if ($flip -eq [datetime]::MaxValue) { $flip = [datetime]::UtcNow.AddSeconds($PageTime) }
+            $games = @(Get-Today); $shown = $games; $pages = [Math]::Max(1, [Math]::Ceiling($games.Count / $PerPage)); if ($page -ge $pages) { $page = 0 }
+            $wait = Get-Wait $games $LiveAll; Show-Page $shown $page; if ($flip -eq [datetime]::MaxValue) { $flip = [datetime]::UtcNow.AddSeconds($PageTime) }
         } else {
             if ([datetime]::UtcNow -ge $scheduleAt) { Update-Ranks; $games = @(Get-Schedule); $scheduleAt = [datetime]::UtcNow.AddSeconds($Idle) }
             # the schedule is slow to change, so ask for a game that is on by itself
             for ($i = 0; $i -lt $games.Count; $i++) { if (Test-Near $games[$i]) { $new = Read-Game (Get-Feed "$Feed/scoreboard/$($games[$i].Id)"); if ($new) { $games[$i] = $new; if ($new.Done) { $scheduleAt = [datetime]::UtcNow.AddSeconds([Math]::Min(120, $Idle)) } } } }
-            Show-Team $games; $wait = [Math]::Min((Get-Wait $games $LiveTeam), [Math]::Max(1, ($scheduleAt - [datetime]::UtcNow).TotalSeconds))
+            $shown = if ($OneByOne) { @(Get-TeamPages $games) } else { $games }; $pages = if ($OneByOne) { [Math]::Max(1, @($shown).Count) } else { 1 }; if ($page -ge $pages) { $page = 0 }
+            Show-Page @($shown) $page; if ($flip -eq [datetime]::MaxValue) { $flip = [datetime]::UtcNow.AddSeconds($PageTime) }; $wait = [Math]::Min((Get-Wait $games $LiveTeam), [Math]::Max(1, ($scheduleAt - [datetime]::UtcNow).TotalSeconds))
         }
         Add-Pops $games; $drawn = $true; $fails = 0; Write-Output 'ok'
     } catch {
@@ -633,7 +803,7 @@ while ($true) {
     $until = [datetime]::UtcNow.AddSeconds($wait)
     while ([datetime]::UtcNow -lt $until) {
         Send-Pops
-        if ($Team -eq 'all' -and $games.Count -gt 3 -and [datetime]::UtcNow -ge $flip) { $page = ($page + 1) % $pages; Show-All $games $page; $flip = [datetime]::UtcNow.AddSeconds($PageTime) }
+        if ($pages -gt 1 -and [datetime]::UtcNow -ge $flip) { $page = ($page + 1) % $pages; Show-Page @($shown) $page; $flip = [datetime]::UtcNow.AddSeconds($PageTime) }
         Start-Sleep -Milliseconds 250
     }
 }

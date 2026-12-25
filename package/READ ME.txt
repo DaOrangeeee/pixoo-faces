@@ -28,7 +28,8 @@ live faces to change. Pictures and animations have no script.
 GET MORE FACES
 Choose Get faces, pick a category and choose Add. If a face needs something
 from you, like your city, its card shows "Set up". To follow one team, open
-the "..." menu of a sports face and choose Set up.
+the "..." menu of a sports face and choose Set up. That is also where you
+pick how a live face looks: each one has several styles.
 
 MAKE A FACE
 Choose Make a face to draw or animate your own. "Show on Pixoo" shows it on

@@ -67,7 +67,7 @@ function Read-Chat {
         $words = Get-Readable ([string]$s.displayMessage); if (-not $words -or -not $i.authorDetails) { continue }
         $sent = [DateTimeOffset]::Parse([string]$s.publishedAt, $Inv); $id = [string]$i.authorDetails.channelId
         $m = @{ Id = [string]$i.id; UserId = $id; Name = ([string]$i.authorDetails.displayName).TrimStart('@'); Color = (Get-NameColor $id); Text = $words; Time = $sent; Where = $script:Title; Picture = [string]$i.authorDetails.profileImageUrl }
-        $script:Latest = @(@($script:Latest) + $m | Select-Object -Last 3); $changed = $true
+        $script:Latest = @(@($script:Latest) + $m | Select-Object -Last $KeepLast); $changed = $true
         if (-not $first -and ([DateTimeOffset]::Now - $sent).TotalSeconds -lt 120 -and ($PopUp -eq 'all' -or ($PopUp -eq 'mentions' -and $Word -and (Test-Mention $words $Word)))) { [void]$script:Waiting.Add($m) }
     }
     if ($changed -or $first) { Show-Latest $script:Title ('LIVE NOW', 'WAITING FOR CHAT') }
