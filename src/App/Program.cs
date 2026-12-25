@@ -25,7 +25,7 @@ namespace PixooFaces
         public static bool Restart(Action quit) { restart = true; quit(); restart = Quitting; return Quitting; }      // false when the person keeps unsaved work open
         static bool Quitting;
         public static Version Version { get { return Updater.Short(Assembly.GetExecutingAssembly().GetName().Version); } }
-        public static string UpdateServer, GalleryServer, PicturesFolder;      // tests only
+        public static string UpdateServer, GalleryServer, CommunityServer, PicturesFolder;      // tests only
 
         /// <summary>--tray starts without the window. --data "folder" keeps settings elsewhere (used by the tests).</summary>
         [STAThread]
@@ -36,6 +36,7 @@ namespace PixooFaces
             string id = "PixooFaces" + (data == null ? "" : "-" + (uint)data.ToLowerInvariant().GetHashCode());
             int from = Array.IndexOf(args, "--update-from");
             int shop = Array.IndexOf(args, "--gallery-from"), pics = Array.IndexOf(args, "--pictures-to");
+            int club = Array.IndexOf(args, "--community-from"); CommunityServer = club >= 0 && club + 1 < args.Length ? args[club + 1] : at >= 0 ? "off" : null;      // a test never reaches the real one
             GalleryServer = shop >= 0 && shop + 1 < args.Length ? args[shop + 1] : null; PicturesFolder = pics >= 0 && pics + 1 < args.Length ? args[pics + 1] : null;
             UpdateServer = from >= 0 && from + 1 < args.Length ? args[from + 1] : null;
             if (AppFolder.StartsWith(Path.GetTempPath().TrimEnd('\\'), StringComparison.OrdinalIgnoreCase) && AppFolder.IndexOf(".zip", StringComparison.OrdinalIgnoreCase) >= 0)

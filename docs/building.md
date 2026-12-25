@@ -16,7 +16,8 @@ This makes `build\release\Pixoo Faces`, the same folder people download: the pro
 | `src/App` | The windows |
 | `src/Maker` | The face maker's drawing engine |
 | `faces` | Sources of the live faces and the art |
-| `gallery` | What **Get faces** offers. Made by the tools below, not by hand |
+| `gallery` | The faces that come with this project. Made by the tools below, not by hand |
+| `server` | The rules of the sharing server, as SQL for Supabase, in the order they were applied |
 
 ## Tests
 
@@ -31,7 +32,15 @@ sh tests/all.sh alone
 
 The tests of the live faces also need Python.
 
-## Look after the gallery
+## Faces people share
+
+`src/Community.cs` logs people in and sends, lists and approves faces. The server is a free Supabase project. The key in that file is public on purpose: what someone may do is decided by the rules in `server`, not by the app.
+
+An owner of the project sees **Review faces** under **Get faces**, **Account**: approve, decline, remove, ban. `.github/workflows/awake.yml` asks the server something twice a week, because free projects pause when nobody uses them.
+
+The tests never reach the real server. To try the app against it with separate settings, start it with `--data some-folder --community-from real`.
+
+## Look after this project's own gallery
 
 | | |
 |---|---|

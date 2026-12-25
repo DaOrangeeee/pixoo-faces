@@ -20,6 +20,9 @@ jobs:
       - name: Test the gallery
         shell: bash
         run: sh tests/run-gallery-tests.sh
+      - name: Test logging in and sharing
+        shell: bash
+        run: sh tests/run-community-tests.sh
       - name: Check that the gallery list is complete
         shell: bash
         run: |

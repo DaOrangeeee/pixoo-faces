@@ -171,6 +171,7 @@ namespace PixooFaces
             Get<Button>("UpdateNow").Click += delegate { Install(); };
             Get<Button>("UpdateNews").Click += delegate { OpenPath(Updater.ProjectPage + "/releases/latest"); };
             Get<Button>("UpdateLater").Click += delegate { Get<Border>("UpdateBox").Visibility = Visibility.Collapsed; };
+            Get<Button>("Star").Click += delegate { OpenPath(Updater.ProjectPage); }; Get<Button>("StepStar").Click += delegate { OpenPath(Updater.ProjectPage); };
             Get<Button>("OpenProject").Click += delegate { OpenPath(Updater.ProjectPage); };
             daily = new DispatcherTimer { Interval = TimeSpan.FromSeconds(Program.UpdateServer != null ? 1 : 3) };
             daily.Tick += delegate { daily.Interval = TimeSpan.FromHours(24); if (c.Settings.CheckForUpdates) LookForUpdate(false); };
@@ -319,7 +320,7 @@ namespace PixooFaces
                 Item(m, "Copy picture for sharing", delegate { CopyPicture(k); });
                 string draw = !k.Face.IsScript ? k.Face.PictureFile : null;
                 if (draw != null) Item(m, "Edit in face maker", delegate { OpenMaker(draw); });
-                if (k.Face.Folder == null || Same(k.Face.Folder.TrimEnd('\\'), c.Store.Root.TrimEnd('\\')) || !Gallery.CameFromGallery(k.Face.Folder)) Item(m, "Share with the community", delegate { FaceWindows.Share(W, k.Face, Path.Combine(data, "Shared"), OpenPath, delegate(string zip) { Process.Start("explorer.exe", "/select,\"" + zip + "\""); }, Notice); });
+                if (k.Face.Folder == null || Same(k.Face.Folder.TrimEnd('\\'), c.Store.Root.TrimEnd('\\')) || !Gallery.CameFromGallery(k.Face.Folder)) Item(m, "Share with the community", delegate { AccountWindows.Share(W, community, k.Face, Path.Combine(data, "Shared"), Notice, AccountChanged); });
                 m.Items.Add(new Separator());
             }
             Item(m, "Open file location", delegate { Locate(k); });
@@ -373,6 +374,7 @@ namespace PixooFaces
             Get<RadioButton>(get ? "TabGet" : "TabMine").IsChecked = true;
             Get<FrameworkElement>("Scroller").Visibility = get ? Visibility.Collapsed : Visibility.Visible; Get<FrameworkElement>("GetScroller").Visibility = get ? Visibility.Visible : Visibility.Collapsed;
             Get<FrameworkElement>("Add").Visibility = Get<FrameworkElement>("OpenFolder").Visibility = get ? Visibility.Collapsed : Visibility.Visible;
+            Get<FrameworkElement>("AccountButton").Visibility = get ? Visibility.Visible : Visibility.Collapsed;
             if (get) { statesAt = DateTime.MinValue; LoadGallery(false); }      // the list may have grown since the app started
             Refresh();
         }
@@ -397,15 +399,41 @@ namespace PixooFaces
         }
 
         // ---- get faces ----
-        Gallery gallery; List<GalleryCard> offers; bool loading; string galleryProblem;
+        Gallery gallery; Community community; int waiting; List<GalleryCard> offers; bool loading; string galleryProblem;
         readonly ObservableCollection<GalleryCard> getCards = new ObservableCollection<GalleryCard>();
 
         void SetUpGallery()
         {
-            gallery = new Gallery(data, Program.GalleryServer); Get<ItemsControl>("GetGrid").ItemsSource = getCards;
+            community = new Community(data, Program.CommunityServer); AccountChanged();
+            Get<Button>("AccountButton").Click += delegate { OpenAccount(); }; Get<Button>("OpenAccount").Click += delegate { OpenAccount(); };
+            gallery = new Gallery(data, Program.GalleryServer) { SharedFile = community.PublicFile }; Get<ItemsControl>("GetGrid").ItemsSource = getCards;
             Get<RadioButton>("TabMine").Checked += delegate { ShowTab(false); }; Get<RadioButton>("TabGet").Checked += delegate { ShowTab(true); };
             Get<Button>("Make").Click += delegate { OpenMaker(null); };
             Get<Button>("EmptyButton").Click += delegate { if (getting) LoadGallery(true); else ShowTab(true); };
+        }
+
+        void OpenAccount() { AccountWindows.Open(W, community, Notice, AccountChanged, Review); }
+        void Review() { ReviewWindow.Open(W, community, delegate { AccountChanged(); LoadGallery(true); }); }
+
+        /// <summary>After logging in or out. Owners also see how many faces wait for them.</summary>
+        void AccountChanged()
+        {
+            waiting = 0; ShowAccount();
+            if (community.LoggedIn) System.Threading.ThreadPool.QueueUserWorkItem(delegate
+            {
+                int n = 0; try { if (community.Me().Owner) n = community.WaitingCount(); } catch (Exception e) { Log.Write("Account: " + e.Message); }
+                W.Dispatcher.BeginInvoke(new Action(delegate { waiting = n; ShowAccount(); }));
+            });
+        }
+
+        void ShowAccount() { Get<Button>("AccountButton").Content = Get<Button>("OpenAccount").Content = !community.LoggedIn ? "Log in" : waiting > 0 ? "Account (" + waiting + ")" : "Account"; }
+
+        /// <summary>The menu on a face that someone shared through the app.</summary>
+        void MoreShared(GalleryCard k, object from)
+        {
+            var m = new ContextMenu { PlacementTarget = from as UIElement, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom }; m.Resources = W.Resources;
+            Item(m, "Report this face", delegate { AccountWindows.Report(W, community, k.Face, Notice, AccountChanged); });
+            m.IsOpen = true;
         }
 
         void LoadGallery(bool fresh)
@@ -415,14 +443,14 @@ namespace PixooFaces
             System.Threading.ThreadPool.QueueUserWorkItem(delegate
             {
                 List<GalleryFace> got = null; string wrong = null;
-                try { got = gallery.Load(fresh); } catch (GalleryException e) { wrong = e.Message; } catch (Exception e) { Log.Write("Gallery: " + e); wrong = "The gallery could not be read. Try again later."; }
+                try { got = gallery.Load(fresh); var more = community.Approved(); gallery.Tidy(more, "shared"); got.AddRange(more); } catch (GalleryException e) { wrong = e.Message; } catch (Exception e) { Log.Write("Gallery: " + e); wrong = "The gallery could not be read. Try again later."; }
                 W.Dispatcher.BeginInvoke(new Action(delegate
                 {
                     loading = false; galleryProblem = wrong;
                     if (got != null)
                     {
                         var had = offers ?? new List<GalleryCard>(); statesAt = DateTime.MinValue;
-                        offers = got.Select(f => had.FirstOrDefault(k => k.Face.Id == f.Id && k.Face.Revision == f.Revision && k.Face.Files.Select(x => x.Sha256).SequenceEqual(f.Files.Select(x => x.Sha256))) ?? new GalleryCard(f, GetFace)).OrderBy(k => k.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+                        offers = got.Select(f => had.FirstOrDefault(k => k.Face.Id == f.Id && k.Face.Revision == f.Revision && k.Face.Files.Select(x => x.Sha256).SequenceEqual(f.Files.Select(x => x.Sha256))) ?? new GalleryCard(f, GetFace, MoreShared)).OrderBy(k => k.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
                         if (gallery.FromCache) Notice("GitHub can't be reached right now, so this is the list from last time."); }
                     Refresh(); LoadPreviews();
                 }));
@@ -442,15 +470,15 @@ namespace PixooFaces
         readonly HashSet<string> adding = new HashSet<string>(); Dictionary<string, InstallState> states; DateTime statesAt;
         void GetFace(GalleryCard k)
         {
-            if (k.Face.Kind == "script" && !c.Settings.ScriptsExplained)
+            if (k.Face.Kind == "script" && (k.Shared || !c.Settings.ScriptsExplained))
             {
-                if (!FaceWindows.Ask(W, "Add " + k.Name, "\"" + k.Name + "\" is a live face. It runs a small script on this PC. A person checked it before it was added here, but as with any program, add only what you want.\n\nIt starts only when you show it, make it the default or run it in the background.", "Add it", "Cancel")) return;
+                if (!FaceWindows.Ask(W, "Add " + k.Name, "\"" + k.Name + "\" is a live face" + (k.Shared ? " that someone from the community made" : "") + ". It runs a small script on this PC. A person checked it before it was added here, but as with any program, add only what you want.\n\nIt starts only when you show it, make it the default or run it in the background.", "Add it", "Cancel")) return;
                 c.Settings.ScriptsExplained = true; c.Settings.Save();
             }
-            string folder = c.Settings.Folder, id = k.Face.Id; bool update = k.State == InstallState.UpdateReady;
+            string folder = c.Settings.Folder, id = Gallery.FolderFor(k.Face); bool update = k.State == InstallState.UpdateReady;
             if (update && gallery.HasOwnChanges(k.Face, folder) && !FaceWindows.Ask(W, "Update " + k.Name, "You changed \"" + k.Name + "\". The update keeps your version beside it as a copy.", "Update", "Cancel")) return;
             string installed = update ? gallery.InstalledFolder(k.Face, folder) ?? id : id;
-            adding.Add(id); k.Set(k.State, true);
+            adding.Add(k.Face.Id); k.Set(k.State, true);
             if (!update && !Directory.Exists(Path.Combine(folder, id))) c.StartClean(id);
             System.Threading.ThreadPool.QueueUserWorkItem(delegate
             {

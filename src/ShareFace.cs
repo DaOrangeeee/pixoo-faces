@@ -12,7 +12,7 @@ using System.Text.RegularExpressions;
 namespace PixooFaces
 {
     /// <summary>
-    /// Packs one of the person's faces for the gallery. It only writes a zip on this PC. The person sends it themselves.
+    /// Packs one of the person's faces for the gallery. It only writes a zip on this PC; Community sends it.
     /// </summary>
     public static class ShareFace
     {
@@ -33,7 +33,7 @@ namespace PixooFaces
             string bad = GalleryRules.DetailsProblem(name, description, category, author);
             if (bad != null) throw new GalleryException(bad);
             var files = Collect(f, name, description, category, author);
-            string id = Slug(name), temp = null;
+            string id = GalleryRules.Slug(name), temp = null;
             try
             {
                 Directory.CreateDirectory(outFolder);
@@ -57,25 +57,7 @@ namespace PixooFaces
             finally { if (temp != null) try { File.Delete(temp); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
         }
 
-        /// <summary>The page where the person attaches the zip. It carries the face's name and category and nothing else.</summary>
-        public static string IssueUrl(string name, string category)
-        {
-            name = Tidy(name);
-            if (name.Length > 40) name = name.Substring(0, char.IsHighSurrogate(name[39]) ? 39 : 40);
-            name = new string(name.Where((c, i) => !char.IsSurrogate(c) || char.IsHighSurrogate(c) && i + 1 < name.Length && char.IsLowSurrogate(name[i + 1]) || i > 0 && char.IsLowSurrogate(c) && char.IsHighSurrogate(name[i - 1])).ToArray());
-            string u = "https://github.com/DaOrangeeee/pixoo-faces/issues/new?template=share-a-face.yml&title=" + Uri.EscapeDataString("Face: " + name);
-            return GalleryRules.Categories.Contains(category) ? u + "&category=" + Uri.EscapeDataString(category) : u;
-        }
-
         static string Tidy(string s) { return Regex.Replace(s ?? "", @"\s+", " ").Trim(); }
-
-        static string Slug(string name)
-        {
-            var plain = name.Normalize(NormalizationForm.FormD).ToLowerInvariant().Where(c => char.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray();
-            string s = Regex.Replace(new string(plain), "[^a-z0-9]+", "-");
-            s = s.Substring(0, Math.Min(40, s.Length)).Trim('-');
-            return GalleryRules.GoodId(s) ? s : "face";
-        }
 
         // ---------------- what goes in ----------------
 

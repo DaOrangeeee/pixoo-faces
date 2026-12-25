@@ -16,14 +16,7 @@ function Read-SharedFace([string]$Zip, [string]$Folder) {
     return , $Rules::ReadFolder((Resolve-Path -LiteralPath $Folder).ProviderPath)
 }
 
-$LookFor = [ordered]@{
-    'Web addresses and connections'      = '(?i)\b[a-z][a-z0-9+.-]{1,12}://\S+|\b\d{1,3}(\.\d{1,3}){3}\b|\\\\[\w.-]+\\|Net\.Sockets|TcpClient|UdpClient|\bsocket\b|WebClient|HttpClient|Invoke-(WebRequest|RestMethod)|\b(iwr|irm|curl|wget)\b|\burllib|\brequests\b|Start-BitsTransfer|bitsadmin|Send-MailMessage|smtplib|ftplib'
-    'Starts other programs or code'      = '(?i)Start-(Process|Job)|\b(saps|iex|ii)\b|Invoke-(Expression|Item|Command|WmiMethod|CimMethod)|\b(cmd|powershell|pwsh|mshta|rundll32|regsvr32|wscript|cscript|schtasks|certutil|msiexec|wmic|bash|wsl)(\.exe)?\b|\.exe\b|Diagnostics\.Process|Process\]|subprocess|os\.(system|popen|exec\w*|spawn\w*|startfile)|\b(eval|exec|compile|__import__|getattr)\s*\(|importlib|ctypes|DllImport|Add-Type|ScriptBlock|Win32_|New-Object\s+-Com|ActiveX|^\s*@?(start|call)\s|&\s*[$("'']|^\s*\.\s+\S|Register-\w+|New-Service'
-    'Registry and Windows settings'      = '(?i)\bHK(CU|LM|CR|U)\b|HKEY_|Registry|\breg(\.exe)?\s+\w|winreg|(New|Set|Remove)-ItemProperty|Set-ExecutionPolicy|MpPreference|\bnetsh\b|\\Startup\b|ScheduledTask|\bsetx\b|SetEnvironmentVariable|\battrib\b|\bicacls\b'
-    'Saves, moves or deletes files'      = '(?i)(Set|Add|Clear)-Content|Out-File|Tee-Object|Export-\w+|(Remove|Move|Copy|New|Rename)-Item\b|\b(rm|del|erase|rd|rmdir|mkdir|md|move|copy|xcopy|robocopy|ren|ni|sc|cp|mv)\b\s|\.Save\w*\(|(Write|Append)All\w*|File\]|FileStream|StreamWriter|Directory\]|\bopen\s*\([^)]*[''"][rbt]*[wax+]|write_(text|bytes)|shutil|os\.(remove|unlink|rename|replace|makedirs|mkdir|rmdir)|\.unlink\(|\.touch\(|>>|(?<![-=<>])>(?!=)\s*["''$%\w]|Expand-Archive|extractall|OutFile'
-    'Encoded or hidden'                  = '(?i)\s-e(nc?|ncodedcommand)?\s|EncodedCommand|Base64|b64|\[char\]|\bchr\s*\(|-bxor|Gzip|Deflate|zlib|marshal|pickle|codecs|WindowStyle|CREATE_NO_WINDOW|Reflection|GetMethod|-join|-f\s*[''"]|\.Replace\(|\[::-1\]|(\\x[0-9a-f]{2}){3}|\\u[0-9a-f]{4}|[a-z]`[a-z]|\^[a-z]|[A-Za-z0-9+/]{80,}|\S\s{25,}\S'
-    'Looks at private things'            = '(?i)USERPROFILE|APPDATA|HOMEPATH|\$HOME\b|\$env:(USERNAME|COMPUTERNAME|TEMP|PUBLIC|OneDrive)|\b(env|environ):?\s*(\||$|\))|expanduser|Path\.home|GetFolderPath|Documents|Desktop|Downloads|Cookies|Login Data|\.ssh\b|clip(board|\b)|CopyFromScreen|ImageGrab|GetAsyncKeyState|SendKeys|keyboard|pynput|Get-Credential|SecureString|PasswordVault|ProtectedData|webcam|microphone|Get-(Process|ComputerInfo|WmiObject|CimInstance|ChildItem)|\b(gci|gwmi|gcim)\b|\bnetstat\b|\bipconfig\b|\bwhoami\b'
-}
+$LookFor = $Rules::LookFor
 
 function Get-CodeLines($files, $name) { , ($Rules::TextOf($files[$name]) -split "\r\n|\r|\n") }
 

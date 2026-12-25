@@ -21,9 +21,8 @@ HOW IT WORKS
 Everything runs on your own PC. A live face is a small script in the Faces
 folder. When you choose the face, your PC runs the script quietly in the
 background, the script fetches the scores or messages and draws a picture,
-and the app sends it over your Wi-Fi to the Pixoo. Nothing goes through a
-Pixoo Faces server, because there is none. The PC has to be on for live faces
-to change. Pictures and animations have no script.
+and the app sends it over your Wi-Fi to the Pixoo. The PC has to be on for
+live faces to change. Pictures and animations have no script.
 
 GET MORE FACES
 Choose Get faces, pick a category and choose Add. If a face needs something
@@ -33,7 +32,8 @@ the "..." menu of a sports face and choose Set up.
 MAKE A FACE
 Choose Make a face to draw or animate your own. "Show on Pixoo" shows it on
 the real thing while you draw. To share one with everybody, open its "..."
-menu and choose Share with the community.
+menu and choose Share with the community. For that, and only for that, you
+log in with GitHub, Discord or Google.
 
 ADD A PICTURE
 Drop a PNG, JPG, BMP or GIF on the window, or copy it into the Faces folder.

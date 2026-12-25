@@ -24,6 +24,8 @@ namespace PixooFaces
         public List<string> Needs;
         public List<GalleryFile> Files;
         public long Bytes;
+        /// <summary>Set for faces people shared through the app. They arrive as one zip, and Files stays empty until then.</summary>
+        public GalleryFile Zip, Picture;
     }
 
     public sealed class GalleryFile { public string Path, Sha256; public long Size; }
@@ -56,6 +58,9 @@ namespace PixooFaces
         readonly Dictionary<string, object> loading = new Dictionary<string, object>();
         List<GalleryFace> list; DateTime listAt; bool fromCache;
 
+        /// <summary>Downloads a shared face's zip or picture: path, most bytes, most seconds.</summary>
+        public Func<string, long, int, byte[]> SharedFile;
+
         internal static Action<string> Step = null;            // lets the tests interrupt an install at the worst moments
         internal static int MoveWaitMs = 6000;
 
@@ -86,7 +91,7 @@ namespace PixooFaces
                 var bytes = Get("index.json", MostIndex, 45);
                 now = GalleryRules.ReadIndex(bytes, false);
                 Keep(kept, bytes);
-                Tidy(now);
+                Tidy(now, "previews");
             }
             catch (GalleryException e)
             {
@@ -115,11 +120,11 @@ namespace PixooFaces
         static void TryDelete(string file) { try { File.Delete(file); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
 
         /// <summary>Drops kept previews of faces that are no longer in the gallery.</summary>
-        void Tidy(List<GalleryFace> faces)
+        public void Tidy(List<GalleryFace> faces, string folder)
         {
             try
             {
-                string d = Path.Combine(cache, "previews");
+                string d = Path.Combine(cache, folder);
                 if (!Directory.Exists(d)) return;
                 var wanted = new HashSet<string>(faces.Select(f => PreviewFile(f).Sha256));
                 foreach (var p in Directory.GetFiles(d)) if (!wanted.Contains(Path.GetFileName(p)) && File.GetLastWriteTimeUtc(p) < DateTime.UtcNow.AddHours(-1)) TryDelete(p);
@@ -130,7 +135,7 @@ namespace PixooFaces
 
         // ---------------- previews ----------------
 
-        static GalleryFile PreviewFile(GalleryFace f) { return f.Files.First(x => x.Path == f.PreviewPath); }
+        static GalleryFile PreviewFile(GalleryFace f) { return f.Picture ?? f.Files.First(x => x.Path == f.PreviewPath); }
 
         /// <summary>The picture for a card, or null. May take a while, so call it away from the window's thread.</summary>
         public FaceImage Preview(GalleryFace f)
@@ -145,7 +150,7 @@ namespace PixooFaces
                     WeakReference w; FaceImage got = null;
                     lock (gate) if (pictures.TryGetValue(file.Sha256, out w)) got = w.Target as FaceImage;
                     if (got != null) return got;
-                    string kept = Path.Combine(cache, "previews", file.Sha256);
+                    string kept = Path.Combine(cache, f.Zip != null ? "shared" : "previews", file.Sha256);
                     byte[] bytes = null;
                     try { if (File.Exists(kept) && new FileInfo(kept).Length == file.Size) bytes = File.ReadAllBytes(kept); } catch (IOException) { } catch (UnauthorizedAccessException) { }
                     if (bytes == null || GalleryRules.Sha(bytes) != file.Sha256) { bytes = Fetch(f, file, 60); Keep(kept, bytes); }
@@ -165,7 +170,7 @@ namespace PixooFaces
 
         byte[] Fetch(GalleryFace f, GalleryFile file, int seconds)
         {
-            var b = Get("faces/" + f.Id + "/" + string.Join("/", file.Path.Split('/').Select(Uri.EscapeDataString)), file.Size, seconds);
+            var b = f.Zip != null ? SharedFile(file.Path, file.Size, seconds) : Get("faces/" + f.Id + "/" + string.Join("/", file.Path.Split('/').Select(Uri.EscapeDataString)), file.Size, seconds);
             if (b.Length != file.Size || GalleryRules.Sha(b) != file.Sha256)
                 throw new GalleryException("A file of this face did not arrive as expected (" + file.Path + "). Nothing was changed. Try again in a few minutes.");
             return b;
@@ -335,6 +340,7 @@ namespace PixooFaces
                 Recover(facesFolder);
                 var have = Find(f.Id, facesFolder);
                 if (Same(have, f)) return Path.GetFileName(have.Folder);
+                if (f.Zip != null) return InstallShared(f, facesFolder);
                 // All of it is held and checked in memory (10 MB at most) before the first file is written.
                 var files = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
                 var clock = Stopwatch.StartNew();
@@ -346,16 +352,34 @@ namespace PixooFaces
                 }
                 string wrong = GalleryRules.Structure(files, f.Kind);
                 if (wrong != null) throw new GalleryException("This face can't be installed. " + wrong);
-                At("downloaded");
-                using (var m = Lock(facesFolder))
-                {
-                    if (!Take(m, 60000)) throw new GalleryException("Another face is being installed. Try again in a moment.");
-                    try { return PutInPlace(f, files, facesFolder); }
-                    finally { m.ReleaseMutex(); }
-                }
+                return Place(f, files, facesFolder);
             }
             catch (IOException e) { Log.Write("Gallery install: " + e); throw new GalleryException("The face could not be saved: " + e.Message, e); }
             catch (UnauthorizedAccessException e) { Log.Write("Gallery install: " + e); throw new GalleryException("Windows did not allow saving to the Faces folder. Nothing was changed.", e); }
+        }
+
+        static string Place(GalleryFace f, Dictionary<string, byte[]> files, string facesFolder)
+        {
+            At("downloaded");
+            using (var m = Lock(facesFolder))
+            {
+                if (!Take(m, 60000)) throw new GalleryException("Another face is being installed. Try again in a moment.");
+                try { return PutInPlace(f, files, facesFolder); }
+                finally { m.ReleaseMutex(); }
+            }
+        }
+
+        /// <summary>The zip must be exactly the one that was approved, and its files must follow every rule of the gallery.</summary>
+        string InstallShared(GalleryFace f, string facesFolder)
+        {
+            var files = GalleryRules.ReadZip(new MemoryStream(Fetch(f, f.Zip, 300)));
+            var wrong = GalleryRules.Problems(files);
+            if (wrong.Count > 0) throw new GalleryException("This face can't be installed. " + wrong[0]);
+            var real = GalleryRules.Describe(f.Id, files);
+            if (real.Kind != f.Kind) throw new GalleryException("This face can't be installed. The gallery describes it wrongly.");
+            real.Revision = f.Revision; real.Added = f.Added; real.Zip = f.Zip;
+            GalleryRules.ValidateFiles(real);
+            return Place(real, files, facesFolder);
         }
 
         static bool Same(Installed have, GalleryFace f) { return have != null && (have.Revision > f.Revision || have.Revision == f.Revision && Complete(have) && !Changed(have)); }
@@ -391,7 +415,7 @@ namespace PixooFaces
                 {
                     for (int n = 1; ; n++)
                     {
-                        string name = n == 1 ? f.Id : f.Id + "-" + n, to = Path.Combine(faces, name);
+                        string first = FolderFor(f), name = n == 1 ? first : first + "-" + n, to = Path.Combine(faces, name);
                         if (Taken(to)) continue;
                         try { Move(fresh, to); } catch (IOException) { if (Taken(to) && n < 1000) continue; throw; }
                         At("in place");
@@ -420,6 +444,9 @@ namespace PixooFaces
                 catch (IOException) { if (t.ElapsedMilliseconds > MoveWaitMs || Taken(to) || !Directory.Exists(from)) throw; }
                 catch (UnauthorizedAccessException) { if (t.ElapsedMilliseconds > MoveWaitMs || Taken(to)) throw; }
         }
+
+        /// <summary>The folder name a face gets if it is free. A shared face's id is a long number, so it gets its name.</summary>
+        public static string FolderFor(GalleryFace f) { return f.Zip != null ? GalleryRules.Slug(f.Name) : f.Id; }
 
         static bool Taken(string path) { return Directory.Exists(path) || File.Exists(path); }
 
@@ -527,7 +554,7 @@ namespace PixooFaces
     public static class GalleryRules
     {
         public const int MostFiles = 30, MostFaces = 5000;
-        public const long MostBytes = 10L << 20, MostPreview = 1L << 20;
+        public const long MostBytes = 10L << 20, MostPreview = 1L << 20, MostZip = 5L << 20;
         public static readonly string[] Categories = { "Sports", "Chat and social", "Time and weather", "Games", "Art", "Other" };
         public static readonly string[] PictureTypes = { ".png", ".jpg", ".jpeg", ".bmp", ".gif" };
         public static readonly string[] ScriptTypes = { ".ps1", ".py", ".bat", ".cmd" };        // no .exe: nobody can read one
@@ -535,6 +562,15 @@ namespace PixooFaces
         const string Device = @"^(con|prn|aux|nul|com\d|lpt\d)$";
 
         public static bool GoodId(string id) { return id != null && id.Length <= 40 && Regex.IsMatch(id, @"^[a-z0-9]+(-[a-z0-9]+)*\z") && !Regex.IsMatch(id, Device); }
+
+        /// <summary>A folder name made from a face's name.</summary>
+        public static string Slug(string name)
+        {
+            var plain = name.Normalize(NormalizationForm.FormD).ToLowerInvariant().Where(c => char.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray();
+            string s = Regex.Replace(new string(plain), "[^a-z0-9]+", "-");
+            s = s.Substring(0, Math.Min(40, s.Length)).Trim('-');
+            return GoodId(s) ? s : "face";
+        }
 
         /// <summary>Null when a path is safe to create inside a face's folder, else why not.</summary>
         public static string PathProblem(string p)
@@ -601,6 +637,21 @@ namespace PixooFaces
             if (bad == null && (f.Revision < 1 || f.Revision > 1000000)) bad = "Its revision is wrong.";
             if (bad == null && !DateTime.TryParseExact(f.Added, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out d)) bad = "Its date is wrong.";
             if (bad == null && (f.Needs == null || f.Needs.Count > 10 || f.Needs.Any(n => WordsProblem("need", n, 100, true) != null))) bad = "What it needs is not readable.";
+            if (bad == null && f.Zip != null)
+            {
+                if (!GoodFile(f.Zip, MostZip) || !GoodFile(f.Picture, MostPreview)) bad = "Its files are not described well.";
+                if (bad == null) return;
+            }
+            if (bad != null) throw new GalleryException("This gallery face has a problem. " + bad);
+            ValidateFiles(f);
+        }
+
+        static bool GoodFile(GalleryFile x, long most) { return x != null && x.Size > 0 && x.Size <= most && Regex.IsMatch(x.Sha256 ?? "", @"^[0-9a-f]{64}\z"); }
+
+        /// <summary>The part of Validate about the list of files.</summary>
+        public static void ValidateFiles(GalleryFace f)
+        {
+            string bad = null;
             if (bad == null && (f.Files == null || f.Files.Count == 0 || f.Files.Count > MostFiles || f.Files.Any(x => x == null))) bad = "It has too many files, or none.";
             if (bad == null)
             {
@@ -805,12 +856,14 @@ namespace PixooFaces
         }
 
         /// <summary>Reads a shared zip without trusting its names or sizes. One folder around everything is taken off.</summary>
-        public static Dictionary<string, byte[]> ReadZip(string zip)
+        public static Dictionary<string, byte[]> ReadZip(string zip) { using (var s = File.OpenRead(zip)) return ReadZip(s); }
+
+        public static Dictionary<string, byte[]> ReadZip(Stream s)
         {
             var r = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); long total = 0;
             try
             {
-                using (var s = File.OpenRead(zip)) using (var a = new ZipArchive(s, ZipArchiveMode.Read))
+                using (var a = new ZipArchive(s, ZipArchiveMode.Read))
                 {
                     if (a.Entries.Count > 200) throw new GalleryException("The zip has too many files.");
                     foreach (var e in a.Entries)
@@ -905,6 +958,41 @@ namespace PixooFaces
                             if (Regex.IsMatch(Str(s, "name") ?? "", "PASSW|SECRET|TOKEN|KEY|WEBHOOK") && !string.IsNullOrWhiteSpace(Str(s, "default"))) r.Add("face.json: the setting " + Plain(Str(s, "name")) + " has something filled in. Leave its default empty.");
                 }
                 catch (GalleryException) { }
+            }
+            return r;
+        }
+
+        // ---------------- what a script does ----------------
+
+        /// <summary>Things in a script that the person checking it should read closely, as a kind and a pattern.</summary>
+        public static readonly System.Collections.Specialized.OrderedDictionary LookFor = new System.Collections.Specialized.OrderedDictionary {
+            { "Web addresses and connections", @"(?i)\b[a-z][a-z0-9+.-]{1,12}://\S+|\b\d{1,3}(\.\d{1,3}){3}\b|\\\\[\w.-]+\\|Net\.Sockets|TcpClient|UdpClient|\bsocket\b|WebClient|HttpClient|Invoke-(WebRequest|RestMethod)|\b(iwr|irm|curl|wget)\b|\burllib|\brequests\b|Start-BitsTransfer|bitsadmin|Send-MailMessage|smtplib|ftplib" },
+            { "Starts other programs or code", @"(?i)Start-(Process|Job)|\b(saps|iex|ii)\b|Invoke-(Expression|Item|Command|WmiMethod|CimMethod)|\b(cmd|powershell|pwsh|mshta|rundll32|regsvr32|wscript|cscript|schtasks|certutil|msiexec|wmic|bash|wsl)(\.exe)?\b|\.exe\b|Diagnostics\.Process|Process\]|subprocess|os\.(system|popen|exec\w*|spawn\w*|startfile)|\b(eval|exec|compile|__import__|getattr)\s*\(|importlib|ctypes|DllImport|Add-Type|ScriptBlock|Win32_|New-Object\s+-Com|ActiveX|^\s*@?(start|call)\s|&\s*[$(""']|^\s*\.\s+\S|Register-\w+|New-Service" },
+            { "Registry and Windows settings", @"(?i)\bHK(CU|LM|CR|U)\b|HKEY_|Registry|\breg(\.exe)?\s+\w|winreg|(New|Set|Remove)-ItemProperty|Set-ExecutionPolicy|MpPreference|\bnetsh\b|\\Startup\b|ScheduledTask|\bsetx\b|SetEnvironmentVariable|\battrib\b|\bicacls\b" },
+            { "Saves, moves or deletes files", @"(?i)(Set|Add|Clear)-Content|Out-File|Tee-Object|Export-\w+|(Remove|Move|Copy|New|Rename)-Item\b|\b(rm|del|erase|rd|rmdir|mkdir|md|move|copy|xcopy|robocopy|ren|ni|sc|cp|mv)\b\s|\.Save\w*\(|(Write|Append)All\w*|File\]|FileStream|StreamWriter|Directory\]|\bopen\s*\([^)]*['""][rbt]*[wax+]|write_(text|bytes)|shutil|os\.(remove|unlink|rename|replace|makedirs|mkdir|rmdir)|\.unlink\(|\.touch\(|>>|(?<![-=<>])>(?!=)\s*[""'$%\w]|Expand-Archive|extractall|OutFile" },
+            { "Encoded or hidden", @"(?i)\s-e(nc?|ncodedcommand)?\s|EncodedCommand|Base64|b64|\[char\]|\bchr\s*\(|-bxor|Gzip|Deflate|zlib|marshal|pickle|codecs|WindowStyle|CREATE_NO_WINDOW|Reflection|GetMethod|-join|-f\s*['""]|\.Replace\(|\[::-1\]|(\\x[0-9a-f]{2}){3}|\\u[0-9a-f]{4}|[a-z]`[a-z]|\^[a-z]|[A-Za-z0-9+/]{80,}|\S\s{25,}\S" },
+            { "Looks at private things", @"(?i)USERPROFILE|APPDATA|HOMEPATH|\$HOME\b|\$env:(USERNAME|COMPUTERNAME|TEMP|PUBLIC|OneDrive)|\b(env|environ):?\s*(\||$|\))|expanduser|Path\.home|GetFolderPath|Documents|Desktop|Downloads|Cookies|Login Data|\.ssh\b|clip(board|\b)|CopyFromScreen|ImageGrab|GetAsyncKeyState|SendKeys|keyboard|pynput|Get-Credential|SecureString|PasswordVault|ProtectedData|webcam|microphone|Get-(Process|ComputerInfo|WmiObject|CimInstance|ChildItem)|\b(gci|gwmi|gcim)\b|\bnetstat\b|\bipconfig\b|\bwhoami\b" },
+        };
+
+        /// <summary>Those things in a face's scripts: the kind, and where with the piece of code. Finding nothing proves nothing.</summary>
+        public static List<KeyValuePair<string, string>> Review(Dictionary<string, byte[]> files)
+        {
+            var r = new List<KeyValuePair<string, string>>();
+            foreach (var f in files.Where(x => IsScript(x.Key)).OrderBy(x => x.Key, StringComparer.Ordinal))
+            {
+                var lines = Regex.Split(TextOf(f.Value), "\r\n|\r|\n");
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    string at = f.Key + ", line " + (i + 1) + ": "; string l = lines[i], cut = l.Length > 4000 ? l.Substring(0, 4000) : l;
+                    foreach (DictionaryEntry k in LookFor)
+                    {
+                        var m = Regex.Match(cut, (string)k.Value); if (!m.Success) continue;
+                        int from = Math.Max(0, m.Index - 40);
+                        r.Add(new KeyValuePair<string, string>((string)k.Key, at + Plain(cut.Substring(from, Math.Min(150, cut.Length - from)).Trim())));
+                    }
+                    if (l.Length > 400) r.Add(new KeyValuePair<string, string>("Encoded or hidden", at + "a very long line (" + l.Length + " characters)"));
+                    if (l.Any(c => c != '\t' && (c < ' ' || c > '~'))) r.Add(new KeyValuePair<string, string>("Encoded or hidden", at + "has characters outside plain English"));
+                }
             }
             return r;
         }

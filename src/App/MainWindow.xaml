@@ -133,7 +133,7 @@
         <Button x:Name="add" DockPanel.Dock="Bottom" Margin="4,8,4,4" Style="{StaticResource Card}" Command="{Binding Add}" Content="{Binding Button}" AutomationProperties.Name="{Binding ButtonLabel}"/>
         <StackPanel DockPanel.Dock="Bottom" Margin="8,9,4,0" ToolTip="{Binding Tip}">
           <DockPanel><Border DockPanel.Dock="Right" Background="{StaticResource Raised}" CornerRadius="4" Padding="6,1,6,2" Margin="6,1,4,0" VerticalAlignment="Center"><TextBlock Text="{Binding Kind}" FontSize="11.5" Foreground="{StaticResource Muted}"/></Border><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/></DockPanel>
-          <TextBlock Text="{Binding By}" FontSize="12.5" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,4,0"/>
+          <DockPanel><Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Command="{Binding More}" CommandParameter="{Binding RelativeSource={RelativeSource Self}}" Content="&#x22EF;" FontSize="16" Width="32" Height="24" Padding="0,0,0,3" Margin="0,-1,0,-3" ToolTip="More" AutomationProperties.Name="{Binding MoreLabel}" Visibility="{Binding Shared, Converter={StaticResource Vis}}"/><TextBlock Text="{Binding By}" FontSize="12.5" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,4,0"/></DockPanel>
           <TextBlock Text="{Binding About}" FontSize="12.5" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="34" LineHeight="17" Margin="0,4,4,0"/>
         </StackPanel>
         <Border Background="Black" CornerRadius="7"><l:SquareBox><Image Source="{Binding Image}" Stretch="Uniform"/></l:SquareBox></Border>
@@ -206,6 +206,7 @@
       <DockPanel DockPanel.Dock="Top" Margin="0,0,14,10">
         <Button x:Name="OpenFolder" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="Open folder" ToolTip="Open the Faces folder in File Explorer" Margin="2,0,0,0"/>
         <Button x:Name="Add" DockPanel.Dock="Right" Content="Add faces" Margin="8,0,0,0" ToolTip="Copy pictures or GIFs into the Faces folder. To add a face folder, drop it on this window."/>
+        <Button x:Name="AccountButton" DockPanel.Dock="Right" Content="Log in" Margin="8,0,0,0" ToolTip="For sharing your own faces. Not needed for anything else." Visibility="Collapsed"/>
         <TextBox x:Name="Search" Tag="Search" MinWidth="90" HorizontalAlignment="Stretch" AutomationProperties.Name="Search faces"/>
       </DockPanel>
       <WrapPanel x:Name="Chips" DockPanel.Dock="Top" Margin="0,0,6,12"/>
@@ -252,6 +253,12 @@
           <DockPanel><Button x:Name="CheckUpdates" DockPanel.Dock="Right" Content="Check now" Margin="12,-2,0,-2" AutomationProperties.Name="Check for updates now"/><CheckBox x:Name="AutoUpdates" Style="{StaticResource Switch}" Content="Look for updates at every start"/></DockPanel>
           <TextBlock x:Name="VersionText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="52,4,0,0" AutomationProperties.LiveSetting="Polite"/>
         </StackPanel></Border>
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><DockPanel>
+          <Button x:Name="OpenAccount" DockPanel.Dock="Right" Content="Log in" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Community account"/>
+          <StackPanel><TextBlock Text="Community account" FontWeight="SemiBold"/><TextBlock Text="For sharing your own faces. Everything else works without it." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel></DockPanel></Border>
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><DockPanel>
+          <Button x:Name="Star" DockPanel.Dock="Right" Content="&#x2605;  Star on GitHub" Margin="12,0,0,0" VerticalAlignment="Center" ToolTip="Opens the project page. The Star button is at the top right." AutomationProperties.Name="Star on GitHub"/>
+          <StackPanel><TextBlock Text="Like Pixoo Faces?" FontWeight="SemiBold"/><TextBlock Text="A star on GitHub helps other people find it." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel></DockPanel></Border>
         <WrapPanel Margin="-14,16,0,0"><Button x:Name="ShowTutorial" Style="{StaticResource Quiet}" Content="Show the tutorial" Foreground="{StaticResource Muted}" FontSize="13"/><Button x:Name="OpenProject" Style="{StaticResource Quiet}" Content="Project page and help" Foreground="{StaticResource Muted}" FontSize="13"/><Button x:Name="OpenLog" Style="{StaticResource Quiet}" Content="Open troubleshooting log" Foreground="{StaticResource Muted}" FontSize="13" Margin="0"/><Button x:Name="Quit" Style="{StaticResource Quiet}" Content="Quit Pixoo Faces" Foreground="{StaticResource Muted}" FontSize="13"/></WrapPanel>
       </StackPanel></Grid></ScrollViewer>
     </DockPanel>
@@ -282,6 +289,7 @@
           <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel><TextBlock Text="Everything runs on this PC" FontWeight="SemiBold"/><TextBlock Text="Live faces are small scripts that this PC runs in the background, only for the faces you choose. They fetch the scores or messages, and the app sends the picture over your Wi-Fi. The PC has to be on for them to change." Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,4,0,0"/></StackPanel></Border>
           <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel><TextBlock Text="Closing the window doesn't stop it" FontWeight="SemiBold"/><TextBlock Text="Pixoo Faces keeps running as an icon by the clock, sometimes behind the small arrow there. Click it to come back. Right-click it to switch faces, dim the Pixoo or quit." Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,4,0,0"/></StackPanel></Border>
           <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel><TextBlock Text="Add your own faces" FontWeight="SemiBold"/><TextBlock Text="Choose Make a face to draw or animate one, look under Get faces for more, or drop any picture or GIF on this window." Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,4,0,0"/></StackPanel></Border>
+          <Button x:Name="StepStar" Style="{StaticResource Quiet}" Content="&#x2605;  Like it? Star it on GitHub" HorizontalAlignment="Left" Foreground="{StaticResource Lit}" Margin="6,10,0,0" AutomationProperties.Name="Star it on GitHub"/>
         </StackPanel></Grid></ScrollViewer>
       </Grid>
     </DockPanel>

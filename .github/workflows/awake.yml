@@ -1,0 +1,14 @@
+# The free sharing server pauses after a week without visitors. This asks it for one face, twice a week.
+name: Keep the sharing server awake
+on:
+  schedule:
+    - cron: '17 9 * * 1,4'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # this key is public, the app has it too
+      - run: curl --fail --silent --show-error --retry 5 --retry-delay 20 --retry-all-errors -H "apikey: sb_publishable_gxAHuGG5ssblmxUctlmWaQ_4zG-EgvO" "https://wtdduikvekerokkhkwaj.supabase.co/rest/v1/shared_faces?select=id&limit=1"

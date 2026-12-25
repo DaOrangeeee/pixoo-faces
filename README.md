@@ -2,17 +2,19 @@
 
 # Pixoo Faces
 
-**Live scores, chats, clocks and your own pixel art on a Divoom Pixoo 64.** A free Windows app. No account, no ads.
+**Live scores, chats, clocks and your own pixel art on a Divoom Pixoo 64.** A free Windows app. No ads, and no account needed.
+
+[![Latest version](https://img.shields.io/github/v/release/DaOrangeeee/pixoo-faces?label=version&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/releases/latest) [![Stars](https://img.shields.io/github/stars/DaOrangeeee/pixoo-faces?label=stars&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/stargazers) [![License: MIT](https://img.shields.io/badge/license-MIT-ffc03a)](LICENSE)
 
 ![Five faces on a Pixoo: clock, football scores, aquarium, weather and Twitch chat](docs/faces.png)
 
 ### [Download for Windows](https://github.com/DaOrangeeee/pixoo-faces/releases/latest/download/PixooFaces.zip)
 
-[How it works](#how-it-works) · [Install](#install) · [Get faces](#get-faces) · [Set up a live face](#set-up-a-live-face) · [Make your own](#make-your-own) · [Everyday use](#everyday-use) · [Help](#something-not-working)
+[How it works](#how-it-works) · [Install](#install) · [Get faces](#get-faces) · [Set up a live face](#set-up-a-live-face) · [Make your own](#make-your-own) · [Share it](#share-your-faces) · [Everyday use](#everyday-use) · [Help](#something-not-working)
 
 ## How it works
 
-**Everything runs on your own PC.** There is no Pixoo Faces server in between.
+**Everything runs on your own PC.** Your live faces go straight from the service they show to your PC, and from there to your Pixoo.
 
 ```mermaid
 flowchart LR
@@ -59,6 +61,8 @@ Open **Get faces**, pick a category and choose **Add**. The face is then under *
 | **Games** | Minecraft server: who's online, and a warning if it goes down |
 | **Art** | Fireplace, aquarium, deep space, rainy city |
 
+Faces from the community appear here too, with their maker's name. A person looks at each one before it is added. Something wrong with one? Open its **⋯** menu and choose **Report this face**.
+
 ## Set up a live face
 
 Some faces need to know something first, like your city. Their card shows **Set up**. To change it later, open the **⋯** menu on the card and choose **Set up**.
@@ -87,9 +91,19 @@ New message? Final score? A live face can pop up for a few seconds, even while a
 
 ![The face maker](docs/maker.png)
 
-**Share it:** open the **⋯** menu of your face and choose **Share with the community**. A person looks at every face before it appears in the gallery. [How sharing works](CONTRIBUTING.md)
-
 **Can you program?** [Write a live face](docs/live-faces.md) that shows anything you can fetch.
+
+## Share your faces
+
+![Logging in and sharing a face](docs/share.png)
+
+1. Under **My faces**, open the **⋯** menu of your face and choose **Share with the community**.
+2. Log in with **GitHub**, **Discord** or **Google**. Your browser opens for that, and the app never sees your password.
+3. Give your face a name and a nickname, then choose **Share**.
+
+A person looks at it first. After that, everyone finds it under **Get faces**. Under **Get faces**, **Account** you see what became of your faces, take one back, or delete your account.
+
+You only need an account for sharing and reporting. [What gets in](CONTRIBUTING.md)
 
 ## Everyday use
 
@@ -102,6 +116,7 @@ New message? Final score? A live face can pop up for a few seconds, even while a
 | Quit completely | Right-click that icon, **Quit** |
 | Turn the Pixoo off at night | **Settings**, Turn the Pixoo screen off at night |
 | Show a face to a friend | **⋯**, **Copy picture for sharing**, then paste it into a chat |
+| See what became of a face you shared | **Get faces**, **Account** |
 | See the tutorial again | **Settings**, **Show the tutorial** |
 
 **Updates:** the app looks for a new version at every start and tells you. Nothing is installed until you choose **Update and restart**. Your faces and settings stay.
@@ -132,18 +147,35 @@ Windows warns about apps without a paid certificate, and this one is free. The c
 
 - **Virus scan:** GitHub scans every version with Microsoft Defender before publishing it. If anything is found, it isn't published. The result and the file's fingerprint (SHA-256) are in the [release notes](https://github.com/DaOrangeeee/pixoo-faces/releases/latest).
 - **Code scan:** GitHub's CodeQL looks through the app's code for security holes after every change.
-- **Gallery:** every script is read by a person before it is added, and the app checks each downloaded file against its fingerprint.
+- **Gallery:** a person looks at every face and its script before it is added, and the app checks each download against its fingerprint.
 - **Check it yourself:** drop the zip on [virustotal.com](https://www.virustotal.com/gui/home/upload), which asks about 70 virus scanners. New free apps sometimes get a false alarm from one or two of them.
 
 **Something else?** [Ask or report it here.](https://github.com/DaOrangeeee/pixoo-faces/issues)
 
+**Everything working?** If you like Pixoo Faces, give it a ⭐ with the **Star** button at the top of this page. It helps other Pixoo owners find it.
+
 ## Privacy
 
-No account and no tracking. The app talks to your Pixoo, to Divoom's server to find it, and to GitHub for updates and the gallery. You can turn the update check off in Settings.
+No tracking and no ads. The app talks to your Pixoo, to Divoom's server to find it, to GitHub for updates and the gallery, and to the sharing server for faces from the community. Like any website, those servers see your internet address. You can turn the update check off in Settings.
 
-Live faces ask the service they show: ESPN for scores, Open-Meteo for weather, and Twitch, YouTube, Discord or your Minecraft server if you add those. Keys you type are encrypted by Windows and stay on your PC. Sharing a face only makes a file; you send it yourself.
+Live faces ask the service they show: ESPN for scores, Open-Meteo for weather, and Twitch, YouTube, Discord or your Minecraft server if you add those. Keys you type are encrypted by Windows and stay on your PC. They are never part of a face you share.
 
-**Live faces are small programs.** Those in the gallery are read by a person first. Only add others from people you trust.
+### If you log in
+
+Logging in is optional, and only for sharing and reporting faces. The sharing server then keeps:
+
+- **From GitHub, Discord or Google:** your account number there, name, email address and the address of your profile picture. This is only used to recognize you when you log in. The app asks for nothing else and can't see or do anything in that account.
+- **From you:** your nickname, the faces you share, and reports you send.
+
+Other people see your shared faces with the nickname you typed, and never your real name or email address. The owner of this project can see all of it, to look after the gallery. Nothing is sold or used for ads. The data is stored by [Supabase](https://supabase.com/privacy) in the United States.
+
+**Deleting it:** **Get faces**, **Account**, **Delete account** removes your account and every face you shared. If someone was banned, their account number and the reason are kept, so that the ban keeps working.
+
+Questions? Write to [pixoo-faces@googlegroups.com](mailto:pixoo-faces@googlegroups.com).
+
+### Live faces are programs
+
+They are small, but they can do what any program can. Those in the gallery are read by a person first. Only add others from people you trust.
 
 ## For developers
 

@@ -10,10 +10,10 @@ using System.Windows.Media;
 
 namespace PixooFaces
 {
-    /// <summary>The small windows that belong to one face: setting it up and sharing it.</summary>
+    /// <summary>The small windows that belong to one face: setting it up, and questions.</summary>
     static class FaceWindows
     {
-        static Window New(Window owner, string title, double width, out StackPanel all, out DockPanel foot)
+        internal static Window New(Window owner, string title, double width, out StackPanel all, out DockPanel foot)
         {
             var d = new Window { Title = title, Owner = owner, Width = width, SizeToContent = SizeToContent.Height, MaxHeight = Math.Max(480, SystemParameters.WorkArea.Height - 60), ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false, FontFamily = owner.FontFamily, FontSize = 14, UseLayoutRounding = true };
             d.Resources = owner.Resources; d.Background = (Brush)owner.FindResource("Ground"); d.Foreground = (Brush)owner.FindResource("Ink"); d.SourceInitialized += delegate { Shell.DarkTitleBar(d); };
@@ -23,10 +23,10 @@ namespace PixooFaces
             return d;
         }
 
-        static Style S(Window w, string key) { return (Style)w.FindResource(key); }
-        static void Head(StackPanel p, string text) { p.Children.Add(new TextBlock { Text = text, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 6) }); }
-        static void Small(Window w, StackPanel p, string text) { if (text != "") p.Children.Add(new TextBlock { Text = text, Foreground = (Brush)w.FindResource("Muted"), FontSize = 13, LineHeight = 18, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 5, 0, 0) }); }
-        static Button Foot(DockPanel p, object content, Style style, Dock side) { var b = new Button { Content = content, Margin = new Thickness(0, 0, 6, 0) }; if (style != null) b.Style = style; DockPanel.SetDock(b, side); p.Children.Add(b); return b; }
+        internal static Style S(Window w, string key) { return (Style)w.FindResource(key); }
+        internal static void Head(StackPanel p, string text) { p.Children.Add(new TextBlock { Text = text, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 6) }); }
+        internal static void Small(Window w, StackPanel p, string text) { if (text != "") p.Children.Add(new TextBlock { Text = text, Foreground = (Brush)w.FindResource("Muted"), FontSize = 13, LineHeight = 18, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 5, 0, 0) }); }
+        internal static Button Foot(DockPanel p, object content, Style style, Dock side) { var b = new Button { Content = content, Margin = new Thickness(0, 0, 6, 0) }; if (style != null) b.Style = style; DockPanel.SetDock(b, side); p.Children.Add(b); return b; }
 
         /// <summary>A question in the app's own style. With no = null it only tells something.</summary>
         public static bool Ask(Window owner, string title, string text, string yes, string no)
@@ -119,33 +119,6 @@ namespace PixooFaces
                 d.Close(); c.SetUp(f.Id, typed, chosen); notice(f.Name + " is set up."); if (after != null) after();
             };
             d.Loaded += delegate { if (first != null) first.Focus(); };
-            d.ShowDialog();
-        }
-
-        public static void Share(Window owner, Face f, string outFolder, Action<string> open, Action<string> show, Action<string> notice)
-        {
-            string no = ShareFace.Check(f);
-            if (no != null) { Ask(owner, "Can't share this yet", no, "OK", null); return; }
-            StackPanel all; DockPanel foot; var d = New(owner, "Share " + f.Name, 480, out all, out foot);
-            all.Children.Add(new TextBlock { Text = "Share this face with everyone who uses Pixoo Faces. A person looks at it before it appears under Get faces.", TextWrapping = TextWrapping.Wrap, Foreground = (Brush)owner.FindResource("Muted"), LineHeight = 20 });
-            Func<string, string, int, TextBox> box = delegate(string label, string text, int most) { Head(all, label); var b = new TextBox { Text = text, MaxLength = most }; AutomationProperties.SetName(b, label); all.Children.Add(b); return b; };
-            var name = box("Name", f.Name, 40); var about = box("What does it show?", f.Description, 160);
-            Head(all, "Category"); var cat = new ComboBox { ItemsSource = Categories.All, SelectedItem = f.Category }; AutomationProperties.SetName(cat, "Category"); all.Children.Add(cat);
-            var by = box("Your name or nickname", f.Author, 40); Small(owner, all, "Shown to everyone. Leave it empty to stay anonymous in the app.");
-            Small(owner, all, "You need a free GitHub account. The app makes a zip file and opens the page; you drag the file in and send it. Your keys and settings are never included. Only share pictures you made or may share.");
-            var wrong = new TextBlock { Foreground = (Brush)owner.FindResource("Bad"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0), Visibility = Visibility.Collapsed }; all.Children.Add(wrong);
-            var go = Foot(foot, "Make the file and open the page", S(owner, "Primary"), Dock.Left); go.IsDefault = true; Foot(foot, "Cancel", S(owner, "Quiet"), Dock.Left).IsCancel = true;
-            go.Click += delegate
-            {
-                if (name.Text.Trim() == "" || about.Text.Trim() == "") { wrong.Text = "Please give it a name and say what it shows."; wrong.Visibility = Visibility.Visible; return; }
-                try
-                {
-                    string zip = ShareFace.MakeZip(f, name.Text.Trim(), about.Text.Trim(), (string)cat.SelectedItem, by.Text.Trim(), outFolder);
-                    d.Close(); show(zip); open(ShareFace.IssueUrl(name.Text.Trim(), (string)cat.SelectedItem)); notice("Drag the selected zip file into the page that just opened, then send it.");
-                }
-                catch (Exception e) { Log.Write("Share: " + e); wrong.Text = "That didn't work. " + e.Message; wrong.Visibility = Visibility.Visible; }
-            };
-            d.Loaded += delegate { name.Focus(); };
             d.ShowDialog();
         }
     }
