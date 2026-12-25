@@ -1,0 +1,41 @@
+name: Share a face
+description: Send your face to the Pixoo Faces gallery
+title: "Face: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! Drag in the zip that Pixoo Faces made, tick the boxes and press the green button.
+        This page is public. Please don't write anything private here.
+  - type: textarea
+    id: zip
+    attributes:
+      label: Your face
+      description: Drag the zip into this box and wait until its name appears. You can also say something about the face, or that it's a new version of one you shared before.
+      placeholder: Drop the zip here
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Sports
+        - Chat and social
+        - Time and weather
+        - Games
+        - Art
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: I made this face, or I have permission to share everything in it.
+          required: true
+        - label: It has nothing hateful, sexual or private in it.
+          required: true
+        - label: Others may use it under this project's MIT license.
+          required: true

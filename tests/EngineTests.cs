@@ -1,0 +1,162 @@
+using System; using System.Collections.Generic; using System.Diagnostics; using System.Drawing; using System.Drawing.Imaging; using System.IO; using System.Linq; using System.Threading; using PixooFaces;
+static class EngineTests {
+    sealed class Rig : IDisposable {
+        public string Dir, Faces, Data; public FakePixoo P; public Controller C; public Settings S;
+        public Rig(FakePixoo p = null) { Dir = Path.Combine(Path.GetTempPath(), "pixoo test " + Guid.NewGuid().ToString("N").Substring(0, 8)); Faces = Path.Combine(Dir, "Faces"); Data = Path.Combine(Dir, "data"); Directory.CreateDirectory(Faces); Directory.CreateDirectory(Data); P = p ?? new FakePixoo(); S = Settings.Load(Data, Dir); S.PixooAddress = P.Address; }
+        public Rig Go() { C = new Controller(Data, S); Quick(C.Link); C.Start(); return this; }
+        public static void Quick(PixooLink l) { l.CheckEveryMs = 300; l.RetryMs = 300; l.BlipMs = 100; l.LookupEveryMs = 1000; }
+        public string F(string n) { return Path.Combine(Faces, n); }
+        public void Script(string face, string json, string ps) { Directory.CreateDirectory(F(face)); File.WriteAllText(F(face) + "\\run.ps1", ps); File.WriteAllText(F(face) + "\\face.json", json); }
+        public Face Ready(string id) { Until("face " + id + " listed", delegate { return C.Store.Get(id) != null; }); return C.Store.Get(id); }
+        public bool Shows(Color c) { var s = P.Showing; return s != null && s[0][0] == c.R && s[0][1] == c.G && s[0][2] == c.B; }
+        public void Dispose() { if (C != null) C.Dispose(); P.Dispose(); Check("Pixoo commands were all valid: " + string.Join("; ", P.Errors), P.Errors.Count == 0); try { Directory.Delete(Dir, true); } catch (IOException) { } }
+    }
+    static void Until(string what, Func<bool> ok, int ms = 20000) { var t = Stopwatch.StartNew(); while (!ok()) { if (t.ElapsedMilliseconds > ms) throw new Exception("never happened: " + what); Thread.Sleep(20); } }
+    static void Check(string what, bool ok) { if (!ok) throw new Exception("wrong: " + what); }
+    static void Png(string path, Color c, int size = 64) { using (var b = new Bitmap(size, size)) { using (var g = Graphics.FromImage(b)) g.Clear(c); b.Save(path, ImageFormat.Png); } }
+    static bool Alive(int pid) { try { return !Process.GetProcessById(pid).HasExited; } catch (ArgumentException) { return false; } }
+    const string Paint = "Add-Type -AssemblyName System.Drawing\nfunction Paint($c){$b=New-Object Drawing.Bitmap 64,64;$g=[Drawing.Graphics]::FromImage($b);$g.Clear([Drawing.Color]::FromName($c));$g.Dispose();$b.Save($env:FACE_OUTPUT);$b.Dispose()}\n";
+
+    static void FolderChanges() { using (var r = new Rig()) {
+        Png(r.F("red-one.png"), Color.Red); r.Go(); Check("name", r.Ready("red-one.png").Name == "Red one");
+        r.C.ShowNow("red-one.png"); Until("red on Pixoo", () => r.Shows(Color.Red));
+        Png(r.F("new.bmp"), Color.Blue); r.Ready("new.bmp");
+        Png(r.F("red-one.png"), Color.Lime); Until("changed face re-sent", () => r.Shows(Color.Lime));
+        File.Delete(r.F("red-one.png")); Until("removed face gone", () => r.C.Store.Get("red-one.png") == null); Until("says so", () => (r.C.FaceProblem ?? "").Contains("no longer"));
+        Png(r.F("red-one.png"), Color.Red); Until("comes back by itself", () => r.Shows(Color.Red) && r.C.FaceProblem == null);
+        Directory.CreateDirectory(r.F("plain folder")); File.WriteAllText(r.F("notes.txt"), "x"); Thread.Sleep(800);
+        Check("only faces listed", r.C.Store.Faces.Count == 2);
+        Directory.Move(r.Faces, r.Faces + "2"); Until("missing folder reported", () => (r.C.Store.Problem ?? "").Contains("missing"));
+        Directory.Move(r.Faces + "2", r.Faces); Until("folder back", () => r.C.Store.Problem == null && r.C.Store.Faces.Count == 2);
+    } }
+    static void BrokenFaces() { using (var r = new Rig()) {
+        Action<string, string> J = (n, t) => { Directory.CreateDirectory(r.F(n)); File.WriteAllText(r.F(n) + "\\face.json", t); };
+        J("typo", "{\n \"name\": \"Typo\"\n \"picture\": \"a.png\"\n}"); J("none", "{\"name\":\"N\"}"); J("both", "{\"picture\":\"a\",\"script\":\"b\"}"); J("gone", "{\"name\":\"G\",\"picture\":\"nope.png\"}"); J("goneps", "{\"script\":\"nope.ps1\"}");
+        J("up", "{\"script\":\"..\\\\..\\\\outside.ps1\"}"); J("abs", "{\"script\":\"C:\\\\Windows\\\\System32\\\\cmd.exe\"}"); J("every", "{\"script\":\"run.ps1\",\"every\":\"soon\"}"); File.WriteAllText(r.F("every") + "\\run.ps1", "");
+        J("array", "[1]"); J("kind", "{\"script\":\"x.vbs\"}"); File.WriteAllText(r.F("kind") + "\\x.vbs", ""); J("num", "{\"name\":5,\"picture\":\"a.png\"}");
+        File.WriteAllText(r.F("fake.png"), "not a picture"); File.WriteAllText(Path.Combine(r.Dir, "outside.ps1"), "");
+        var outside = Path.Combine(r.Dir, "elsewhere"); Directory.CreateDirectory(outside); File.WriteAllText(outside + "\\run.ps1", ""); J("link", "{\"script\":\"sub\\\\run.ps1\"}");
+        Process.Start(new ProcessStartInfo("cmd.exe", "/c mklink /J \"" + r.F("link") + "\\sub\" \"" + outside + "\"") { CreateNoWindow = true, UseShellExecute = false }).WaitForExit();
+        r.Go(); Action<string, string> P = (id, has) => { var p = r.Ready(id).Problem; Check(id + " -> " + p, p != null && p.Contains(has)); };
+        P("typo", "line"); P("none", "needs"); P("both", "both"); P("gone", "nope.png is missing"); P("goneps", "nope.ps1 is missing"); P("up", "inside"); P("abs", "inside"); P("every", "number of seconds"); P("array", "broken"); P("kind", ".vbs"); P("num", "text in quotes"); P("fake.png", "could not be read"); P("link", "inside");
+        r.C.ShowNow("up"); Check("broken face is not shown", r.C.CurrentId == null);
+        J("typo", "{\"name\":\"Fixed\",\"picture\":\"a.png\"}"); Png(r.F("typo") + "\\a.png", Color.Red); Until("fixed", () => r.C.Store.Get("typo").Problem == null && r.C.Store.Get("typo").Name == "Fixed");
+        using (File.Open(r.F("typo") + "\\a.png", FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { File.WriteAllText(r.F("typo") + "\\face.json", "{\"name\":\"Fixed2\",\"picture\":\"a.png\"}"); Until("busy file", () => (r.C.Store.Get("typo").Problem ?? "").Contains("still being copied")); }
+        Until("recovers", () => r.C.Store.Get("typo").Problem == null);
+        r.C.Dispose(); Process.Start(new ProcessStartInfo("cmd.exe", "/c rmdir \"" + r.F("link") + "\\sub\"") { CreateNoWindow = true, UseShellExecute = false }).WaitForExit();   // only the link
+    } }
+    static void Switching() { using (var r = new Rig()) {
+        Png(r.F("red.png"), Color.Red); string pids = Path.Combine(r.Dir, "pids.txt");
+        r.Script("tick", "{\"name\":\"Tick\",\"script\":\"run.ps1\"}", Paint + "$c=Start-Process ping.exe '-t','127.0.0.1' -WindowStyle Hidden -PassThru\n\"$PID $($c.Id)\"|Out-File -Encoding ascii '" + pids + "'\nPaint Blue\nStart-Sleep 1\nPaint Lime\nwhile($true){Start-Sleep 1}");
+        r.Go(); r.Ready("tick"); Thread.Sleep(700); Check("nothing ran before being picked", !File.Exists(pids));
+        r.C.ShowNow("tick"); Until("first picture", () => r.Shows(Color.Blue)); Until("second picture", () => r.Shows(Color.Lime));
+        var ids = File.ReadAllText(pids).Trim().Split(' ').Select(int.Parse).ToArray(); Check("both running", ids.All(Alive)); Check("no window", Process.GetProcessById(ids[0]).MainWindowHandle == IntPtr.Zero);
+        r.C.ShowNow("red.png"); Check("script and child ended", !ids.Any(Alive)); Until("red", () => r.Shows(Color.Red)); Thread.Sleep(700); Check("old script cannot draw", r.Shows(Color.Red));
+        File.Delete(pids); r.C.ShowNow("tick"); Until("again", () => r.Shows(Color.Lime)); ids = File.ReadAllText(pids).Trim().Split(' ').Select(int.Parse).ToArray();
+        r.C.Dispose(); Check("quit ends them", !ids.Any(Alive));
+    } }
+    static void Crashes() { using (var r = new Rig()) {
+        string log = Path.Combine(r.Dir, "runs.txt");
+        r.Script("bad", "{\"script\":\"run.ps1\"}", Paint + "[DateTime]::UtcNow.Ticks|Out-File -Append -Encoding ascii '" + log + "'\nif(@(Get-Content '" + log + "').Count -lt 5){throw 'the feed broke'}\nWrite-Output 'problem: no scores yet'\nPaint Red\nStart-Sleep 2\nWrite-Output 'ok'\nwhile($true){Start-Sleep 1}");
+        r.Go(); r.Ready("bad"); var said = new List<string>(); r.C.Changed += () => { var m = System.Text.RegularExpressions.Regex.Match(r.C.FaceProblem ?? "", @"again in (\d+) s"); if (m.Success) lock (said) if (!said.Contains(m.Groups[1].Value)) said.Add(m.Groups[1].Value); };
+        r.C.ShowNow("bad"); Until("crash reported", () => (r.C.FaceProblem ?? "").StartsWith("The script crashed: the feed broke. Trying again in "));
+        Until("recovered", () => r.Shows(Color.Red), 40000); Until("problem line", () => r.C.FaceProblem == "no scores yet"); Until("ok clears it", () => r.C.FaceProblem == null);
+        var t = System.Text.Encoding.ASCII.GetString(FaceImage.ReadShared(log)).Split(new[]{'\r','\n'}, StringSplitOptions.RemoveEmptyEntries).Select(long.Parse).ToArray(); var gaps = Enumerable.Range(1, 4).Select(i => (t[i] - t[i - 1]) / 10000).ToArray(); Console.WriteLine("   waits between runs (ms): " + string.Join(", ", gaps));
+        // how long PowerShell takes to start varies, so check the waits themselves and that none was cut short
+        Check("waits grow: " + string.Join(",", said), said.SequenceEqual(new[] { "2", "5", "15", "30" })); for (int i = 0; i < 4; i++) Check("not restarted early", gaps[i] >= int.Parse(said[i]) * ScriptRunner.UnitMs - 50);
+    } }
+    static void Every() { using (var r = new Rig()) {
+        string n = Path.Combine(r.Dir, "n.txt");
+        r.Script("ev", "{\"script\":\"run.ps1\",\"every\":5}", Paint + "'x'|Out-File -Append -Encoding ascii '" + n + "'\nif(@(Get-Content '" + n + "').Count -gt 1){Paint Blue}else{Paint Red}");
+        r.Script("empty", "{\"script\":\"run.ps1\",\"every\":5}", "exit 0");
+        r.S.DefaultFace = "ev"; r.Go(); Until("default starts by itself", () => r.Shows(Color.Red)); Until("runs again", () => r.Shows(Color.Blue)); int sent = r.P.Pictures; Until("more runs", () => new FileInfo(n).Length > 9); Check("same picture is not re-sent", r.P.Pictures == sent && r.C.FaceProblem == null);
+        r.C.MakeDefault("empty"); Until("nothing saved", () => (r.C.FaceProblem ?? "").Contains("without saving")); Check("saved", File.ReadAllText(r.Data + "\\settings.json").Contains("\"empty\""));
+    } }
+    static void OffAndOn() { using (var r = new Rig()) {
+        Png(r.F("red.png"), Color.Red); r.Go(); r.Ready("red.png"); r.C.ShowNow("red.png"); Until("shown", () => r.Shows(Color.Red)); Until("two checks", () => r.P.Count("Channel/GetIndex") > 2);
+        int sent = r.P.Pictures; Check("not re-sent while fine", sent == 1); r.P.GoOffline(); Until("reported", () => r.C.Link.State == LinkState.Missing); Check("plain", r.C.Link.Message.Contains(r.P.Address));
+        r.P.GoOnline(); Until("sent again", () => r.Shows(Color.Red)); Check("connected", r.C.Link.State == LinkState.Connected);
+        r.P.RefuseNext = 3; r.C.ShowNow("red.png"); Until("refusal", () => r.C.Link.Refused.Contains("accept")); Until("recovers", () => r.C.Link.UpToDate && r.C.Link.Refused == "");
+        r.C.Link.SetBrightness(35); r.C.Link.SetScreen(false); Until("controls", () => r.P.Brightness == 35 && r.P.Screen == 0);
+    } }
+    static void Gifs() { using (var r = new Rig()) {
+        var gif = Directory.GetFiles(Environment.GetEnvironmentVariable("GIFS"), "fireplace.gif").OrderBy(x => x).First(); File.Copy(gif, r.F("g.gif")); Png(r.F("red.png"), Color.Red); r.P.FrameDelayMs = 60;
+        r.Go(); var f = r.Ready("g.gif"); r.Ready("red.png"); r.C.ShowNow("g.gif"); Until("gif", () => r.P.Showing != null); Check("frames", r.P.Showing.Length == 24 && r.P.ShowingSpeed == f.Picture.SpeedMs);
+        Check("pixels", r.P.Showing.Zip(f.Picture.Frames, (a, b) => a.SequenceEqual(b)).All(x => x)); Check("it moves", !r.P.Showing[0].SequenceEqual(r.P.Showing[8]));
+        r.C.ShowNow("g.gif"); Thread.Sleep(300); r.C.ShowNow("red.png"); Until("switch interrupts a GIF", () => r.Shows(Color.Red)); int n = r.P.Count("Draw/SendHttpGif"); Check("not all frames were sent", n < 48);
+        r.C.ShowNow("g.gif"); Thread.Sleep(300); r.P.GoOffline(); Until("off", () => r.C.Link.State == LinkState.Missing); r.P.GoOnline(); Until("whole GIF after a cut in the middle", () => r.P.Showing != null && r.P.Showing.Length == 24);
+    } }
+    static void Finding() {
+        using (var p = new FakePixoo()) { var l = new PixooLink(); Rig.Quick(l); l.LookupUrl = p.LookupUrl; string seen = ""; l.Found += a => seen = a; l.Start("", p.Address); Until("last known address", () => seen == p.Address); Check("no lookup needed", p.Lookups == 0); Until("reads brightness", () => l.Brightness == 80); l.Dispose(); }
+        using (var p = new FakePixoo("/post")) { var l = new PixooLink(); Rig.Quick(l); l.LookupUrl = p.LookupUrl; l.Start("", ""); Until("asks Divoom", () => p.Lookups > 0); l.SetAddress("http://" + p.Address + "/"); Until("typed address, older Pixoo", () => l.State == LinkState.Connected); l.Dispose(); }
+    }
+    static void FolderSwitchAndLetGo() { using (var r = new Rig()) {
+        Png(r.F("red.png"), Color.Red); r.Script("s", "{\"script\":\"run.ps1\"}", Paint + "Paint Blue\nwhile($true){Start-Sleep 1}"); r.Go(); r.Ready("s"); r.C.ShowNow("s"); Until("script", () => r.Shows(Color.Blue)); int pid = r.C.ScriptProcessId; Check("runs", Alive(pid));
+        string other = Path.Combine(r.Dir, "Empty"); Directory.CreateDirectory(other); r.C.SetFolder(other); Check("old script ended with its folder", !Alive(pid)); r.C.SetFolder(r.Faces); Until("back", () => r.C.Store.Get("red.png") != null);
+        r.C.MakeDefault("red.png"); Until("red", () => r.Shows(Color.Red)); r.C.LetGo("red.png"); Check("default cleared", r.S.DefaultFace == "" && r.C.CurrentId == null);
+        r.P.GoOffline(); Until("off", () => r.C.Link.State == LinkState.Missing); r.P.GoOnline(); r.C.Link.CheckNow(); Until("on", () => r.C.Link.State == LinkState.Connected); Thread.Sleep(700); Check("a removed face is not sent again", r.P.Showing == null);
+    } }
+    static void Night() {
+        Check("range", Controller.InNight(0, 1380, 420) && Controller.InNight(1380, 1380, 420) && !Controller.InNight(420, 1380, 420) && Controller.InNight(780, 720, 840) && !Controller.InNight(600, 720, 840));
+        using (var r = new Rig()) { var now = new DateTime(2026, 1, 1, 22, 0, 0); r.S.NightOff = true; r.C = new Controller(r.Data, r.S) { Clock = () => now }; Rig.Quick(r.C.Link); r.C.Start();
+            Until("connected", () => r.C.Link.State == LinkState.Connected); Thread.Sleep(900); Check("still on", r.P.Screen == 1); now = now.AddHours(2); Until("off at night", () => r.P.Screen == 0);
+            r.C.SetScreen(true); Until("by hand", () => r.P.Screen == 1); Thread.Sleep(700); r.P.GoOffline(); Until("gone", () => r.C.Link.State == LinkState.Missing); r.P.GoOnline(); Until("again", () => r.C.Link.State == LinkState.Connected); Thread.Sleep(600); Check("by hand holds", r.P.Screen == 1);
+            now = now.AddHours(8); Thread.Sleep(500); now = now.AddHours(15); Until("off the next night", () => r.P.Screen == 0); r.C.Dispose();
+            now = now.AddHours(9); r.C = new Controller(r.Data, Settings.Load(r.Data, r.Dir)) { Clock = () => now }; Rig.Quick(r.C.Link); r.C.Start(); Until("on again after a restart in the morning", () => r.P.Screen == 1); }
+    }
+    const string Say = "function Alert($c){$k=$env:FACE_OUTPUT;$env:FACE_OUTPUT=$env:FACE_ALERTS+'\\'+[guid]::NewGuid()+'.png';Paint $c;$env:FACE_OUTPUT=$k}\n";
+    static void Background() { using (var r = new Rig()) {
+        string go = Path.Combine(r.Dir, "go.txt"); Png(r.F("red.png"), Color.Red);
+        r.Script("chat", "{\"name\":\"Chat\",\"script\":\"run.ps1\",\"alertSeconds\":2}", Paint + Say + "Paint Blue\n$n=0\nwhile($true){Start-Sleep -Milliseconds 50; if(Test-Path '" + go + "'){Remove-Item '" + go + "'; Alert Lime; Start-Sleep -Milliseconds 30; Alert Yellow}}");
+        r.Go(); r.Ready("chat"); r.C.ShowNow("red.png"); Until("red", () => r.Shows(Color.Red)); Thread.Sleep(500); Check("not running before it is allowed", r.C.ProcessOf("chat") == 0);
+        r.C.SetBackground("chat", true); Until("runs in the background", () => r.C.ProcessOf("chat") != 0 && r.C.PreviewOf(r.C.Store.Get("chat")) != null); int pid = r.C.ProcessOf("chat"); Thread.Sleep(500); Check("its own picture stays off", r.Shows(Color.Red));
+        var t = Stopwatch.StartNew(); File.WriteAllText(go, ""); Until("alert", () => r.Shows(Color.Lime)); Console.WriteLine("   alert on the stand-in after " + t.ElapsedMilliseconds + " ms"); Check("says from whom", r.C.AlertFrom == "Chat"); Until("second alert waits its turn", () => r.Shows(Color.Yellow)); long both = t.ElapsedMilliseconds; Check("first one stayed 2 seconds: " + both, both > 1900);
+        Until("face comes back", () => r.Shows(Color.Red) && r.C.AlertFrom == null); Check("same script all along", r.C.ProcessOf("chat") == pid);
+        File.WriteAllText(go, ""); Until("alert again", () => r.Shows(Color.Lime)); Thread.Sleep(700); Check("both alerts have come in", r.C.AlertFrom == "Chat"); r.C.ShowNow("chat"); Until("picking a face beats alerts", () => r.Shows(Color.Blue)); Check("not restarted when picked", r.C.ProcessOf("chat") == pid); Thread.Sleep(600); Check("stays", r.Shows(Color.Blue));
+        r.C.ShowNow("red.png"); Until("red again", () => r.Shows(Color.Red)); Check("keeps running after a switch", Alive(pid));
+        r.C.SetScreen(false); Until("screen off", () => r.P.Screen == 0); int sent = r.P.Pictures; File.WriteAllText(go, ""); Thread.Sleep(1200); Check("no alerts while the screen is off", r.P.Pictures == sent && r.P.Screen == 0); r.C.SetScreen(true); Thread.Sleep(600); Check("and not later either", r.P.Pictures == sent);
+        File.WriteAllText(go, ""); Until("alert", () => r.Shows(Color.Lime)); r.P.GoOffline(); Until("off", () => r.C.Link.State == LinkState.Missing); r.P.GoOnline(); Until("the face, not the old alert, comes back", () => r.Shows(Color.Red)); Thread.Sleep(600); Check("stays red", r.Shows(Color.Red));
+        var again = Settings.Load(r.Data, r.Dir); Check("remembered", again.Background.Count == 1); r.C.SetBackground("chat", false); Check("switching it off ends it", !Alive(pid));
+        r.C.SetBackground("chat", true); Until("on", () => r.C.ProcessOf("chat") != 0); pid = r.C.ProcessOf("chat"); string other = Path.Combine(r.Dir, "Other"); Directory.CreateDirectory(other); r.C.SetFolder(other); Check("another folder: ended and no longer allowed", !Alive(pid) && !r.C.InBackground("chat"));
+    } }
+    static void PrivateKeys() { using (var r = new Rig()) {
+        r.Script("k", "{\"name\":\"K\",\"script\":\"run.ps1\",\"keys\":[\"TEST_TOKEN\"]}", Paint + "if($env:TEST_TOKEN -eq 'made-up-123'){Paint Lime}else{Paint Red}\nWrite-Output \"problem: bad login $env:TEST_TOKEN\"\nwhile($true){Start-Sleep 1}");
+        r.Script("n", "{\"name\":\"N\",\"script\":\"run.ps1\"}", Paint + "if($env:TEST_TOKEN){Paint Red}else{Paint Blue}\nwhile($true){Start-Sleep 1}"); r.Script("bad", "{\"script\":\"run.ps1\",\"keys\":\"x\"}", ""); r.Script("path", "{\"script\":\"run.ps1\",\"keys\":[\"FACE_OUTPUT\"]}", "");
+        r.Go(); r.Ready("k"); Check("bad list", r.Ready("bad").Problem.Contains("capitals") && r.Ready("path").Problem != null); r.C.ShowNow("k"); Until("asks for the key", () => (r.C.FaceProblem ?? "").Contains("needs TEST_TOKEN")); Check("does not run without it", r.C.ScriptProcessId == 0);
+        r.C.SetKeys("k", new Dictionary<string, string> { { "TEST_TOKEN", "made-up-123" } }); Until("script gets it", () => r.Shows(Color.Lime)); Until("problem shown without the key", () => r.C.FaceProblem == "bad login (key)");
+        Check("not readable on disk", !Directory.GetFiles(r.Data, "*", SearchOption.AllDirectories).Any(f => System.Text.Encoding.UTF8.GetString(FaceImage.ReadShared(f)).Contains("made-up-123"))); Check("kept", new KeyStore(r.Data + "\\keys.json").For("K", new[] { "TEST_TOKEN" })["TEST_TOKEN"] == "made-up-123");
+        r.C.ShowNow("n"); Until("another face does not get it", () => r.Shows(Color.Blue)); r.C.SetKeys("k", new Dictionary<string, string> { { "TEST_TOKEN", "" } }); Check("deleted", r.C.Keys.For("k", new[] { "TEST_TOKEN" }).Count == 0);
+    } }
+    static void FaceSettings() { using (var r = new Rig()) {
+        r.Script("s", "{\"name\":\"S\",\"script\":\"run.ps1\",\"category\":\"sports\",\"guide\":\"help.txt\",\"settings\":[{\"name\":\"COLOR\",\"label\":\"Color\",\"type\":\"choice\",\"options\":\"colors.json\",\"required\":true},{\"name\":\"BIG\",\"type\":\"switch\",\"default\":true},{\"name\":\"CITY\",\"type\":\"text\",\"default\":\"Rome\"}]}", Paint + "if($env:FACE_SET_COLOR){Paint $env:FACE_SET_COLOR}else{Paint Red}\nWrite-Output \"problem: $env:FACE_SET_BIG $env:FACE_SET_CITY\"\nwhile($true){Start-Sleep 1}");
+        File.WriteAllText(r.F("s") + "\\help.txt", "x"); File.WriteAllText(r.F("s") + "\\colors.json", "[{\"value\":\"Blue\",\"label\":\"The blue one\"},{\"value\":\"Lime\",\"label\":\"Lime\"}]");
+        Action<string, string> J = (n, t) => { r.Script(n, "{\"script\":\"run.ps1\",\"settings\":" + t + "}", ""); }; J("b1", "5"); J("b2", "[{\"name\":\"low\"}]"); J("b3", "[{\"name\":\"A\",\"type\":\"magic\"}]"); J("b4", "[{\"name\":\"A\",\"type\":\"choice\",\"options\":\"none.json\"}]"); J("b5", "[{\"name\":\"A\",\"type\":\"choice\",\"options\":\"..\\\\..\\\\x.json\"}]"); J("b6", "[{\"name\":\"A\"},{\"name\":\"A\"}]");
+        r.Go(); var f = r.Ready("s"); foreach (var b in new[] { "b1", "b2", "b3", "b4", "b5", "b6" }) Check(b, r.Ready(b).Problem != null);
+        Check("read", f.Problem == null && f.Category == "Sports" && f.Guide != null && f.Settings.Count == 3 && f.Settings[0].Options[0].Label == "The blue one"); Check("needs set-up", r.C.NeedsSetUp(f));
+        r.C.ShowNow("s"); Until("defaults", () => r.Shows(Color.Red) && r.C.FaceProblem == "1 Rome"); r.C.SetUp("s", null, new Dictionary<string, string> { { "COLOR", "Blue" }, { "BIG", "0" }, { "CITY", "Oslo\r\nX" } });
+        Until("chosen values arrive", () => r.Shows(Color.Blue) && r.C.FaceProblem == "0 Oslo  X"); Check("set up", !r.C.NeedsSetUp(f)); r.C.SetUp("s", null, new Dictionary<string, string> { { "COLOR", "Purple; evil" } }); Until("an unknown choice is not passed on", () => r.Shows(Color.Red));
+        r.C.SetUp("s", null, new Dictionary<string, string> { { "COLOR", "Lime" } }); File.WriteAllText(r.F("s") + "\\colors.json", "[{\"value\":\"Lime\",\"label\":\"New name\"}]"); Until("option file changes show up", () => r.C.Store.Get("s").Settings.Count == 3 && r.C.Store.Get("s").Settings[0].Options[0].Label == "New name"); Check("kept", new SettingStore(r.Data + "\\face-settings.json").For("S", f.Settings)["COLOR"] == "Lime");
+        Png(r.F("loose.png"), Color.Red); Check("loose pictures are art", r.Ready("loose.png").Category == "Art");
+        Until("lime", () => r.Shows(Color.Lime)); var made = new FaceImage { Frames = new[] { new byte[FaceImage.FrameBytes] } }; made.Frames[0][0] = 7; r.C.TryOut(made); Until("face maker preview", () => r.P.Showing != null && r.P.Showing[0][0] == 7); Thread.Sleep(500); r.C.TryOut(null); Until("face comes back after it", () => r.Shows(Color.Lime));
+    } }
+    static void CleanStart() { using (var r = new Rig()) {
+        r.Script("chat", "{\"script\":\"run.ps1\",\"keys\":[\"TEST_TOKEN\"]}", Paint + "Paint Lime\nwhile($true){Start-Sleep 1}"); r.Go(); r.Ready("chat"); r.C.SetKeys("chat", new Dictionary<string, string> { { "TEST_TOKEN", "old-secret" } }); r.C.SetBackground("chat", true); Until("runs", () => r.C.ProcessOf("chat") != 0);
+        Directory.Delete(r.F("chat"), true); Until("gone", () => r.C.Store.Get("chat") == null && r.C.ProcessOf("chat") == 0); r.C.StartClean("chat"); r.Script("chat", "{\"script\":\"run.ps1\",\"keys\":[\"TEST_TOKEN\"]}", "'ran'|Out-File '" + r.Dir + "\\ran.txt'"); r.Ready("chat"); Thread.Sleep(1500);
+        Check("another face with the same name starts with nothing", !File.Exists(r.Dir + "\\ran.txt") && r.C.ProcessOf("chat") == 0 && r.C.Keys.For("chat", new[] { "TEST_TOKEN" }).Count == 0 && !r.C.InBackground("chat"));
+        Png(r.F("me.png"), Color.Red); r.Ready("me.png"); r.C.MakeDefault("me.png"); Until("red", () => r.Shows(Color.Red)); File.Delete(r.F("me.png")); Png(r.F("me.bmp"), Color.Blue); r.C.Renamed("me.png", "me.bmp"); Until("default follows a renamed face", () => r.Shows(Color.Blue) && r.S.DefaultFace == "me.bmp");
+        r.Script("busy", "{\"script\":\"run.ps1\"}", Paint + "Paint Lime\nwhile($true){Start-Sleep 1}"); r.Ready("busy"); r.C.SetBackground("busy", true); Until("runs", () => r.C.ProcessOf("busy") != 0); int pid = r.C.ProcessOf("busy"); r.C.Hold("busy", true); Check("held", !Alive(pid)); r.C.Hold("busy", false); Until("goes on", () => r.C.ProcessOf("busy") != 0);
+    } }
+    static void Pictures() {
+        string d = Path.Combine(Path.GetTempPath(), "pixoo pics " + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(d);
+        Png(d + "\\big.png", Color.FromArgb(10, 200, 30), 640); var b = FaceImage.Load(d + "\\big.png"); Check("addresses", PixooLink.LooksLikeAddress(" http://192.168.1.50/ ") && PixooLink.LooksLikeAddress("10.0.0.7:9000") && !PixooLink.LooksLikeAddress("hello") && !PixooLink.LooksLikeAddress("192.168.1") && !PixooLink.LooksLikeAddress("300.1.1.1")); Check("exact colour", b.Frames[0][0] == 10 && b.Frames[0][1] == 200 && b.Frames[0][12287] == 30);
+        using (var w = new Bitmap(200, 100)) { using (var g = Graphics.FromImage(w)) g.Clear(Color.White); w.Save(d + "\\wide.jpg", ImageFormat.Jpeg); } var j = FaceImage.Load(d + "\\wide.jpg"); Check("wide picture has black bars", j.Frames[0][0] == 0 && j.Frames[0][(32 * 64 + 32) * 3] > 250);
+        Png(d + "\\s.png", Color.Red, 16); Check("small grows", FaceImage.Load(d + "\\s.png").Frames[0][0] == 255);
+        Directory.Delete(d, true);
+    }
+    static int Main(string[] a) {
+        ScriptRunner.UnitMs = 200; FaceStore.RescanMs = 1000; Controller.NightTickMs = 200;
+        var all = new Dictionary<string, Action> { { "folder changes", FolderChanges }, { "broken faces", BrokenFaces }, { "switching faces and quitting", Switching }, { "crash and restart", Crashes }, { "every and default", Every }, { "Pixoo offline and back", OffAndOn }, { "GIFs", Gifs }, { "finding the Pixoo", Finding }, { "picture sizes", Pictures }, { "folder switch and removing", FolderSwitchAndLetGo }, { "screen off at night", Night }, { "background and alerts", Background }, { "private keys", PrivateKeys }, { "face settings", FaceSettings }, { "clean start", CleanStart } };
+        int bad = 0; var ts = all.Where(x => a.Length == 0 || a.Contains(x.Key)).Select(x => { var t = new Thread(() => { var s = Stopwatch.StartNew(); try { x.Value(); Console.WriteLine("PASS " + x.Key + " (" + s.ElapsedMilliseconds + " ms)"); } catch (Exception e) { Interlocked.Increment(ref bad); Console.WriteLine("FAIL " + x.Key + ": " + e.Message + (e is NullReferenceException ? e.StackTrace : "")); } }); t.Start(); return t; }).ToList(); ts.ForEach(t => t.Join());
+        Console.WriteLine(bad == 0 ? "ALL PASSED" : bad + " FAILED"); return bad;
+    }
+}

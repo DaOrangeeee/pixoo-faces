@@ -1,0 +1,223 @@
+using System.Collections.Generic;
+
+namespace PixooFaces.Maker
+{
+    /// <summary>Ready-made pixel art. One letter is one pixel, a dot is see-through.</summary>
+    public static class Stamps
+    {
+        static readonly Dictionary<char, int> Inks = new Dictionary<char, int>
+        {
+            { 'r', 0xFF3B4E }, { 'm', 0xB0182E }, { 'p', 0xFF8FB0 }, { 'o', 0xFF8A1F }, { 'u', 0xC2541A }, { 'y', 0xFFCB2E }, { 'l', 0xFFF3B0 }, { 'w', 0xF7F7FF }, { 's', 0xA9B4CC }, { 'e', 0x565E72 },
+            { 'k', 0x14141E }, { 'g', 0x3CCB5A }, { 'd', 0x1C7A42 }, { 'b', 0x3FA7FF }, { 'v', 0xA06BFF }, { 't', 0x8B5A2B }
+        };
+        public static Sprite Read(string art)
+        {
+            var rows = art.Trim().Replace("\r", "").Split('\n'); var s = new Sprite(rows[0].Trim().Length, rows.Length);
+            for (int y = 0; y < s.H; y++) { var r = rows[y].Trim(); if (r.Length != s.W) throw new System.FormatException("row " + y + " of " + rows[0]); for (int x = 0; x < s.W; x++) if (r[x] != '.') s.Px[y * s.W + x] = Inks[r[x]]; }
+            return s;
+        }
+
+        public static readonly string[] Names = { "Heart", "Star", "Smile", "Sun", "Moon", "Cloud", "Music note", "Arrow", "Check", "Trophy", "Ball", "Tree", "House", "Crown", "Flame", "Ghost" };
+        static readonly Sprite[] made = new Sprite[Names.Length];
+        public static Sprite Get(string name) { int i = System.Array.IndexOf(Names, name); return made[i] ?? (made[i] = Read(Art[i])); }
+
+        static readonly string[] Art = {
+@"..rrr...rrr..
+.rrrrr.rrrrr.
+rrwwrrrrrrrrm
+rrwrrrrrrrrrm
+rrrrrrrrrrrrm
+rrrrrrrrrrrrm
+.rrrrrrrrrrm.
+..rrrrrrrrm..
+...rrrrrrm...
+....rrrrm....
+.....rrm.....
+......m......",
+@"......y......
+......y......
+.....yyy.....
+.....yly.....
+yyyyylllyyyyy
+.yyylllyyyyo.
+..yyylyyyyo..
+...yyyyyyo...
+...yyyyyyo...
+..yyyyoyyyo..
+..yyyo.oyyo..
+.yyo.....oyo.
+.o.........o.",
+@"....yyyyy....
+..yyyyyyyyy..
+.yyyyyyyyyyy.
+.yyykyyykyyy.
+yyyykyyykyyyy
+yyyykyyykyyyy
+yyyyyyyyyyyyy
+yykyyyyyyykyo
+yyykyyyyykyyo
+.yyykkkkkyyo.
+.yyyyyyyyyyo.
+..yyyyyyyoo..
+....ooooo....",
+@".......o.......
+.......o.......
+..o.........o..
+...o.yyyyy.o...
+....yyyyyyy....
+...yyllyyyyy...
+...ylyyyyyyy...
+oo.ylyyyyyyy.oo
+...yyyyyyyyy...
+...yyyyyyyyy...
+....yyyyyyy....
+...o.yyyyy.o...
+..o.........o..
+.......o.......
+.......o.......",
+@"....lll....
+..llll.....
+.lllly.....
+.llly......
+lllly......
+lylly......
+lllly......
+lllly......
+llylll....l
+.llllllllll
+.lllylllll.
+..lllllll..
+....lll....",
+@"......wwww......
+.....wwwwww.....
+...wwwwwwwwww...
+..wwwwwwwwwwwww.
+.wwwwwwwwwwwwwww
+wwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwws
+.swwwwwwwwwwwws.
+..ssssssssssss..",
+@"...vvvvvvvvv
+...vvvvvvvvv
+...vv.....vv
+...vv.....vv
+...vv.....vv
+...vv.....vv
+...vv.....vv
+.vvvv..vvvvv
+vvvvv.vvvvvv
+vvvvv.vvvvvv
+.vvv...vvvv.",
+@".......g.....
+.......gg....
+.......ggg...
+gggggggggggg.
+ggggggggggggg
+gggggggggggd.
+dddddddgggd..
+.......ggd...
+.......gd....
+.......d.....",
+@"...........gg
+..........ggg
+.........gggd
+gg......gggd.
+ggg....gggd..
+dggg..gggd...
+.dggggggd....
+..dggggd.....
+...dggd......
+....dd.......",
+@"..yyyyyyyyy..
+yyylyyyyyyoyy
+y.ylyyyyyyo.y
+y.ylyyyyyyo.y
+yyylyyyyyyoyy
+...ylyyyyo...
+....yyyyo....
+.....yyo.....
+......y......
+......y......
+....yyyyo....
+...eeeeeee...
+...eeeeeee...",
+@"....ookoo....
+..ooookoooo..
+.okoookoooko.
+.ookookookoo.
+oookookookooo
+oookookookooo
+kkkkkkkkkkkkk
+oookookookoou
+oookookookoou
+.ookookookou.
+.okoookoooku.
+..ooookoouu..
+....uukuu....",
+@"......g......
+.....ggg.....
+....gggdd....
+...gggggdd...
+..gggggggdd..
+....gggdd....
+...gggggdd...
+..gggggggdd..
+.gggggggggdd.
+...gggggdd...
+..gggggggdd..
+.gggggggggdd.
+ggggggggggddd
+.....ttt.....
+.....ttt.....",
+@".......r.......
+.tt...rrr......
+.tt..rrrrr.....
+.tt.rrrrrrr....
+.ttrrrrrrrrr...
+..rrrrrrrrrrr..
+.mmmmmmmmmmmmm.
+..wwwwwwwwwww..
+..wbbwwwwwbbw..
+..wbbwtttwbbw..
+..wwwwtttwwww..
+..wwwwttywwww..
+..sssstttssss..",
+@"y.....y.....y
+yy...yyy...yy
+yyy.yyyyy.yyy
+yyyyyyyyyyyyy
+ylyyyyyyyyyyy
+ylyyyyyyyyyyo
+yryyyybyyyyro
+yyyyyyyyyyyyo
+ooooooooooooo",
+@".....r.....
+....rr.....
+....rrr..r.
+...rrrr.rr.
+..rrorrrrr.
+.rrroorrrrr
+.rroooorrrr
+rrrooooorrr
+rroooyooorr
+rrooyyyoorr
+rrooylyoorr
+.rroylyorr.
+..rrolorr..
+...rrrrr...",
+@"....wwwww....
+..wwwwwwwww..
+.wwwwwwwwwww.
+.wwkkwwwkkww.
+wwwkkwwwkkwww
+wwwkkwwwkkwws
+wwwwwwwwwwwws
+wppwwwwwwwpps
+wwwwwkkkwwwws
+wwwwwkkkwwwws
+wwwwwwwwwwwws
+wwwwwwwwwwwws
+www.wwwww.wws
+.w...www...s." };
+    }
+}

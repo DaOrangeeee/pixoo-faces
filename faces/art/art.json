@@ -1,0 +1,18 @@
+{
+  "aquarium": {
+    "name": "Aquarium",
+    "description": "Fish, bubbles and swaying plants."
+  },
+  "deep-space": {
+    "name": "Deep space",
+    "description": "A ringed planet, its moon and a passing comet."
+  },
+  "fireplace": {
+    "name": "Fireplace",
+    "description": "A crackling fire under a mantel."
+  },
+  "rainy-city": {
+    "name": "Rainy city",
+    "description": "Neon and headlights on a wet street at night."
+  }
+}

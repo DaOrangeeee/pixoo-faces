@@ -1,0 +1,212 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Face maker" Width="1180" Height="780" MinWidth="880" MinHeight="620" Background="{DynamicResource Ground}" Foreground="{DynamicResource Ink}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Ideal" AllowDrop="True" WindowStartupLocation="Manual">
+  <Grid x:Name="Root">
+    <Grid.Resources>
+      <Style x:Key="Tool" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="2"/><Setter Property="FontSize" Value="12"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+          <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="2" CornerRadius="8"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Raised}"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Raised}"/><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Lit}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <!-- small choices side by side -->
+      <Style x:Key="Seg" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,4,4"/><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="10,5,10,6"/><Setter Property="MinHeight" Value="32"/><Setter Property="MinWidth" Value="34"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+          <Border x:Name="b" Background="{DynamicResource Raised}" BorderBrush="Transparent" BorderThickness="2" CornerRadius="7" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource RaisedHover}"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Lit}"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <Style x:Key="Tab" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+          <Grid Background="Transparent"><ContentPresenter HorizontalAlignment="Center" Margin="0,10,0,11"/><Border x:Name="u" Height="3" CornerRadius="1.5" VerticalAlignment="Bottom" Background="Transparent" Margin="10,0"/></Grid>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter TargetName="u" Property="Background" Value="{DynamicResource Lit}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <Style x:Key="IconToggle" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="2"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+          <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="2" CornerRadius="7"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Raised}"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Raised}"/><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Lit}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <Style x:Key="Swatch" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="25"/><Setter Property="Margin" Value="1.5"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+          <Border x:Name="b" CornerRadius="5" Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="#33FFFFFF"/>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Ink}"/><Setter TargetName="b" Property="BorderThickness" Value="2"/></Trigger>
+            <Trigger Property="Tag" Value="on"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Ink}"/><Setter TargetName="b" Property="BorderThickness" Value="3"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <!-- a slider over a strip that shows what it does -->
+      <Style x:Key="ColorSlider" TargetType="Slider">
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="IsMoveToPointEnabled" Value="True"/><Setter Property="Height" Value="24"/><Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Background="Transparent">
+          <Border Height="14" CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="#33FFFFFF" BorderThickness="1"/>
+          <Track x:Name="PART_Track"><Track.Thumb><Thumb Focusable="False"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="20" Height="20" Fill="Transparent" Stroke="White" StrokeThickness="4"><Ellipse.Effect><DropShadowEffect ShadowDepth="0" BlurRadius="4" Opacity="0.9"/></Ellipse.Effect></Ellipse></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <Style x:Key="FrameTile" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,6,0"/><Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="FontSize" Value="12"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Black" BorderBrush="{DynamicResource Raised}" BorderThickness="2" CornerRadius="6" Padding="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Trigger><Trigger Property="Tag" Value="on"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Lit}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <Style x:Key="StartCard" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FocusVisualStyle" Value="{DynamicResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="7"/><Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{DynamicResource Surface}" BorderBrush="Transparent" BorderThickness="2" CornerRadius="12" Padding="8,8,8,10"><ContentPresenter HorizontalAlignment="Center"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Lit}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+      </Style>
+      <Style x:Key="Head" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,14,0,7"/></Style>
+      <Style x:Key="Note" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="FontSize" Value="13"/><Setter Property="LineHeight" Value="18"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    </Grid.Resources>
+
+    <Grid x:Name="Work">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="284"/></Grid.ColumnDefinitions>
+
+      <DockPanel Grid.ColumnSpan="3" Margin="16,12,16,10">
+        <Button x:Name="Save" DockPanel.Dock="Right" Style="{DynamicResource Primary}" Content="Save" MinWidth="84" Margin="16,0,0,0" ToolTip="Save it to your faces (Ctrl+S)"/>
+        <CheckBox x:Name="Live" DockPanel.Dock="Right" Style="{DynamicResource Switch}" Content="Show on Pixoo" VerticalAlignment="Center" ToolTip="Your Pixoo shows this while you work"/>
+        <TextBox x:Name="FaceName" Tag="Name your face" Width="190" MaxLength="60" AutomationProperties.Name="Face name"/>
+        <Button x:Name="New" Style="{DynamicResource Quiet}" Content="New" Margin="6,0,0,0" ToolTip="Start another face (Ctrl+N)"/>
+        <Button x:Name="Import" Style="{DynamicResource Quiet}" Content="Add picture" ToolTip="Bring in a picture or GIF (Ctrl+O)"/>
+        <Button x:Name="Undo" Style="{DynamicResource Quiet}" Width="38" Height="36" Padding="0" Margin="4,0,0,0" AutomationProperties.Name="Undo" ToolTipService.ShowOnDisabled="True"/>
+        <Button x:Name="Redo" Style="{DynamicResource Quiet}" Width="38" Height="36" Padding="0" AutomationProperties.Name="Redo" ToolTipService.ShowOnDisabled="True"/>
+        <Button x:Name="Help" Style="{DynamicResource Quiet}" Content="?" Width="38" Height="36" Padding="0" HorizontalAlignment="Left" FontWeight="SemiBold" Foreground="{DynamicResource Muted}" AutomationProperties.Name="Keyboard shortcuts" ToolTip="Keyboard shortcuts (F1)"/>
+      </DockPanel>
+
+      <StackPanel Grid.Row="1" Margin="12,0,4,0" Width="116">
+        <UniformGrid x:Name="Tools" Columns="2"/>
+        <Border Height="1" Background="{DynamicResource Line}" Margin="4,6"/>
+        <UniformGrid x:Name="View" Columns="2"/>
+      </StackPanel>
+
+      <Grid Grid.Row="1" Grid.Column="1" x:Name="Center" Margin="6,0,10,0" ClipToBounds="True">
+        <ContentControl x:Name="CanvasSpot" Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        <Border x:Name="Badge" Background="{DynamicResource Lit}" CornerRadius="0,0,8,8" Padding="12,3,12,5" HorizontalAlignment="Center" VerticalAlignment="Top" Visibility="Collapsed"><TextBlock x:Name="BadgeText" Foreground="{DynamicResource OnLit}" FontWeight="SemiBold" FontSize="13"/></Border>
+        <TextBlock x:Name="Where" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="13" Foreground="{DynamicResource Ink}" Background="{DynamicResource Raised}" Padding="8,3,8,4" AutomationProperties.LiveSetting="Assertive" Visibility="Collapsed"/>
+        <Border x:Name="NoticeBox" Background="{DynamicResource Ink}" CornerRadius="9" Padding="14,8,14,10" Margin="8,0,8,12" MaxWidth="440" HorizontalAlignment="Center" VerticalAlignment="Bottom" IsHitTestVisible="False" Visibility="Collapsed"><TextBlock x:Name="NoticeText" Foreground="{DynamicResource OnLit}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/></Border>
+      </Grid>
+
+      <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="16,8,10,11">
+        <DockPanel Margin="0,0,0,7" Height="34">
+          <Button x:Name="Play" Width="40" Height="34" Padding="0" AutomationProperties.Name="Play"/>
+          <TextBlock x:Name="FrameText" Width="98" Margin="10,0,0,1" VerticalAlignment="Center"/>
+          <Button x:Name="Earlier" Style="{DynamicResource Quiet}" Width="34" Height="34" Padding="0" AutomationProperties.Name="Move frame earlier" ToolTip="Move this frame earlier (Ctrl+Left)"/>
+          <Button x:Name="Later" Style="{DynamicResource Quiet}" Width="34" Height="34" Padding="0" AutomationProperties.Name="Move frame later" ToolTip="Move this frame later (Ctrl+Right)"/>
+          <Button x:Name="Copy" Style="{DynamicResource Quiet}" Width="34" Height="34" Padding="0" AutomationProperties.Name="Duplicate frame" ToolTip="Duplicate this frame (D)"/>
+          <Button x:Name="Remove" Style="{DynamicResource Quiet}" Width="34" Height="34" Padding="0" AutomationProperties.Name="Delete frame" ToolTip="Delete this frame (Shift+Delete)"/>
+          <CheckBox x:Name="Onion" DockPanel.Dock="Right" Style="{DynamicResource Switch}" Content="Show frame before" VerticalAlignment="Center" Margin="14,0,0,0" ToolTip="A faint view of the frame before this one, to draw the next step (O)"/>
+          <Grid x:Name="SpeedBox" MaxWidth="300" HorizontalAlignment="Stretch" Margin="14,0,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Slider x:Name="Speed" VerticalAlignment="Center" SmallChange="1" LargeChange="1" IsSnapToTickEnabled="True" TickFrequency="1" MinWidth="50" AutomationProperties.Name="Speed"/>
+            <TextBlock x:Name="SpeedText" Grid.Column="1" Width="80" Margin="8,0,0,1" FontSize="13" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/></Grid>
+        </DockPanel>
+        <DockPanel Height="60">
+          <Button x:Name="AddFrame" DockPanel.Dock="Right" Width="96" Height="52" VerticalAlignment="Top" Margin="8,0,0,0" Padding="0" Content="Add frame" FontSize="13" ToolTip="Add an empty frame after this one (N)"/>
+          <ScrollViewer x:Name="StripScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Focusable="False"><ScrollViewer.Resources>
+            <Style TargetType="ScrollBar"><Setter Property="Height" Value="7"/><Setter Property="MinHeight" Value="7"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track x:Name="PART_Track"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="{DynamicResource LineStrong}" CornerRadius="2" Margin="0,3,0,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter></Style></ScrollViewer.Resources>
+            <Grid HorizontalAlignment="Left"><StackPanel x:Name="Strip" Orientation="Horizontal" Height="52" VerticalAlignment="Top"/><Border x:Name="DropMark" Width="3" Height="52" CornerRadius="1.5" Background="{DynamicResource Lit}" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"/></Grid></ScrollViewer>
+        </DockPanel>
+      </StackPanel>
+
+      <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="2" Background="{DynamicResource Surface}" CornerRadius="12" Margin="0,0,16,16">
+        <DockPanel>
+          <UniformGrid x:Name="Tabs" DockPanel.Dock="Top" Rows="1" Margin="8,2,8,0">
+            <RadioButton x:Name="TabDraw" Style="{StaticResource Tab}" GroupName="tab" Content="Draw" IsChecked="True" ToolTip="Tools and colors"/>
+            <RadioButton x:Name="TabPicture" Style="{StaticResource Tab}" GroupName="tab" Content="Picture" ToolTip="Background, flip, turn and move"/>
+            <RadioButton x:Name="TabEffects" Style="{StaticResource Tab}" GroupName="tab" Content="Effects" ToolTip="Make it move with one click"/>
+          </UniformGrid>
+          <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource Line}"/>
+          <Grid>
+            <ScrollViewer x:Name="DrawPage" VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="14,9,14,6">
+              <TextBlock x:Name="ToolName" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="ToolHint" Style="{StaticResource Note}" Margin="0,2,0,0"/>
+              <StackPanel x:Name="OptText" Margin="0,10,0,0"><TextBox x:Name="Words" Tag="Type your words" AcceptsReturn="True" MaxLength="120" MaxHeight="62" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Words to place"/>
+                <WrapPanel Margin="0,8,0,0"><RadioButton x:Name="TextS" Style="{StaticResource Seg}" GroupName="ts" Content="Small"/><RadioButton x:Name="TextM" Style="{StaticResource Seg}" GroupName="ts" Content="Medium"/><RadioButton x:Name="TextL" Style="{StaticResource Seg}" GroupName="ts" Content="Large" IsChecked="True"/></WrapPanel>
+                <CheckBox x:Name="TextDouble" Style="{DynamicResource Switch}" Content="Double size" Margin="0,4,0,0"/>
+                <TextBlock x:Name="TextNote" Style="{StaticResource Note}" Margin="0,6,0,0" Visibility="Collapsed"/></StackPanel>
+              <StackPanel x:Name="OptStamp" Margin="0,10,0,0"><UniformGrid x:Name="StampGrid" Columns="6" Margin="-2,0"/>
+                <DockPanel Margin="0,8,0,0"><Button x:Name="StampFlip" DockPanel.Dock="Right" Width="38" Height="32" Padding="0" VerticalAlignment="Top" AutomationProperties.Name="Flip the stamp" ToolTip="Flip the stamp"/><StackPanel Orientation="Horizontal"><RadioButton x:Name="Stamp1" Style="{StaticResource Seg}" GroupName="ss" Content="Small"/><RadioButton x:Name="Stamp2" Style="{StaticResource Seg}" GroupName="ss" Content="Medium" IsChecked="True"/><RadioButton x:Name="Stamp3" Style="{StaticResource Seg}" GroupName="ss" Content="Large"/></StackPanel></DockPanel>
+                <CheckBox x:Name="StampTint" Style="{DynamicResource Switch}" Content="Use my color" Margin="0,1,0,0"/></StackPanel>
+              <WrapPanel x:Name="OptShape" Margin="0,10,0,0"><RadioButton x:Name="Outline" Style="{StaticResource Seg}" GroupName="sh" Content="Outline" IsChecked="True"/><RadioButton x:Name="Solid" Style="{StaticResource Seg}" GroupName="sh" Content="Filled in"/></WrapPanel>
+              <DockPanel x:Name="OptSize" Margin="0,10,0,0"><TextBlock Text="Thickness" VerticalAlignment="Center" Margin="0,0,12,4"/><StackPanel x:Name="Sizes" Orientation="Horizontal"/></DockPanel>
+              <StackPanel x:Name="OptFill" Margin="0,10,0,0"><WrapPanel><RadioButton x:Name="FillArea" Style="{StaticResource Seg}" GroupName="fl" Content="This area" IsChecked="True"/><RadioButton x:Name="FillColor" Style="{StaticResource Seg}" GroupName="fl" Content="Swap a color" ToolTip="Click a color to change all of it to yours"/></WrapPanel>
+                <CheckBox x:Name="FillFrames" Style="{DynamicResource Switch}" Content="In every frame" Margin="0,4,0,0"/></StackPanel>
+              <WrapPanel x:Name="OptSelect" Margin="0,10,0,0"><Button x:Name="SelCopy" Style="{DynamicResource Card}" Content="Copy" Padding="10,6,10,7" Margin="0,0,4,4" ToolTip="Ctrl+C"/><Button x:Name="SelPaste" Style="{DynamicResource Card}" Content="Paste" Padding="10,6,10,7" Margin="0,0,4,4" ToolTip="Ctrl+V"/><Button x:Name="SelDelete" Style="{DynamicResource Card}" Content="Delete" Padding="10,6,10,7" Margin="0,0,4,4" ToolTip="Delete"/><Button x:Name="SelAll" Style="{DynamicResource Card}" Content="All" Padding="10,6,10,7" Margin="0,0,0,4" ToolTip="Select everything (Ctrl+A)"/></WrapPanel>
+
+              <Border Height="1" Background="{DynamicResource Line}" Margin="0,9,0,10"/>
+              <DockPanel><Border x:Name="Now" Width="40" Height="36" CornerRadius="8" BorderBrush="#55FFFFFF" BorderThickness="1" AutomationProperties.Name="Your color"/>
+                <Button x:Name="Mix" DockPanel.Dock="Right" Content="Mix" FontSize="13" Padding="12,6,12,7" Margin="8,0,0,0" ToolTip="Make any color"/>
+                <TextBox x:Name="Hex" Margin="8,0,0,0" MaxLength="7" AutomationProperties.Name="Color code" ToolTip="A color code, like #FF8800"/></DockPanel>
+              <StackPanel x:Name="Mixer" Margin="0,10,0,0" Visibility="Collapsed">
+                <Slider x:Name="Hue" Style="{StaticResource ColorSlider}" Maximum="359" SmallChange="2" LargeChange="15" AutomationProperties.Name="Color"/><Slider x:Name="Sat" Style="{StaticResource ColorSlider}" Maximum="100" SmallChange="2" LargeChange="10" Margin="0,4" AutomationProperties.Name="Strength"/><Slider x:Name="Val" Style="{StaticResource ColorSlider}" Maximum="100" SmallChange="2" LargeChange="10" AutomationProperties.Name="Brightness"/></StackPanel>
+              <UniformGrid x:Name="Palette" Columns="8" Margin="-1.5,10,-1.5,0"/>
+              <UniformGrid x:Name="Recent" Columns="8" Margin="-1.5,6,-1.5,0"/>
+            </StackPanel></ScrollViewer>
+
+            <ScrollViewer x:Name="PicturePage" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed"><StackPanel Margin="14,14,14,12">
+              <CheckBox x:Name="AllFrames" Style="{DynamicResource Switch}" Content="Change every frame" IsChecked="True" Margin="0,0,0,2"/>
+              <TextBlock Text="Background" Style="{StaticResource Head}"/>
+              <UniformGrid x:Name="Backs" Columns="4" Margin="-2,0"/>
+              <WrapPanel Margin="0,8,0,0"><RadioButton x:Name="BackPlain" Style="{StaticResource Seg}" GroupName="bk" ToolTip="One color" AutomationProperties.Name="Plain background"/><RadioButton x:Name="BackDown" Style="{StaticResource Seg}" GroupName="bk" ToolTip="Top to bottom" AutomationProperties.Name="Blend top to bottom"/><RadioButton x:Name="BackAcross" Style="{StaticResource Seg}" GroupName="bk" ToolTip="Left to right" AutomationProperties.Name="Blend left to right"/><RadioButton x:Name="BackDiagonal" Style="{StaticResource Seg}" GroupName="bk" ToolTip="Corner to corner" AutomationProperties.Name="Blend corner to corner"/><RadioButton x:Name="BackRound" Style="{StaticResource Seg}" GroupName="bk" ToolTip="From the middle" AutomationProperties.Name="Blend from the middle" Margin="0,0,0,4"/></WrapPanel>
+              <UniformGrid Columns="2" Margin="-3,4,-3,0"><Button x:Name="BackA" Style="{StaticResource Swatch}" Height="30" Margin="3" AutomationProperties.Name="First background color" ToolTip="Choose the first color"/><Button x:Name="BackB" Style="{StaticResource Swatch}" Height="30" Margin="3" AutomationProperties.Name="Second background color" ToolTip="Choose the second color"/></UniformGrid>
+              <TextBlock Text="Flip and turn" Style="{StaticResource Head}"/>
+              <UniformGrid Columns="4" Margin="-2,0"><Button x:Name="FlipX" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Flip left to right" ToolTip="Flip left to right"/><Button x:Name="FlipY" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Flip upside down" ToolTip="Flip upside down"/><Button x:Name="TurnL" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Turn left" ToolTip="Turn left"/><Button x:Name="TurnR" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Turn right" ToolTip="Turn right"/></UniformGrid>
+              <TextBlock Text="Move all" Style="{StaticResource Head}"/>
+              <UniformGrid Columns="4" Margin="-2,0"><Button x:Name="ShiftL" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Move everything left" ToolTip="Left. What leaves comes back on the other side."/><Button x:Name="ShiftR" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Move everything right" ToolTip="Right. What leaves comes back on the other side."/><Button x:Name="ShiftU" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Move everything up" ToolTip="Up. What leaves comes back on the other side."/><Button x:Name="ShiftD" Height="38" Padding="0" Margin="2" AutomationProperties.Name="Move everything down" ToolTip="Down. What leaves comes back on the other side."/></UniformGrid>
+              <Button x:Name="Wipe" Content="Clear the drawing" Margin="0,16,0,0" ToolTip="Takes away everything but the background"/>
+            </StackPanel></ScrollViewer>
+
+            <DockPanel x:Name="EffectsPage" Visibility="Collapsed" Margin="14,12,14,14">
+              <StackPanel x:Name="EffectBox" DockPanel.Dock="Bottom">
+                <TextBlock x:Name="EffectAbout" Style="{StaticResource Note}" Margin="0,8,0,0"/>
+                <TextBox x:Name="FxWords" Tag="Type your words" MaxLength="80" Margin="0,8,0,0" AutomationProperties.Name="Moving words"/>
+                <WrapPanel x:Name="FxSizes" Margin="0,8,0,0"><RadioButton x:Name="FxS" Style="{StaticResource Seg}" GroupName="fs" Content="Small"/><RadioButton x:Name="FxM" Style="{StaticResource Seg}" GroupName="fs" Content="Medium"/><RadioButton x:Name="FxL" Style="{StaticResource Seg}" GroupName="fs" Content="Large" IsChecked="True"/></WrapPanel>
+                <WrapPanel x:Name="FxPlaces" Margin="0,4,0,0"><RadioButton x:Name="FxTop" Style="{StaticResource Seg}" GroupName="fp" Content="Top"/><RadioButton x:Name="FxMiddle" Style="{StaticResource Seg}" GroupName="fp" Content="Middle"/><RadioButton x:Name="FxBottom" Style="{StaticResource Seg}" GroupName="fp" Content="Bottom" IsChecked="True"/></WrapPanel>
+                <WrapPanel x:Name="FxAmounts" Margin="0,8,0,0"><RadioButton x:Name="FxLittle" Style="{StaticResource Seg}" GroupName="fa" Content="A little"/><RadioButton x:Name="FxSome" Style="{StaticResource Seg}" GroupName="fa" Content="Some" IsChecked="True"/><RadioButton x:Name="FxLots" Style="{StaticResource Seg}" GroupName="fa" Content="A lot"/></WrapPanel>
+                <WrapPanel x:Name="FxFrom" Margin="0,8,0,0"><RadioButton x:Name="FxLeft" Style="{StaticResource Seg}" GroupName="fd" Content="Left" IsChecked="True" Padding="7,5,7,6"/><RadioButton x:Name="FxRight" Style="{StaticResource Seg}" GroupName="fd" Content="Right" Padding="7,5,7,6"/><RadioButton x:Name="FxAbove" Style="{StaticResource Seg}" GroupName="fd" Content="Top" Padding="7,5,7,6"/><RadioButton x:Name="FxBelow" Style="{StaticResource Seg}" GroupName="fd" Content="Bottom" Padding="7,5,7,6" Margin="0,0,0,4"/></WrapPanel>
+                <WrapPanel x:Name="FxRainbow" Margin="0,8,0,0"><RadioButton x:Name="FxStripes" Style="{StaticResource Seg}" GroupName="fr" Content="Rainbow stripes" IsChecked="True"/><RadioButton x:Name="FxHues" Style="{StaticResource Seg}" GroupName="fr" Content="Shift colors"/></WrapPanel>
+                <DockPanel x:Name="FxLook" Margin="0,4,0,0"><Button x:Name="FxColor" DockPanel.Dock="Left" Style="{StaticResource Swatch}" Width="40" Height="28" Margin="0,0,10,0" AutomationProperties.Name="Effect color" ToolTip="Choose its color"/><CheckBox x:Name="FxBehind" Style="{DynamicResource Switch}" Content="Behind my drawing" VerticalAlignment="Center"/><TextBlock x:Name="FxColorText" Text="Color" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,12,0,0"><Button x:Name="FxCancel" DockPanel.Dock="Right" Style="{DynamicResource Quiet}" Content="Cancel" Margin="6,0,0,0"/><Button x:Name="FxUse" Style="{DynamicResource Primary}" Content="Use it"/></DockPanel>
+              </StackPanel>
+              <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-10,0"><StackPanel Margin="0,0,10,0">
+                <TextBlock x:Name="EffectHint" Style="{StaticResource Note}" Margin="0,0,0,8" Text="Your picture, moving. Choose one to try it on the big canvas."/>
+                <UniformGrid x:Name="EffectGrid" Columns="3" Margin="-3,0"/></StackPanel></ScrollViewer>
+            </DockPanel>
+
+            <StackPanel x:Name="ImportPage" Margin="16,18,16,14" Visibility="Collapsed">
+              <TextBlock Text="Add this picture?" FontSize="18" FontWeight="SemiBold"/>
+              <TextBlock x:Name="ImportName" Style="{StaticResource Note}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,2,0,0"/>
+              <StackPanel x:Name="ImportFit" Margin="0,14,0,0"><RadioButton x:Name="FitCrop" GroupName="im" Content="Fill the square, cut the edges"/><RadioButton x:Name="FitWhole" GroupName="im" Content="Show all of it"/></StackPanel>
+              <TextBlock x:Name="ImportNote" Style="{StaticResource Note}" Margin="0,12,0,0"/>
+              <Button x:Name="ImportUse" Style="{DynamicResource Primary}" Content="Use as my face" Margin="0,18,0,0"/>
+              <Button x:Name="ImportAdd" Content="Add after this frame" Margin="0,8,0,0"/>
+              <Button x:Name="ImportCancel" Style="{DynamicResource Quiet}" Content="Cancel" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Grid>
+        </DockPanel>
+      </Border>
+    </Grid>
+
+    <Grid x:Name="StartPage" Background="{DynamicResource Ground}" Visibility="Collapsed">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,12">
+        <TextBlock Text="What do you want to make?" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold" Margin="7,0"/>
+        <TextBlock Text="Start with nothing, or change one of these. You can undo everything." Foreground="{DynamicResource Muted}" Margin="7,4,7,14"/>
+        <UniformGrid x:Name="StartGrid" Columns="4"/>
+        <Button x:Name="StartBack" Style="{DynamicResource Quiet}" Content="Back to my face" HorizontalAlignment="Left" Margin="-4,8,0,0" Foreground="{DynamicResource Muted}"/>
+      </StackPanel></ScrollViewer>
+    </Grid>
+
+    <Popup x:Name="Chooser" StaysOpen="True" AllowsTransparency="True" Placement="Bottom" VerticalOffset="4"><Border Background="{DynamicResource Raised}" BorderBrush="#444955" BorderThickness="1" CornerRadius="8" Padding="8" Width="258"><UniformGrid x:Name="ChooserGrid" Columns="8"/></Border></Popup>
+    <Border x:Name="DropHint" Background="#D9101115" Visibility="Collapsed" IsHitTestVisible="False"><Border BorderBrush="{DynamicResource Lit}" BorderThickness="2" CornerRadius="16" Margin="24"><TextBlock Text="Drop a picture or GIF" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Border>
+
+    <Grid x:Name="Over" Background="#C0101115" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+      <Border Background="{DynamicResource Surface}" BorderBrush="#444955" BorderThickness="1" CornerRadius="14" Padding="24,20,24,22" MaxWidth="620" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24"><StackPanel>
+        <TextBlock x:Name="AskTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="AskText" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" LineHeight="21" Margin="0,6,0,0" MaxWidth="440" HorizontalAlignment="Left"/>
+        <Grid x:Name="Keys" Margin="0,14,0,0"/>
+        <StackPanel x:Name="AskButtons" Orientation="Horizontal" Margin="0,20,0,0"/>
+      </StackPanel></Border>
+    </Grid>
+  </Grid>
+</Window>

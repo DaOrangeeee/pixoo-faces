@@ -1,0 +1,37 @@
+{
+    "name":  "Minecraft server",
+    "description":  "Players online now and over the last 12 hours, for any Minecraft Java server. Run it in the background to hear when it goes down.",
+    "category":  "Games",
+    "script":  "minecraft-server.ps1",
+    "preview":  "preview.png",
+    "alertSeconds":  10,
+    "settings":  [
+                     {
+                         "name":  "SERVER",
+                         "label":  "Server address",
+                         "type":  "text",
+                         "default":  "",
+                         "required":  true,
+                         "help":  "What you type in Minecraft to join, like play.example.com."
+                     },
+                     {
+                         "name":  "TITLE",
+                         "label":  "Name to show",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Short names are easiest to read. Empty means the server address."
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "Pop up when the server goes down or comes back",
+                         "type":  "switch",
+                         "default":  "1",
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}

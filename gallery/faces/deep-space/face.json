@@ -1,0 +1,11 @@
+{
+    "name":  "Deep space",
+    "description":  "A ringed planet, its moon and a passing comet.",
+    "category":  "Art",
+    "picture":  "deep-space.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}

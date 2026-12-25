@@ -1,0 +1,6 @@
+# built files
+/build/
+*.old
+# the folder the app is built into and used from, with its owner's faces, settings, keys and logs
+/Pixoo Faces/
+Data/

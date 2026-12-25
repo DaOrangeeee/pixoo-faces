@@ -1,0 +1,11 @@
+{
+    "name":  "Aquarium",
+    "description":  "Fish, bubbles and swaying plants.",
+    "category":  "Art",
+    "picture":  "aquarium.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}

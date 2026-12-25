@@ -1,0 +1,5 @@
+// Stands in for GitHub: serves the files of one folder on this PC. Usage: filehost.exe folder
+using System; using System.IO; using System.Net; using System.Threading;
+static class FileHost { static void Main(string[] a) { for (int port = 45000 + (int)((uint)Guid.NewGuid().GetHashCode() % 2000); ; port++) { var l = new HttpListener(); l.Prefixes.Add("http://localhost:" + port + "/"); try { l.Start(); } catch (HttpListenerException) { continue; }
+    File.WriteAllText(a[0] + "\\port.txt", port.ToString()); new Thread(() => { Thread.Sleep(120000); Environment.Exit(0); }) { IsBackground = true }.Start();
+    while (true) { var c = l.GetContext(); string f = Path.GetFullPath(Path.Combine(a[0], Uri.UnescapeDataString(c.Request.Url.AbsolutePath).TrimStart('/').Replace('/', '\\'))); if (!f.StartsWith(Path.GetFullPath(a[0]))) f = ""; if (File.Exists(f)) { var b = File.ReadAllBytes(f); c.Response.OutputStream.Write(b, 0, b.Length); } else c.Response.StatusCode = 404; c.Response.Close(); } } } }

@@ -1,0 +1,32 @@
+DISCORD FACE FOR PIXOO FACES
+
+Shows the newest messages from your Discord server on the Pixoo. With "Run in
+background" on, new messages pop up over whatever face is showing.
+It needs a free Discord bot of your own, on a server you manage. The bot only
+reads. It can't see private messages between people.
+
+1. MAKE THE BOT
+   Go to https://discord.com/developers/applications and choose New
+   Application. Give it a name, like Pixoo.
+   On the Bot page, turn on "Message Content Intent" and save.
+
+2. ADD IT TO YOUR SERVER
+   On the OAuth2 page, under URL Generator, tick "bot". Below that, tick only
+   "View Channels" and "Read Message History". Open the link at the bottom
+   and pick your server.
+   Anyone who can see your Pixoo can read what it shows. In Discord, take the
+   bot out of channels that should stay private, such as staff channels.
+
+3. GIVE THE APP ITS TOKEN
+   On the Bot page, choose Reset Token and copy it.
+   In Pixoo Faces, choose Set up on the Discord face, paste it under Discord
+   bot token and choose Save. Never put it in a file or send it to anyone. Whoever has
+   it controls the bot. If it ever leaks, choose Reset Token again.
+
+4. TURN IT ON
+   "..." menu, Run in background.
+
+5. CHOOSE WHAT YOU SEE
+   Choose Set up again in the "..." menu. There you can pick the channels,
+   whether every message pops up or only mentions of you, and whether
+   messages from bots count (Minecraft chat sent to Discord comes from a bot).

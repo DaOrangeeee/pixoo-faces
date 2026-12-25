@@ -1,0 +1,39 @@
+{
+  "name": "Women's college basketball",
+  "description": "Live scores of today's games, or one team: its last or live game, record, ranking and next games.",
+  "category": "Sports",
+  "script": "womens-college-basketball.ps1",
+  "preview": "preview.png",
+  "alertSeconds": 8,
+  "settings": [
+    {
+      "name": "TEAM",
+      "label": "Team",
+      "type": "choice",
+      "default": "all",
+      "options": "teams.json",
+      "help": "All games shows every game today, a few at a time."
+    },
+    {
+      "name": "POPUPS",
+      "label": "What pops up over other faces",
+      "type": "choice",
+      "default": "finals",
+      "options": [
+        {
+          "value": "finals",
+          "label": "Final scores"
+        },
+        {
+          "value": "scores",
+          "label": "Scores about every 5 minutes, and finals"
+        },
+        {
+          "value": "none",
+          "label": "Nothing"
+        }
+      ],
+      "help": "For your team, or for all games. Pop-ups also need Run in background, in the menu of this face."
+    }
+  ]
+}

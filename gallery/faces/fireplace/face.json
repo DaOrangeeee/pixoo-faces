@@ -1,0 +1,11 @@
+{
+    "name":  "Fireplace",
+    "description":  "A crackling fire under a mantel.",
+    "category":  "Art",
+    "picture":  "fireplace.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}

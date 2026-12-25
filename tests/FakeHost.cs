@@ -1,0 +1,5 @@
+// Runs the stand-in Pixoo as its own program. Commands in a control file: "off", "on", "quit". Writes a status line file.
+using System; using System.IO; using System.Linq; using System.Threading;
+static class FakeHost { static void Main(string[] a) { using (var p = new FakePixoo()) { string dir = a[0]; File.WriteAllText(dir + "\\port.txt", p.Port.ToString()); string last = ""; bool on = true; var end = DateTime.UtcNow.AddMinutes(30);
+    while (DateTime.UtcNow < end) { string c = ""; try { c = File.ReadAllText(dir + "\\control.txt").Trim(); } catch (IOException) { } if (c != last) { last = c; if (c == "quit") return; if (c == "off" && on) { p.GoOffline(); on = false; } if (c == "on" && !on) { p.GoOnline(); on = true; } }
+        try { File.WriteAllText(dir + "\\status.txt", (on ? "on" : "off") + " pictures=" + p.Pictures + " frames=" + (p.Showing == null ? 0 : p.Showing.Length) + " brightness=" + p.Brightness + " screen=" + p.Screen + " errors=" + string.Join(";", p.Errors)); } catch (IOException) { } Thread.Sleep(100); } } } }

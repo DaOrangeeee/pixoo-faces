@@ -1,0 +1,11 @@
+{
+    "name":  "Rainy city",
+    "description":  "Neon and headlights on a wet street at night.",
+    "category":  "Art",
+    "picture":  "rainy-city.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}

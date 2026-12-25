@@ -1,0 +1,38 @@
+{
+    "name":  "Weather",
+    "description":  "The weather in your city now, today\u0027s high and low, and the next three days.",
+    "category":  "Time and weather",
+    "script":  "weather.ps1",
+    "preview":  "preview.png",
+    "settings":  [
+                     {
+                         "name":  "CITY",
+                         "label":  "City",
+                         "type":  "text",
+                         "default":  "",
+                         "required":  true,
+                         "help":  "Add the state or country if there are several, like Portland, Maine."
+                     },
+                     {
+                         "name":  "UNITS",
+                         "label":  "Temperature",
+                         "type":  "choice",
+                         "default":  "f",
+                         "options":  [
+                                         {
+                                             "value":  "f",
+                                             "label":  "Fahrenheit"
+                                         },
+                                         {
+                                             "value":  "c",
+                                             "label":  "Celsius"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}

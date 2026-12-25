@@ -1,0 +1,95 @@
+PIXOO FACES
+Pictures, GIFs and live info for the Divoom Pixoo 64.
+Help and new versions: https://github.com/DaOrangeeee/pixoo-faces
+
+START IT
+1. If you are looking at this inside a zip file, close it, right-click the
+   zip and choose Extract All.
+2. Double-click "Pixoo Faces" and follow the short tutorial.
+If Windows says it protected your PC, choose More info, then Run anyway. The
+app is not signed, because that costs money.
+Keep the program and the Faces folder together. You can move the whole
+folder anywhere.
+
+- Show now       puts a face on the Pixoo.
+- Make default   shows it, and brings it back every time the app starts.
+- Closing the window keeps the app running as an icon by the clock.
+  Right-click the icon to switch faces, change brightness or quit.
+- To see the tutorial again: Settings, Show the tutorial.
+
+HOW IT WORKS
+Everything runs on your own PC. A live face is a small script in the Faces
+folder. When you choose the face, your PC runs the script quietly in the
+background, the script fetches the scores or messages and draws a picture,
+and the app sends it over your Wi-Fi to the Pixoo. Nothing goes through a
+Pixoo Faces server, because there is none. The PC has to be on for live faces
+to change. Pictures and animations have no script.
+
+GET MORE FACES
+Choose Get faces, pick a category and choose Add. If a face needs something
+from you, like your city, its card shows "Set up". To follow one team, open
+the "..." menu of a sports face and choose Set up.
+
+MAKE A FACE
+Choose Make a face to draw or animate your own. "Show on Pixoo" shows it on
+the real thing while you draw. To share one with everybody, open its "..."
+menu and choose Share with the community.
+
+ADD A PICTURE
+Drop a PNG, JPG, BMP or GIF on the window, or copy it into the Faces folder.
+It appears by itself. 64x64 pictures look best. GIFs longer than 40 frames
+are thinned out to 40.
+
+WRITE A LIVE FACE (NEEDS SOME PROGRAMMING)
+Make a folder inside Faces and put a file named face.json in it:
+
+  {
+    "name": "Weather",
+    "description": "Today's weather for home",
+    "script": "weather.ps1",
+    "every": 600,
+    "preview": "preview.png"
+  }
+
+  name          shown under the face
+  description   one or two sentences
+  picture       a picture or GIF to show, OR
+  script        a program to run (.ps1, .bat, .cmd, .exe or .py)
+                Use one of the two, not both. .py needs Python installed.
+  every         seconds between runs. Leave it out if the script keeps
+                itself running.
+  preview       optional picture for the grid until the script has run
+  alertSeconds  how long its alerts stay on, 1 to 60 (normally 8)
+  category      Sports, Chat and social, Time and weather, Games, Art, Other
+  settings      what people can choose under Set up. See the project page.
+  keys          names of private keys it needs, like ["DISCORD_TOKEN"]
+
+All files must be inside the Faces folder. A script runs only after you pick
+that face, make it the default or allow it in the background. Scripts can do
+anything a program can, so only add ones you trust.
+
+WHAT A SCRIPT DOES
+- It saves a picture to the path in the FACE_OUTPUT environment variable.
+  The app sends it to the Pixoo. The script never talks to the Pixoo itself.
+- It can print "problem: no internet" to show a message in the app, and "ok"
+  to clear it.
+- If it crashes, the app starts it again after 2 seconds, then 5, 15, 30,
+  60, 120 and 300. With "every", a run longer than 5 minutes (or longer than
+  "every", if that is more) is ended.
+
+ALERTS OVER OTHER FACES
+Choose "Run in background" in a face's "..." menu. Its script then runs
+whenever the app does. To pop something up, it saves a picture with a new name
+in the folder from the FACE_ALERTS environment variable. The picture covers
+the current face for a few seconds. Alerts are skipped while the Pixoo or its
+screen is off.
+
+KEYS AND TOKENS
+Do not write them in the face's files. List their names under "keys", then
+choose Set up on the face and type them there. Windows encrypts
+them for your account on this PC. On another PC you type them again.
+
+IF SOMETHING IS WRONG
+The app says what it is. For more detail: Settings, Open troubleshooting log.
+If the Pixoo is not found, check that it is on the same Wi-Fi as this PC, or
+type its address in Settings. Your router's app lists it.

@@ -1,0 +1,72 @@
+{
+    "name":  "Discord",
+    "description":  "The newest messages from your own Discord server. Needs a free bot; the guide shows how to make one.",
+    "category":  "Chat and social",
+    "script":  "discord.ps1",
+    "preview":  "preview.png",
+    "guide":  "READ ME.txt",
+    "alertSeconds":  8,
+    "keys":  [
+                 {
+                     "name":  "DISCORD_TOKEN",
+                     "label":  "Discord bot token",
+                     "help":  "From the Bot page of your Discord app. Open the guide for the steps."
+                 }
+             ],
+    "settings":  [
+                     {
+                         "name":  "CHANNELS",
+                         "label":  "Channels",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Like general, announcements. Empty means every channel the bot can see."
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "What pops up over other faces",
+                         "type":  "choice",
+                         "default":  "all",
+                         "options":  [
+                                         {
+                                             "value":  "all",
+                                             "label":  "Every message"
+                                         },
+                                         {
+                                             "value":  "mentions",
+                                             "label":  "Only messages that mention me"
+                                         },
+                                         {
+                                             "value":  "none",
+                                             "label":  "Nothing"
+                                         }
+                                     ],
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     },
+                     {
+                         "name":  "MYNAME",
+                         "label":  "My Discord username",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Needed only for messages that mention me."
+                     },
+                     {
+                         "name":  "SHOWBOTS",
+                         "label":  "Show messages from bots",
+                         "type":  "switch",
+                         "default":  "0",
+                         "help":  "For example Minecraft chat that is sent to Discord."
+                     },
+                     {
+                         "name":  "GAP",
+                         "label":  "Seconds between pop-ups",
+                         "type":  "number",
+                         "default":  "10",
+                         "help":  "Messages in between are counted on the next pop-up."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}

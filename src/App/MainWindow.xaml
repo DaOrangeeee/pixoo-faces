@@ -1,0 +1,291 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:PixooFaces;assembly=Pixoo Faces"
+        Title="Pixoo Faces" Width="1180" Height="780" MinWidth="880" MinHeight="620" Background="{DynamicResource Ground}" Foreground="{DynamicResource Ink}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Ideal" AllowDrop="True" WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Ground" Color="#101115"/>
+    <SolidColorBrush x:Key="Surface" Color="#1A1C22"/>
+    <SolidColorBrush x:Key="Raised" Color="#272A32"/>
+    <SolidColorBrush x:Key="RaisedHover" Color="#343842"/>
+    <SolidColorBrush x:Key="Line" Color="#2C2F38"/>
+    <SolidColorBrush x:Key="LineStrong" Color="#767B89"/>
+    <SolidColorBrush x:Key="Ink" Color="#F4F2EC"/>
+    <SolidColorBrush x:Key="Muted" Color="#A9ADB8"/>
+    <SolidColorBrush x:Key="Lit" Color="#FFC03A"/>
+    <SolidColorBrush x:Key="LitHover" Color="#FFD06B"/>
+    <SolidColorBrush x:Key="OnLit" Color="#1B1300"/>
+    <SolidColorBrush x:Key="Bad" Color="#FF8A80"/>
+    <SolidColorBrush x:Key="BadGround" Color="#3A1D1E"/>
+    <SolidColorBrush x:Key="Good" Color="#5BE08A"/>
+
+    <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+      <Rectangle Margin="-3" RadiusX="9" RadiusY="9" Stroke="#F4F2EC" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource Raised}"/><Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Padding" Value="14,7,14,8"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource RaisedHover}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.75"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Foreground" Value="{StaticResource OnLit}"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="b" Background="{StaticResource Lit}" CornerRadius="7" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource LitHover}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.75"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/></Style>
+    <Style x:Key="Card" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="4,6,4,7"/></Style>
+
+    <Style x:Key="CardPrimary" TargetType="Button" BasedOn="{StaticResource Primary}"><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="4,6,4,7"/></Style>
+
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+        <StackPanel Orientation="Horizontal" Background="Transparent">
+          <Border x:Name="t" Width="42" Height="24" CornerRadius="12" Background="{StaticResource Raised}" BorderBrush="{StaticResource LineStrong}" BorderThickness="1">
+            <Ellipse x:Name="k" Width="14" Height="14" Fill="{StaticResource Muted}" HorizontalAlignment="Left" Margin="4,0"/></Border>
+          <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,1"/></StackPanel>
+        <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="t" Property="Background" Value="{StaticResource Lit}"/><Setter TargetName="t" Property="BorderBrush" Value="{StaticResource Lit}"/>
+          <Setter TargetName="k" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="k" Property="Fill" Value="{StaticResource OnLit}"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Tab" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><StackPanel Background="Transparent"><ContentPresenter/><Border x:Name="u" Height="3" CornerRadius="1.5" Margin="0,3,0,0"/></StackPanel>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Ink}"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter TargetName="u" Property="Background" Value="{StaticResource Lit}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Chip" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="FontSize" Value="13"/><Setter Property="Margin" Value="0,0,8,6"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Border x:Name="b" Background="{StaticResource Surface}" BorderBrush="{StaticResource LineStrong}" BorderThickness="1" CornerRadius="14" Padding="12,4,12,5"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource RaisedHover}"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{StaticResource OnLit}"/><Setter TargetName="b" Property="Background" Value="{StaticResource Ink}"/><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ListBox"><Setter Property="Background" Value="{StaticResource Ground}"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBox"><Border Background="{TemplateBinding Background}" BorderBrush="{StaticResource LineStrong}" BorderThickness="1" CornerRadius="7" Padding="3"><ScrollViewer Focusable="False"><ItemsPresenter/></ScrollViewer></Border></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="ListBoxItem"><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="b" CornerRadius="5" Padding="9,5,9,6" Background="Transparent" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter/></Border>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Raised}"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Lit}"/><Setter Property="Foreground" Value="{StaticResource OnLit}"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="b" CornerRadius="5" Padding="10,6,10,7" Background="Transparent"><ContentPresenter/></Border>
+      <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="#3E434F"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="FontWeight" Value="SemiBold"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="ComboBox"><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="36"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid>
+        <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="{StaticResource Ground}" BorderBrush="{StaticResource LineStrong}" BorderThickness="1" CornerRadius="7"><Path Data="M0,0 L4,4 L8,0" Stroke="{StaticResource Muted}" StrokeThickness="1.6" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,1,13,0"/></Border></ControlTemplate></ToggleButton.Template></ToggleButton>
+        <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" Margin="12,0,32,1" VerticalAlignment="Center"/>
+        <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" VerticalOffset="3"><Border Background="{StaticResource Raised}" BorderBrush="#444955" BorderThickness="1" CornerRadius="8" Padding="4" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="300"><ScrollViewer><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup>
+      </Grid></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,5"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <StackPanel Orientation="Horizontal" Background="Transparent"><Grid Width="20" Height="20"><Ellipse x:Name="o" Stroke="{StaticResource LineStrong}" StrokeThickness="1.5"/><Ellipse x:Name="d" Width="10" Height="10" Fill="{StaticResource Lit}" Visibility="Collapsed"/></Grid>
+          <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,1"/></StackPanel>
+        <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="d" Property="Visibility" Value="Visible"/><Setter TargetName="o" Property="Stroke" Value="{StaticResource Lit}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource Ground}"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="CaretBrush" Value="{StaticResource Ink}"/><Setter Property="SelectionBrush" Value="{StaticResource Lit}"/>
+      <Setter Property="Padding" Value="9,7,9,8"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{StaticResource LineStrong}" BorderThickness="1" CornerRadius="7"><Grid>
+          <TextBlock x:Name="hint" Text="{TemplateBinding Tag}" Foreground="{StaticResource Muted}" Margin="12,0" VerticalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False"/>
+          <ScrollViewer x:Name="PART_ContentHost"/></Grid></Border>
+        <ControlTemplate.Triggers><Trigger Property="Text" Value=""><Setter TargetName="hint" Property="Visibility" Value="Visible"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="PasswordBox">
+      <Setter Property="Background" Value="{StaticResource Ground}"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="CaretBrush" Value="{StaticResource Ink}"/><Setter Property="SelectionBrush" Value="{StaticResource Lit}"/><Setter Property="Padding" Value="9,7,9,8"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="PasswordBox"><Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{StaticResource LineStrong}" BorderThickness="1" CornerRadius="7"><ScrollViewer x:Name="PART_ContentHost"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Bare" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="{TemplateBinding Background}" CornerRadius="2"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="Slider">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="IsMoveToPointEnabled" Value="True"/><Setter Property="Height" Value="24"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Background="Transparent">
+        <Border Height="4" CornerRadius="2" Background="{StaticResource LineStrong}"/>
+        <Track x:Name="PART_Track"><Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Bare}" Height="4" Background="{StaticResource Lit}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton>
+          <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Bare}" Background="Transparent" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+          <Track.Thumb><Thumb Focusable="False"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="18" Height="18" Fill="{StaticResource Ink}" Stroke="{StaticResource Ground}" StrokeThickness="3"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid>
+        <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ScrollBar"><Setter Property="Width" Value="12"/><Setter Property="MinWidth" Value="12"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Grid Background="Transparent">
+      <Track x:Name="PART_Track" IsDirectionReversed="True"><Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Bare}" Background="Transparent" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Bare}" Background="Transparent" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+        <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border x:Name="b" Background="#4A4E5A" CornerRadius="3" Margin="3,0"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource LineStrong}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+
+    <Style TargetType="ContextMenu"><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI"/><Setter Property="FontSize" Value="14"/><Setter Property="HasDropShadow" Value="False"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu"><Border Background="{StaticResource Raised}" BorderBrush="#444955" BorderThickness="1" CornerRadius="8" Padding="4"><ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="560"><StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/></ScrollViewer></Border></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="MenuItem"><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+      <Border x:Name="b" CornerRadius="5" Padding="10,6,14,7" Background="Transparent"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="18"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Ellipse x:Name="c" Width="7" Height="7" Fill="{StaticResource Lit}" HorizontalAlignment="Left" Visibility="Collapsed"/><ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="False"/><TextBlock x:Name="a" Grid.Column="2" Text="&#x203A;" Margin="20,-2,0,0" FontSize="16" Visibility="Collapsed"/>
+        <Popup x:Name="PART_Popup" Grid.Column="2" Placement="Right" HorizontalOffset="8" AllowsTransparency="True" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"><Border Background="{StaticResource Raised}" BorderBrush="#444955" BorderThickness="1" CornerRadius="8" Padding="4"><ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="480"><StackPanel IsItemsHost="True"/></ScrollViewer></Border></Popup></Grid></Border>
+      <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="#3E434F"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="c" Property="Visibility" Value="Visible"/></Trigger>
+        <Trigger Property="HasItems" Value="True"><Setter TargetName="a" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource Muted}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Border Height="1" Background="#444955" Margin="8,4"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="ToolTip"><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip"><Border Background="{StaticResource Raised}" BorderBrush="#444955" BorderThickness="1" CornerRadius="6" Padding="9,5,9,6" MaxWidth="340"><ContentPresenter><ContentPresenter.Resources><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style></ContentPresenter.Resources></ContentPresenter></Border></ControlTemplate></Setter.Value></Setter></Style>
+    <BooleanToVisibilityConverter x:Key="Vis"/>
+
+    <DataTemplate x:Key="GetCard">
+      <Border Margin="0,0,14,14" Background="{StaticResource Surface}" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent"><DockPanel Margin="4">
+        <Button x:Name="add" DockPanel.Dock="Bottom" Margin="4,8,4,4" Style="{StaticResource Card}" Command="{Binding Add}" Content="{Binding Button}" AutomationProperties.Name="{Binding ButtonLabel}"/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="8,9,4,0" ToolTip="{Binding Tip}">
+          <DockPanel><Border DockPanel.Dock="Right" Background="{StaticResource Raised}" CornerRadius="4" Padding="6,1,6,2" Margin="6,1,4,0" VerticalAlignment="Center"><TextBlock Text="{Binding Kind}" FontSize="11.5" Foreground="{StaticResource Muted}"/></Border><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/></DockPanel>
+          <TextBlock Text="{Binding By}" FontSize="12.5" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,4,0"/>
+          <TextBlock Text="{Binding About}" FontSize="12.5" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="34" LineHeight="17" Margin="0,4,4,0"/>
+        </StackPanel>
+        <Border Background="Black" CornerRadius="7"><l:SquareBox><Image Source="{Binding Image}" Stretch="Uniform"/></l:SquareBox></Border>
+      </DockPanel></Border>
+      <DataTemplate.Triggers><DataTrigger Binding="{Binding Fresh}" Value="True"><Setter TargetName="add" Property="Style" Value="{StaticResource CardPrimary}"/></DataTrigger></DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="FaceCard">
+      <Border x:Name="card" Margin="0,0,14,14" Background="{StaticResource Surface}" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" ContextMenuService.Placement="MousePoint">
+        <DockPanel Margin="4">
+          <Grid DockPanel.Dock="Bottom" Margin="4,10,4,4"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition Width="1.25*"/></Grid.ColumnDefinitions>
+            <Button x:Name="show" Style="{StaticResource Card}" Command="{Binding Show}" Content="{Binding ShowText}" AutomationProperties.Name="{Binding ShowLabel}"/>
+            <Button x:Name="def" Grid.Column="2" Style="{StaticResource Card}" Command="{Binding Default}" Content="{Binding DefaultText}" ToolTip="Shows it now and every time the app starts" AutomationProperties.Name="{Binding DefaultLabel}"/>
+            <Button x:Name="fix" Grid.ColumnSpan="3" Style="{StaticResource Card}" Command="{Binding Locate}" Content="Open file location" AutomationProperties.Name="{Binding LocateLabel}" Visibility="Collapsed"/>
+          </Grid>
+          <StackPanel DockPanel.Dock="Bottom" Margin="8,10,4,0">
+            <Grid><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,34,0"/>
+              <Button Style="{StaticResource Quiet}" Command="{Binding More}" CommandParameter="{Binding RelativeSource={RelativeSource Self}}" Content="&#x22EF;" FontSize="16" Width="32" Height="28" Padding="0,0,0,3" Margin="0,-5,-2,-4" HorizontalAlignment="Right" ToolTip="More" AutomationProperties.Name="{Binding MoreLabel}"/></Grid>
+            <TextBlock x:Name="sub" Text="{Binding Sub}" ToolTip="{Binding Tip}" FontSize="12.5" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,4,0"/>
+          </StackPanel>
+          <Border x:Name="well" Background="Black" CornerRadius="7"><Grid>
+            <l:SquareBox><Image x:Name="pic" Source="{Binding Image}" Stretch="Uniform"/></l:SquareBox>
+            <TextBlock x:Name="none" Text="{Binding NoPicture}" Foreground="{StaticResource Muted}" FontSize="12.5" LineHeight="18" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Margin="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Grid></Border>
+        </DockPanel>
+      </Border>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding IsOn}" Value="True"><Setter TargetName="card" Property="BorderBrush" Value="{StaticResource Lit}"/><Setter TargetName="sub" Property="Foreground" Value="{StaticResource Lit}"/></DataTrigger>
+        <DataTrigger Binding="{Binding IsDefault}" Value="True"><Setter TargetName="def" Property="Foreground" Value="{StaticResource Lit}"/></DataTrigger>
+        <DataTrigger Binding="{Binding NeedsSetUp}" Value="True"><Setter TargetName="show" Property="Style" Value="{StaticResource CardPrimary}"/></DataTrigger>
+        <DataTrigger Binding="{Binding Trouble}" Value="True"><Setter TargetName="sub" Property="Foreground" Value="{StaticResource Bad}"/></DataTrigger>
+        <DataTrigger Binding="{Binding HasProblem}" Value="True"><Setter TargetName="sub" Property="Foreground" Value="{StaticResource Bad}"/><Setter TargetName="pic" Property="Opacity" Value="0.12"/><Setter TargetName="well" Property="Background" Value="{StaticResource BadGround}"/><Setter TargetName="none" Property="Foreground" Value="{StaticResource Ink}"/><Setter TargetName="show" Property="Visibility" Value="Hidden"/><Setter TargetName="def" Property="Visibility" Value="Hidden"/><Setter TargetName="fix" Property="Visibility" Value="Visible"/></DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="4.3*" MinWidth="380" MaxWidth="620"/><ColumnDefinition Width="6*"/></Grid.ColumnDefinitions>
+    <Image x:Name="Ambient" Grid.ColumnSpan="2" Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
+
+    <l:StagePanel x:Name="Left" Margin="28,24,24,20">
+      <l:LedView x:Name="Led" AutomationProperties.Name="The face that is on now"/>
+      <StackPanel Margin="0,16,0,0">
+        <TextBlock x:Name="NowName" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="NowAbout" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" MinHeight="40" MaxHeight="60" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+        <Border x:Name="ProblemBox" Background="{StaticResource BadGround}" CornerRadius="8" Padding="14,10,14,11" Margin="0,12,0,0" Visibility="Collapsed"><TextBlock x:Name="ProblemText" TextWrapping="Wrap" LineHeight="20" MaxHeight="100" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Assertive"/></Border>
+      </StackPanel>
+      <StackPanel Margin="0,14,0,0">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="44"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="Brightness" VerticalAlignment="Center" Margin="0,0,12,1"/>
+          <Slider x:Name="Bright" Grid.Column="1" Minimum="1" Maximum="100" SmallChange="5" LargeChange="10" AutomationProperties.Name="Pixoo brightness" VerticalAlignment="Center"/>
+          <TextBlock x:Name="BrightText" Grid.Column="2" Foreground="{StaticResource Muted}" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,1"/>
+          <CheckBox x:Name="Screen" Grid.Column="3" Style="{StaticResource Switch}" Content="Screen" Margin="22,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Pixoo screen on"/>
+        </Grid>
+        <Grid Margin="0,14,0,0" MinHeight="28"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Ellipse x:Name="LinkDot" Width="9" Height="9" Fill="{StaticResource Muted}" Margin="1,1,10,0"/>
+          <TextBlock x:Name="LinkText" Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Muted}" AutomationProperties.LiveSetting="Polite"/>
+          <Button x:Name="CheckAgain" Grid.Column="2" Content="Check again" Padding="10,4,10,5" FontSize="13" Margin="12,0,0,0" Visibility="Collapsed"/>
+        </Grid>
+        <TextBlock x:Name="LinkHelp" TextWrapping="Wrap" Foreground="{StaticResource Muted}" LineHeight="19" FontSize="13" Margin="20,3,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+    </l:StagePanel>
+
+    <DockPanel x:Name="Right" Grid.Column="1" Margin="8,24,14,0">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,14,14">
+        <Button x:Name="OpenSettings" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="Settings" Margin="2,0,0,0"/>
+        <Button x:Name="Make" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Make a face" ToolTip="Draw a picture or animation"/>
+        <StackPanel Orientation="Horizontal"><RadioButton x:Name="TabMine" Style="{StaticResource Tab}" GroupName="tabs" Content="My faces" IsChecked="True" Margin="0,0,18,0"/><RadioButton x:Name="TabGet" Style="{StaticResource Tab}" GroupName="tabs" Content="Get faces"/></StackPanel>
+      </DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,14,10">
+        <Button x:Name="OpenFolder" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="Open folder" ToolTip="Open the Faces folder in File Explorer" Margin="2,0,0,0"/>
+        <Button x:Name="Add" DockPanel.Dock="Right" Content="Add faces" Margin="8,0,0,0" ToolTip="Copy pictures or GIFs into the Faces folder. To add a face folder, drop it on this window."/>
+        <TextBox x:Name="Search" Tag="Search" MinWidth="90" HorizontalAlignment="Stretch" AutomationProperties.Name="Search faces"/>
+      </DockPanel>
+      <WrapPanel x:Name="Chips" DockPanel.Dock="Top" Margin="0,0,6,12"/>
+      <Border x:Name="UpdateBox" DockPanel.Dock="Top" Background="{StaticResource Surface}" CornerRadius="10" Padding="16,10,10,10" Margin="0,0,14,14" Visibility="Collapsed"><DockPanel>
+        <Button x:Name="UpdateLater" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="Later" Margin="2,0,0,0"/>
+        <Button x:Name="UpdateNews" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="What's new" Margin="2,0,0,0"/>
+        <Button x:Name="UpdateNow" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Update and restart" Margin="12,0,0,0"/>
+        <TextBlock x:Name="UpdateText" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/></DockPanel></Border>
+      <Grid>
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" Focusable="False"><ItemsControl x:Name="Grid" ItemTemplate="{StaticResource FaceCard}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><l:CardPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></ScrollViewer>
+        <ScrollViewer x:Name="GetScroller" VerticalScrollBarVisibility="Auto" Focusable="False" Visibility="Collapsed"><ItemsControl x:Name="GetGrid" ItemTemplate="{StaticResource GetCard}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><l:CardPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></ScrollViewer>
+        <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="340" Visibility="Collapsed">
+          <TextBlock x:Name="EmptyTitle" FontSize="18" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/><TextBlock x:Name="EmptyText" Foreground="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" LineHeight="20" Margin="0,6,0,14"/><Button x:Name="EmptyButton" HorizontalAlignment="Center" Margin="0,0,0,60" Visibility="Collapsed"/></StackPanel>
+      </Grid>
+    </DockPanel>
+
+    <DockPanel x:Name="SettingsPage" Grid.Column="1" Margin="8,24,14,0" Visibility="Collapsed">
+      <TextBlock DockPanel.Dock="Top" Text="Settings" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="20" FontWeight="SemiBold" Margin="0,3,0,18"/>
+      <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,14,0,20"><Button x:Name="SaveSettings" Style="{StaticResource Primary}" Content="Save" IsDefault="True" MinWidth="90"/><Button x:Name="CancelSettings" Style="{StaticResource Quiet}" Content="Cancel" Margin="6,0"/></StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1000*" MaxWidth="574"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel Margin="0,0,14,0">
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18"><StackPanel>
+          <TextBlock Text="Pixoo address" FontWeight="SemiBold" Margin="0,0,0,6"/>
+          <RadioButton x:Name="AutoAddress" GroupName="addr" Content="Find it automatically"/>
+          <RadioButton x:Name="TypedAddress" GroupName="addr" Content="Use this address"/>
+          <TextBox x:Name="AddressBox" Tag="192.168.1.50" Margin="30,4,0,0" MaxWidth="260" HorizontalAlignment="Left" Width="260" AutomationProperties.Name="Pixoo address"/>
+          <TextBlock x:Name="AddressError" Foreground="{StaticResource Bad}" TextWrapping="Wrap" Margin="30,6,0,0" Visibility="Collapsed"/>
+        </StackPanel></Border>
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
+          <TextBlock Text="Faces folder" FontWeight="SemiBold" Margin="0,0,0,8"/>
+          <DockPanel><Button x:Name="Browse" DockPanel.Dock="Right" Content="Choose" Margin="8,0,0,0"/><TextBox x:Name="FolderBox" IsReadOnly="True" AutomationProperties.Name="Faces folder"/></DockPanel>
+          <Button x:Name="OwnFolder" Style="{StaticResource Quiet}" Content="Use the app's own Faces folder" HorizontalAlignment="Left" Foreground="{StaticResource Muted}" FontSize="13" Padding="8,4,8,5" Margin="-8,6,0,-6"/>
+        </StackPanel></Border>
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
+          <CheckBox x:Name="Startup" Style="{StaticResource Switch}" Content="Start with Windows"/>
+          <TextBlock Text="Opens quietly as an icon by the clock and shows your default face." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="52,4,0,0"/>
+        </StackPanel></Border>
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
+          <CheckBox x:Name="Night" Style="{StaticResource Switch}" Content="Turn the Pixoo screen off at night"/>
+          <StackPanel x:Name="NightTimes" Orientation="Horizontal" Margin="52,10,0,0"><TextBlock Text="From" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBox x:Name="NightFrom" Width="100" AutomationProperties.Name="Screen off from"/><TextBlock Text="to" VerticalAlignment="Center" Margin="10,0"/><TextBox x:Name="NightTo" Width="100" AutomationProperties.Name="Screen on again at"/></StackPanel>
+          <TextBlock x:Name="NightError" Text="Type both times, like 11:00 PM and 7:00 AM." Foreground="{StaticResource Bad}" Margin="52,6,0,0" Visibility="Collapsed"/>
+          <TextBlock Text="Works while this PC is awake and the app is running." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="52,8,0,0"/>
+        </StackPanel></Border>
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
+          <DockPanel><Button x:Name="CheckUpdates" DockPanel.Dock="Right" Content="Check now" Margin="12,-2,0,-2" AutomationProperties.Name="Check for updates now"/><CheckBox x:Name="AutoUpdates" Style="{StaticResource Switch}" Content="Look for updates at every start"/></DockPanel>
+          <TextBlock x:Name="VersionText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="52,4,0,0" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel></Border>
+        <WrapPanel Margin="-14,16,0,0"><Button x:Name="ShowTutorial" Style="{StaticResource Quiet}" Content="Show the tutorial" Foreground="{StaticResource Muted}" FontSize="13"/><Button x:Name="OpenProject" Style="{StaticResource Quiet}" Content="Project page and help" Foreground="{StaticResource Muted}" FontSize="13"/><Button x:Name="OpenLog" Style="{StaticResource Quiet}" Content="Open troubleshooting log" Foreground="{StaticResource Muted}" FontSize="13" Margin="0"/><Button x:Name="Quit" Style="{StaticResource Quiet}" Content="Quit Pixoo Faces" Foreground="{StaticResource Muted}" FontSize="13"/></WrapPanel>
+      </StackPanel></Grid></ScrollViewer>
+    </DockPanel>
+    <DockPanel x:Name="TutorialPage" Grid.Column="1" Margin="8,24,14,0" Visibility="Collapsed">
+      <StackPanel DockPanel.Dock="Top" Margin="0,3,14,18">
+        <TextBlock x:Name="StepCount" Foreground="{StaticResource Muted}" FontSize="13"/>
+        <TextBlock x:Name="StepTitle" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock x:Name="StepText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="21" MaxWidth="560" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+      </StackPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,14,14,20"><Button x:Name="StepSkip" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="Skip tutorial" Foreground="{StaticResource Muted}"/>
+        <StackPanel Orientation="Horizontal"><Button x:Name="StepNext" Style="{StaticResource Primary}" MinWidth="110"/><Button x:Name="StepBack" Style="{StaticResource Quiet}" Content="Back" Margin="6,0"/></StackPanel></DockPanel>
+      <Grid>
+        <ScrollViewer x:Name="Step1" VerticalScrollBarVisibility="Auto" Focusable="False"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1000*" MaxWidth="574"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel Margin="0,0,14,0">
+          <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18"><DockPanel>
+            <Ellipse x:Name="FindDot" Width="12" Height="12" VerticalAlignment="Top" Margin="0,5,14,0"/>
+            <Button x:Name="FindAgain" DockPanel.Dock="Right" Content="Check again" VerticalAlignment="Top" Margin="12,-3,0,0"/>
+            <StackPanel><TextBlock x:Name="FindTitle" FontWeight="SemiBold" FontSize="16" AutomationProperties.LiveSetting="Polite"/><TextBlock x:Name="FindText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,3,0,0"/></StackPanel></DockPanel></Border>
+          <Border x:Name="FindHelp" Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,20" Margin="0,12,0,0"><StackPanel>
+            <TextBlock Text="If it isn't found" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="21">1.  Plug the Pixoo in and wait until it shows a picture.<LineBreak/>2.  Set it up in the Divoom phone app, on the same Wi-Fi as this PC. A guest network won't work.<LineBreak/>3.  Open the Divoom app once, then choose Check again.</TextBlock>
+            <TextBlock Text="Still nothing? Type its address. Your router's app or page lists it, often as Divoom or Pixoo." TextWrapping="Wrap" Foreground="{StaticResource Muted}" LineHeight="20" Margin="0,14,0,8"/>
+            <StackPanel Orientation="Horizontal"><TextBox x:Name="FindAddress" Tag="192.168.1.50" Width="200" AutomationProperties.Name="Pixoo address"/><Button x:Name="FindUse" Content="Use this address" Margin="8,0,0,0"/><Button x:Name="FindAuto" Style="{StaticResource Quiet}" Content="Find it automatically" Margin="4,0,0,0" Visibility="Collapsed"/></StackPanel>
+            <TextBlock x:Name="FindError" Text="That doesn't look like an address. It should be four numbers with dots, like 192.168.1.50." Foreground="{StaticResource Bad}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+          </StackPanel></Border></StackPanel></Grid></ScrollViewer>
+        <ScrollViewer x:Name="Step2" VerticalScrollBarVisibility="Auto" Focusable="False"><ItemsControl x:Name="StepFaces" ItemTemplate="{StaticResource FaceCard}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><l:CardPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></ScrollViewer>
+        <ScrollViewer x:Name="Step3" VerticalScrollBarVisibility="Auto" Focusable="False"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1000*" MaxWidth="574"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel Margin="0,0,14,0">
+          <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18"><StackPanel><CheckBox x:Name="StepStartup" Style="{StaticResource Switch}" Content="Start with Windows"/><TextBlock Text="Your default face comes on by itself when you turn on the PC. You can change this in Settings." Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="52,4,0,0"/></StackPanel></Border>
+          <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel><TextBlock Text="Everything runs on this PC" FontWeight="SemiBold"/><TextBlock Text="Live faces are small scripts that this PC runs in the background, only for the faces you choose. They fetch the scores or messages, and the app sends the picture over your Wi-Fi. The PC has to be on for them to change." Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,4,0,0"/></StackPanel></Border>
+          <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel><TextBlock Text="Closing the window doesn't stop it" FontWeight="SemiBold"/><TextBlock Text="Pixoo Faces keeps running as an icon by the clock, sometimes behind the small arrow there. Click it to come back. Right-click it to switch faces, dim the Pixoo or quit." Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,4,0,0"/></StackPanel></Border>
+          <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel><TextBlock Text="Add your own faces" FontWeight="SemiBold"/><TextBlock Text="Choose Make a face to draw or animate one, look under Get faces for more, or drop any picture or GIF on this window." Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20" Margin="0,4,0,0"/></StackPanel></Border>
+        </StackPanel></Grid></ScrollViewer>
+      </Grid>
+    </DockPanel>
+    <Border x:Name="NoticeBox" Grid.Column="1" Background="{StaticResource Ink}" CornerRadius="9" Padding="16,10,16,11" Margin="8,0,28,22" MaxWidth="520" HorizontalAlignment="Center" VerticalAlignment="Bottom" Visibility="Collapsed"><TextBlock x:Name="NoticeText" Foreground="{StaticResource OnLit}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/></Border>
+    <Border x:Name="DropHint" Grid.ColumnSpan="2" Background="#D9101115" Visibility="Collapsed" IsHitTestVisible="False"><Border BorderBrush="{StaticResource Lit}" BorderThickness="2" CornerRadius="16" Margin="24"><TextBlock Text="Drop to add to your faces" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></Border>
+  </Grid>
+</Window>

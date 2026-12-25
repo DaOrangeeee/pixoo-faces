@@ -1,0 +1,30 @@
+YOUTUBE LIVE CHAT FACE FOR PIXOO FACES
+
+Shows the newest chat messages while a YouTube channel is live. Google wants
+every app to use a key for this. The key is free and needs no payment card.
+
+1. MAKE A GOOGLE PROJECT
+   Go to https://console.cloud.google.com and sign in with any Google account.
+   At the top, open the project list, choose New project, name it Pixoo and
+   choose Create. Then make sure Pixoo is the project shown at the top.
+
+2. TURN ON YOUTUBE
+   Search at the top for "YouTube Data API v3", open it and choose Enable.
+
+3. GET THE KEY
+   Open the menu, APIs & Services, Credentials. Choose Create credentials,
+   API key, and copy the key.
+   Better safe: edit the key and, under API restrictions, allow only
+   YouTube Data API v3. If Google asks for a restriction, choose that one.
+
+4. GIVE IT TO THE APP
+   In Pixoo Faces, choose Set up on this face. Type the channel, like @name,
+   paste the key under Google API key and choose Save. Don't share the key.
+
+GOOD TO KNOW
+- The face looks for a live video every 5 minutes, so chat can take a few
+  minutes to appear after a stream starts.
+- Google's free amount per day is enough for about 5 hours of live chat.
+  When it is used up, the face says so and comes back by itself the next day.
+- If a stream isn't found, paste the link of the live video instead of the
+  channel name. Private and members-only streams can't be shown.

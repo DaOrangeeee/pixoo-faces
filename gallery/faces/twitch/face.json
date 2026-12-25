@@ -1,0 +1,51 @@
+{
+    "name":  "Twitch chat",
+    "description":  "The newest messages in the chat of any Twitch channel. No account needed.",
+    "category":  "Chat and social",
+    "script":  "twitch.ps1",
+    "preview":  "preview.png",
+    "alertSeconds":  8,
+    "settings":  [
+                     {
+                         "name":  "CHANNEL",
+                         "label":  "Channel name",
+                         "type":  "text",
+                         "default":  "",
+                         "required":  true,
+                         "help":  "The name at the end of the channel\u0027s address, like twitch.tv/name."
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "What pops up over other faces",
+                         "type":  "choice",
+                         "default":  "none",
+                         "options":  [
+                                         {
+                                             "value":  "none",
+                                             "label":  "Nothing"
+                                         },
+                                         {
+                                             "value":  "mentions",
+                                             "label":  "Messages with my word"
+                                         },
+                                         {
+                                             "value":  "all",
+                                             "label":  "Every message"
+                                         }
+                                     ],
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     },
+                     {
+                         "name":  "WORD",
+                         "label":  "My word",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Used for Messages with my word, for example your Twitch name. Empty means the channel name."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-25",
+                    "revision":  1
+                }
+}
