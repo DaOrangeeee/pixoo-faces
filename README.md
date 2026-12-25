@@ -1,10 +1,14 @@
-<img src="docs/icon.png" width="88" align="right" alt="">
+<div align="center">
+
+<img src="docs/icon.png" width="160" alt="The Pixoo Faces icon: a smiling face made of glowing squares">
 
 # Pixoo Faces
 
-**Live scores, chats, clocks and your own pixel art on a Divoom Pixoo 64.** A free Windows app. No ads, and no account needed.
+**Live scores, chats, clocks and your own pixel art on a Divoom Pixoo 64.**<br>A free Windows app. No ads, and no account needed.
 
 [![Latest version](https://img.shields.io/github/v/release/DaOrangeeee/pixoo-faces?label=version&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/releases/latest) [![Stars](https://img.shields.io/github/stars/DaOrangeeee/pixoo-faces?label=stars&color=ffc03a)](https://github.com/DaOrangeeee/pixoo-faces/stargazers) [![License: MIT](https://img.shields.io/badge/license-MIT-ffc03a)](LICENSE)
+
+</div>
 
 ![Five faces on a Pixoo: clock, football scores, aquarium, weather and Twitch chat](docs/faces.png)
 
