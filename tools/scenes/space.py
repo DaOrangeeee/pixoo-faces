@@ -16,10 +16,10 @@ def earth():
     cx, cy, R = 32, 32, 27.5; x, y = (X - cx) / R, (Y - cy) / R; rr = x * x + y * y; on = rr < 1; z = np.sqrt(np.clip(1 - rr, 0, 1)); q = .38; u = x * np.cos(q) + y * np.sin(q); v = -x * np.sin(q) + y * np.cos(q)
     lat = np.arcsin(np.clip(-v, -1, 1)); lon0 = np.arctan2(u, z); sun = np.array([-.62, -.42, .66]); light = x * sun[0] + y * sun[1] + z * sun[2]; stars = Stars(3, 60); far = np.hypot(X - cx, Y - cy) - R
     def frame(t):
-        lon = lon0 - TAU * t - 1.6; a, b = np.mod(lon / TAU, 1), .5 - lat / np.pi; L = land[np.clip((b * 720).astype(int), 0, 719), (a * 1440).astype(int) % 1440]; n = fbm(a * 24, b * 12, 0, 4, 5, px=24); deg = np.abs(np.degrees(lat))
+        lon = lon0 - TAU * t - 1.6; a, b = np.mod(lon / TAU, 1), .5 - lat / np.pi; L = land[np.clip((b * 720).astype(int), 0, 719), (a * 1440).astype(int) % 1440]; n = step(.2, .8, fbm(a * 40, b * 20, 0, 3, 5, px=40)); deg = np.abs(np.degrees(lat))
         sea = ramp(n, (.2, '06286e'), (.55, '0c4fb0'), (.8, '1f7fd8')); dry = np.clip(np.exp(-((deg - 24) / 9) ** 2) * 1.5 * (n + .35), 0, 1); g = ramp(n, (.25, '1c6b2c'), (.55, '3f9a3a'), (.8, '86b04a')); g = g + (hexc('dcb46a') - g) * dry[..., None]; g += (hexc('8c9a72') - g) * step(48, 62, deg)[..., None] * .7; c = np.where(L[..., None] > .5, g, sea)
         ice = step(68, 74, deg + n * 7) * np.where((L > .5) | (deg > 79), 1, .35); c = c + (hexc('f4faff') - c) * ice[..., None]
-        k = fbm(a * 16 + 1.6 * noise(a * 8, b * 8, 0, 31, px=8), b * 17 + 1.5 * noise(a * 7, b * 7, 0, 32, px=7), 0, 5, 77, px=16); cloud = step(.5, .72, k) * (.55 + .45 * step(.4, .6, fbm(a * 5, b * 5, 0, 2, 78, px=5))); c = c + (1 - c) * cloud[..., None] * .9
+        k = fbm(a * 16 + 1.6 * noise(a * 8, b * 8, 0, 31, px=8), b * 17 + 1.5 * noise(a * 7, b * 7, 0, 32, px=7), 0, 5, 77, px=16); cloud = step(.52, .64, k) * (.55 + .45 * step(.4, .6, fbm(a * 5, b * 5, 0, 2, 78, px=5))); c = c + (1 - c) * cloud[..., None] * .9
         day = step(-.12, .35, light); shine = np.clip(light, 0, 1) ** 26 * (L < .5) * (1 - cloud) * .55; img = c * (.03 + 1.06 * day * (.45 + .6 * np.clip(light, 0, 1)))[..., None]; add(img, 'fff0c8', shine)
         town = step(.63, .74, noise(a * 110, b * 55, 0, 8, px=110)) * step(.42, .6, noise(a * 26, b * 13, 0, 9, px=26)) * (L > .5) * (deg < 62) * (1 - day) * (1 - cloud * .8); add(img, 'ffc460', town * 1.5)
         rim = np.clip(rr, 0, 1) ** 5; add(img, '4aa0ff', rim * step(-.35, .5, light) * .75); img = img * edge(far, s)[..., None]
@@ -28,7 +28,7 @@ def earth():
 
 @scene('black-hole', 'Black hole', 'Glowing gas races around a black hole that bends the light behind it.', 40, 7)
 def black_hole():
-    s = 3; X, Y = grid(s); shp = X.shape; a = .16; px = (X.ravel() - 32) / 64 * 21.5; py = (32 - Y.ravel()) / 64 * 21.5; tilt = -.3; px, py = px * np.cos(tilt) - py * np.sin(tilt), px * np.sin(tilt) + py * np.cos(tilt); D = 26.
+    s = 4; X, Y = grid(s); shp = X.shape; a = .16; px = (X.ravel() - 32) / 64 * 17.2; py = (32 - Y.ravel()) / 64 * 17.2; tilt = -.3; px, py = px * np.cos(tilt) - py * np.sin(tilt), px * np.sin(tilt) + py * np.cos(tilt); D = 26.
     # light is followed backwards from the eye, the way gravity bends it
     e = np.array([0, np.sin(a), -np.cos(a)]); up = np.array([0, np.cos(a), np.sin(a)]); rt = np.array([1., 0, 0]); P = e * D + px[:, None] * rt + py[:, None] * up; V = np.tile(-e, (P.shape[0], 1)); h2 = (np.cross(P, V) ** 2).sum(1); hits = []; gone = np.zeros(P.shape[0], bool); ids = np.arange(P.shape[0])
     for _ in range(420):
@@ -41,9 +41,9 @@ def black_hole():
     def frame(t):
         col = np.zeros((X.size, 3)); left = np.ones(X.size)
         for i, r, ph, turn in hits:
-            fast = noise(np.mod(ph / TAU - 2 * t, 1) * 14, r * 1.9, 0, 4, px=14) * .5 + noise(np.mod(ph / TAU - 2 * t, 1) * 30, r * 4, 0, 5, px=30) * .5; slow = noise(np.mod(ph / TAU - t, 1) * 12, r * 1.6, 0, 6, px=12) * .5 + noise(np.mod(ph / TAU - t, 1) * 26, r * 3.4, 0, 7, px=26) * .5; w = step(4, 7, r); n = fast * (1 - w) + slow * w
-            v = (step(2.7, 3.3, r) * (1 - step(6.5, 10.5, r))) * (.35 + 1.1 * n ** 1.4) * (3.6 / np.maximum(r, 2)) ** .9; dop = 1 + .36 * np.clip(turn / 3.2, -1, 1); v = v * dop ** 1.6; c = ramp(np.clip(v, 0, 1.6), (0, '1a0402'), (.25, '8a2206'), (.55, 'f07818'), (.95, 'ffd27a'), (1.4, 'fffaf0')); al = np.clip(v * 1.9, 0, 1); col[i] += c * (al * left[i])[:, None]; left[i] *= 1 - al * .85
-        img = col.reshape(shp + (3,)); glow(img, X, Y, 32, 32, 21, 'c2410c', .13); img[hole > 0] = np.where((left.reshape(shp)[hole > 0] < .98)[:, None], img[hole > 0], 0); o = expose(img * 1.9, s, 1.4, .4, 1.1) * (1 - .9 * (1 - clear) * (1 - np.clip(down(img, s).max(-1) * 4, 0, 1)))[..., None]; return stars.draw(o, t, hide=np.clip(1 - clear + o.max(-1) * 2, 0, 1))
+            fast = noise(np.mod(ph / TAU - 2 * t, 1) * 14, r * 1.9, 0, 4, px=14) * .5 + noise(np.mod(ph / TAU - 2 * t, 1) * 26, r * 7, 0, 5, px=26) * .5; slow = noise(np.mod(ph / TAU - t, 1) * 12, r * 1.6, 0, 6, px=12) * .5 + noise(np.mod(ph / TAU - t, 1) * 24, r * 6, 0, 7, px=24) * .5; w = step(4, 7, r); n = fast * (1 - w) + slow * w
+            v = (step(2.7, 3.3, r) * (1 - step(6.5, 10.5, r))) * (.12 + 2.1 * step(.25, .8, n) ** 1.3) * (3.6 / np.maximum(r, 2)) ** .9; dop = 1 + .36 * np.clip(turn / 3.2, -1, 1); v = v * dop ** 1.6; c = ramp(np.clip(v, 0, 1.6), (0, '1a0402'), (.25, '8a2206'), (.55, 'f07818'), (.95, 'ffd27a'), (1.4, 'fffaf0')); al = np.clip(v * 1.9, 0, 1); col[i] += c * (al * left[i])[:, None]; left[i] *= 1 - al * .85
+        img = col.reshape(shp + (3,)); glow(img, X, Y, 32, 32, 24, 'c2410c', .05); img[hole > 0] = np.where((left.reshape(shp)[hole > 0] < .98)[:, None], img[hole > 0], 0); o = expose(img * 1.9, s, 1.4, .4, 1.1) * (1 - .9 * (1 - clear) * (1 - np.clip(down(img, s).max(-1) * 4, 0, 1)))[..., None]; return stars.draw(o, t, hide=np.clip(1 - clear + o.max(-1) * 2, 0, 1))
     return frame
 
 @scene('rocket', 'Rocket', 'A rocket on its way up, out of the clouds and into the stars.', 36, 7)

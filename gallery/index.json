@@ -9,18 +9,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "andromeda.gif",
-          "size": 153679,
-          "sha256": "0cbcc5e74a90ba4dfa597ae5fd4580b812a4880877f2c675cba0312c2daced7a"
+          "size": 112930,
+          "sha256": "a1c9eb9993296c875d1b682864fce8db45b4bb015c6f6d06bd42e8caccadb0eb"
         },
         {
           "path": "face.json",
           "size": 342,
-          "sha256": "dc8b44e500c1281a14bbb8aec780940533ad44c48b145a112318d5a897532249"
+          "sha256": "ac13169b168f74f3a6aff329d8702ff4f55b003ab0e8e5e059333fa93c37956b"
         }
       ],
       "preview": "andromeda.gif"
@@ -57,18 +57,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "astronaut.gif",
-          "size": 144605,
-          "sha256": "ab02b41c453a61de126978fecb6a7242cb4dc32b793232f1c1783de6c9ebdce4"
+          "size": 147429,
+          "sha256": "e04d567eb5ced0149366c000aceea56d2ee22b04f39d475d60a5e87abe457803"
         },
         {
           "path": "face.json",
           "size": 308,
-          "sha256": "8c922d688947a002e37a919666ad64060a436312d00fa2fd264550f20655ff93"
+          "sha256": "eeaa8eb7edcb45f04dbc0fbb9cf921b140f0ea6fad2b46344d2da64b85679555"
         }
       ],
       "preview": "astronaut.gif"
@@ -81,18 +81,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "aurora.gif",
-          "size": 152014,
-          "sha256": "178d3f256e8926e775b52cd8a457ab26be9798d380a45fd9758983fe2fbdc5c1"
+          "size": 168246,
+          "sha256": "bfc410f49cd1466176192e483cf112d83b52e33361ec7d900beaa3f9e463a414"
         },
         {
           "path": "face.json",
           "size": 337,
-          "sha256": "1d4d9664539f3a3fbe2d201275c8419cc89df35fe2ab782e82698bb50ca8088a"
+          "sha256": "763a01c96379b7219f9f881b350c7651fa7162ef7a2e0692ac45844cf56d00e9"
         }
       ],
       "preview": "aurora.gif"
@@ -105,21 +105,69 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "black-hole.gif",
-          "size": 140524,
-          "sha256": "a6bea58808749dace06f04d65d8d9bf859cd6247b2b958b3578eb8cf28b57e2c"
+          "size": 114006,
+          "sha256": "9be8f7f75af173b3d792d2bb94e629073fc3c3ba8b175da0996538809deed98d"
         },
         {
           "path": "face.json",
           "size": 336,
-          "sha256": "334ae2c1247d968188c26c7272aa8ded2264405e5c48b6329f29b8bff23aa976"
+          "sha256": "696f50adb6245fca040f8ebcc195f7e30c482f837982b72c01f81078c119dc31"
         }
       ],
       "preview": "black-hole.gif"
+    },
+    {
+      "id": "black-hole-close-up",
+      "name": "Black hole close-up",
+      "description": "Fiery gas streams around a huge black hole. Made from a ChatGPT picture.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "black-hole-close-up.gif",
+          "size": 131180,
+          "sha256": "e43369907c84b57bbf3028ac76064cde6dfb4695ce8205990647956dc658a8e5"
+        },
+        {
+          "path": "face.json",
+          "size": 357,
+          "sha256": "41d612822eb7e6903cd5cbd66edab069a749433ca01759d0cdb3a8c0240954f9"
+        }
+      ],
+      "preview": "black-hole-close-up.gif"
+    },
+    {
+      "id": "blue-spiral-galaxy",
+      "name": "Blue spiral galaxy",
+      "description": "A turning spiral galaxy with bright blue arms and pink clouds. Made from a ChatGPT picture.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "blue-spiral-galaxy.gif",
+          "size": 141967,
+          "sha256": "1f9c1d25072ef1651e9a4e1e2f962e0b5702fde0565217d77d088a56d1289d3b"
+        },
+        {
+          "path": "face.json",
+          "size": 374,
+          "sha256": "4604113bd83eb11c9b27460f8bd314facf225c37c275b34ddc1d8009940fc8b2"
+        }
+      ],
+      "preview": "blue-spiral-galaxy.gif"
     },
     {
       "id": "clock",
@@ -306,18 +354,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "cosmic-cliffs.gif",
-          "size": 156928,
-          "sha256": "ec862fe766cd5c9b6957753069f78b5acab2d89b82fb50d8b2e17ba1a6bef2b8"
+          "size": 166995,
+          "sha256": "e21b231d9915f5f6a9b85f0ab1d214f6d37c1d28cd2dbe9cbcfd03cff2099092"
         },
         {
           "path": "face.json",
           "size": 334,
-          "sha256": "10c588b4760bbb9939af9d02d79adf5ca1369c1c18edd359a45aa70ba3de2bcd"
+          "sha256": "f5e4c3abc06ef33b0636c4e8161796ef5613354b0af8fc9d835d39dadaa052e0"
         }
       ],
       "preview": "cosmic-cliffs.gif"
@@ -410,18 +458,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "earth.gif",
-          "size": 142682,
-          "sha256": "e0296d25ed57fe9edea8d6c46774ab7fbbad15a4238493bcfb4e0332ed4f83cd"
+          "size": 129577,
+          "sha256": "77a1d885f779f253f70822eba930684650cbb990f4d3c547d99719aa8f8b6579"
         },
         {
           "path": "face.json",
           "size": 330,
-          "sha256": "5385c56c5bb985f7168ebc77c760b282e61a524920cf729ee5637c738d3c7c5c"
+          "sha256": "9fdc1a76de64bfc2f18629584272206ace5e3d5b157d7b5b83fb9b5ef406212f"
         }
       ],
       "preview": "earth.gif"
@@ -434,18 +482,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "eye-nebula.gif",
-          "size": 150627,
-          "sha256": "d7b94a63c76c741a8d912c8acc0588d48d6e08bf2fac5ec4d5b9dc06603069e4"
+          "size": 137830,
+          "sha256": "74b30163f8f79303dcaeea4e0a2d5aafb41c14528da21e9fbee7a8455cd08cc8"
         },
         {
           "path": "face.json",
           "size": 332,
-          "sha256": "f2fa52c27716f33254045fab90822632939a840331e3fb1acfd919956cca8d41"
+          "sha256": "fa210055ab58de814c60ee824d115d487a59200e74b038ef5225c9ba05752d53"
         }
       ],
       "preview": "eye-nebula.gif"
@@ -482,21 +530,45 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 351,
-          "sha256": "055eba5de00e5944c4d3a982ba927a535c1c47b172ffa44f753098639ef84988"
+          "sha256": "fe42d49bc6d37ee13c997cfd2d4e9e23bb74a8ec94bb159b076d03d52740b391"
         },
         {
           "path": "galaxy-collision.gif",
-          "size": 158605,
-          "sha256": "e3f363908c0dcf06626999fdc3c28bd0cdfc9df5e0ffa8e781e84cdee4d77f05"
+          "size": 128124,
+          "sha256": "ad6e1aaf4ddced0a416cda058331ee342fa789f8842dad3a36c325410905cd04"
         }
       ],
       "preview": "galaxy-collision.gif"
+    },
+    {
+      "id": "galaxy-dance",
+      "name": "Galaxy dance",
+      "description": "Two spiral galaxies whirl around each other in blue and pink. Made from a ChatGPT picture.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 361,
+          "sha256": "4b52e1d8304f6b92a7c8ce4bd95acf4ad2b622b479e65b165cb4029ed6679cfa"
+        },
+        {
+          "path": "galaxy-dance.gif",
+          "size": 133945,
+          "sha256": "512d317e43abd1b5d9df4d953be7c69a3eaaed12da63fe8f31e797a171826e4d"
+        }
+      ],
+      "preview": "galaxy-dance.gif"
     },
     {
       "id": "gas-giant",
@@ -506,26 +578,26 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 322,
-          "sha256": "a78c25aee8a0f617ef206a42832ba72447d702bc2f5ea5658f94e5b008ac1deb"
+          "sha256": "9bfc3f8ab0c75b92b747b078efb5100041cff80a3bfd45e81858cbf2769949c5"
         },
         {
           "path": "gas-giant.gif",
-          "size": 141597,
-          "sha256": "92e0a4e0a28688643f151301c773809b644c35ed96caaabb64cdbe0e01c0363e"
+          "size": 133556,
+          "sha256": "e47950318a6ba2a9d99f7a567bc619e5ce66f415bdf1a7c410db42e5ccac8603"
         }
       ],
       "preview": "gas-giant.gif"
     },
     {
-      "id": "mars-base",
-      "name": "Mars base",
-      "description": "Evening at a small base on Mars, with a rover on patrol.",
+      "id": "golden-edge-galaxy",
+      "name": "Golden galaxy",
+      "description": "A golden galaxy from the edge, cut by a dark lane of dust. Made from a ChatGPT picture.",
       "category": "Art",
       "author": "Pixoo Faces",
       "kind": "animation",
@@ -535,13 +607,37 @@
       "files": [
         {
           "path": "face.json",
+          "size": 365,
+          "sha256": "b0af831031a536131e42752ea80064755d0b18c1ce06b447383f9903a2cfe804"
+        },
+        {
+          "path": "golden-edge-galaxy.gif",
+          "size": 66722,
+          "sha256": "f9181546076c32ccaca63d54cb6a647d160f7938073b7e6db27c3a9a555b328b"
+        }
+      ],
+      "preview": "golden-edge-galaxy.gif"
+    },
+    {
+      "id": "mars-base",
+      "name": "Mars base",
+      "description": "Evening at a small base on Mars, with a rover on patrol.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 2,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
           "size": 321,
-          "sha256": "2619c22a4d8ecc290ce0c03938f457cc0d80f85b3a3cb833e55edf8ca2577cd4"
+          "sha256": "ce3aba3523f1afee475d507cdae861d82e2db298823393a5b019e724da6d4e1d"
         },
         {
           "path": "mars-base.gif",
-          "size": 102771,
-          "sha256": "b41177157638850279b49d08d29517558267907137f61e78f62d67849b60742e"
+          "size": 110204,
+          "sha256": "9cd89993fbabbb8f1c6ccc46b865ffc1d288902d388c4303b45b02d5bd0d3b76"
         }
       ],
       "preview": "mars-base.gif"
@@ -554,18 +650,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 341,
-          "sha256": "91d6ef0a7e3cf5a43ef1a6b0019c35e5d133608534a949eb5f606a9652ecd0cb"
+          "sha256": "a42f7861acfa0d1b1c4885715e9c1d30fd9adbb98deaf8ffe6053d3df50f0e6a"
         },
         {
           "path": "milky-way.gif",
-          "size": 154184,
-          "sha256": "210d3281c5dcf23151cd390b458c2222e568fc5f5a049f57989e0c46115756b6"
+          "size": 164348,
+          "sha256": "f1395b319949b980938eda88162adc96af6c3433300801eacf1c2dd7e21c93bd"
         }
       ],
       "preview": "milky-way.gif"
@@ -681,18 +777,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 336,
-          "sha256": "6244c95b1ba874d6196abba68a129674ab9e70fcae18f1c3aa507650c18a7533"
+          "sha256": "834db19e10d28ed971b5bc4976d694f4f84d4a7959f21620d31a386df3a9ffcc"
         },
         {
           "path": "moonrise.gif",
-          "size": 153052,
-          "sha256": "545e99eaa9d326bbd36067652fae73d462479df1bb3dabace5ebfc7d9a0a01cd"
+          "size": 155126,
+          "sha256": "b50f68281c46e1a2a347a7d336daecf146c2ba8885ed752248676034f1dab2c2"
         }
       ],
       "preview": "moonrise.gif"
@@ -764,18 +860,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 330,
-          "sha256": "d731d43362fbe309677461f1a8afa1d53ae4cdacb5b13211366be93aa2704d1d"
+          "sha256": "f887af5da247d60aa7f7b8533d9c6bbfd431d1b8b545655c7fb6c3dcf8cabf83"
         },
         {
           "path": "nebula-flight.gif",
-          "size": 146958,
-          "sha256": "3a96286d49b78cef1ddba241df52d47967677bf773b5485e97c4fd6742c90c0b"
+          "size": 171669,
+          "sha256": "f323d3ae662f5458d855060dfba7ea1fc5b3b964568f6bb431fe3b2d33357a9b"
         }
       ],
       "preview": "nebula-flight.gif"
@@ -899,9 +995,9 @@
       "preview": "preview.gif"
     },
     {
-      "id": "purple-galaxy",
-      "name": "Violet galaxy",
-      "description": "A galaxy in violet and teal, close enough to fill the sky.",
+      "id": "pillars-of-fire",
+      "name": "Pillars of fire",
+      "description": "Burning towers of gas in front of a drifting teal glow. Made from a ChatGPT picture.",
       "category": "Art",
       "author": "Pixoo Faces",
       "kind": "animation",
@@ -911,16 +1007,64 @@
       "files": [
         {
           "path": "face.json",
+          "size": 361,
+          "sha256": "a662a435ed798ce35e0a8969ed22fe4622e3c608de0ec91b45cbfe6560578a1e"
+        },
+        {
+          "path": "pillars-of-fire.gif",
+          "size": 153970,
+          "sha256": "4211bea72eca0ef5931b3cbeb9e657c75c75f6875bb07c7d14490fd1dc0c6cdd"
+        }
+      ],
+      "preview": "pillars-of-fire.gif"
+    },
+    {
+      "id": "purple-galaxy",
+      "name": "Violet galaxy",
+      "description": "A galaxy in violet and teal, close enough to fill the sky.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 2,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
           "size": 331,
-          "sha256": "144dc58b0960682e5cb30b9a87397f6cb28dd5ae24afbf49498a0e0d7019cba2"
+          "sha256": "84ffb11bcbbc37c0d25e6914e5c6281ac065da98e510ec06f1e3bc0f116ca81d"
         },
         {
           "path": "purple-galaxy.gif",
-          "size": 155860,
-          "sha256": "5ce6afe74c64cd14c06aeb5137e2e50e252bb698cc968f20eadf146490b2dd61"
+          "size": 170488,
+          "sha256": "76654c5fcfd7c19443d4ce2792e27f443f7015c4b98391804e16ebfba48629b8"
         }
       ],
       "preview": "purple-galaxy.gif"
+    },
+    {
+      "id": "rainbow-nebula",
+      "name": "Rainbow nebula",
+      "description": "A round nebula in rainbow colors that slowly spreads. Made from a ChatGPT picture.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 357,
+          "sha256": "9a949e4765b6e64ef7d583f92ad0e6c1fc551d60d83e5ccdc9db70605017909e"
+        },
+        {
+          "path": "rainbow-nebula.gif",
+          "size": 131812,
+          "sha256": "91fdf782bcd5157516938d90ef3229f8658f438a3538f2f1f0bd3fd4982b5150"
+        }
+      ],
+      "preview": "rainbow-nebula.gif"
     },
     {
       "id": "rainy-city",
@@ -954,18 +1098,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 320,
-          "sha256": "e3a79a5c244bc8036b14606741ad4206483be94e9aad7ecef59dc252abff230c"
+          "sha256": "c877070917cdbfb9cbac791fe1d7693ac5cd5fd69bcdbb0872df11f553e7a09b"
         },
         {
           "path": "rocket.gif",
-          "size": 116034,
-          "sha256": "319d04a797ad1f74001b4a9b9508a64c7d0b5e59766e44f50cf28672636ce47a"
+          "size": 122345,
+          "sha256": "c7b58955ff41fd7f6b8925a892dac619a7a1265072d6f7f53ba77e5c8b42041d"
         }
       ],
       "preview": "rocket.gif"
@@ -978,18 +1122,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 331,
-          "sha256": "8977c5a7f89b2f300a9a87ad656dbf647b7f065cd2ae6516d4a775edc403358e"
+          "sha256": "43306a81cee6400947a15e418b0b452f612c886a572cd0fd9be37b3027d10ab0"
         },
         {
           "path": "saturn.gif",
-          "size": 150801,
-          "sha256": "fa0469bf229b7e5b8798a3bee2f9a40b5e86d7c6bac03ec09c7ef416bbd503ee"
+          "size": 122965,
+          "sha256": "7002b67e9999065b80207a8b4a5e4d728fa45fa194d2de5f7c1dcff0fc572b8a"
         }
       ],
       "preview": "saturn.gif"
@@ -1002,18 +1146,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 311,
-          "sha256": "a57d6836a61fc505260c3d6dc6a1063200ab7e24c7f8594f6e4a1656d564da8b"
+          "sha256": "8e70153aaeb6e37e3f2798fe1bbe2251922cdc768e26cd6cf156bc1ac95a2d7e"
         },
         {
           "path": "solar-system.gif",
-          "size": 158979,
-          "sha256": "3ffb5949ccb39039d38b06ded23d88c2846172b14d419aed34daf9ce00982cc2"
+          "size": 159913,
+          "sha256": "9937390cd8a162d717711bacf4fb4b7f6ae46fb946f315a32df9ce9327926675"
         }
       ],
       "preview": "solar-system.gif"
@@ -1026,18 +1170,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 336,
-          "sha256": "e425d368bda721af90f0e77ce43bf51a9fa7051b58527511006442b0597c3b54"
+          "sha256": "683dbcfaf3d0d78b83bccffdd01221819a7ebecca4478eb31a418e761641af35"
         },
         {
           "path": "sombrero-galaxy.gif",
-          "size": 138321,
-          "sha256": "876fcbb1d08f9dfdf8e974a6868d6718ac69f85f46e856cf8d36e8c0d51185aa"
+          "size": 104503,
+          "sha256": "9fe44c79d14ca469f0ace284fa0c8977603a37487443f0ddbb3513de3cd3ed4a"
         }
       ],
       "preview": "sombrero-galaxy.gif"
@@ -1050,18 +1194,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 346,
-          "sha256": "0e700c87766a6d4eb829b0e7fa877620a5d7d68f029ddc4a0adbf63eaff9a198"
+          "sha256": "3b0ee3501f16c787c258e684924c729f19dbed8cbc768b3e24fe9345433d1417"
         },
         {
           "path": "spiral-galaxy.gif",
-          "size": 171628,
-          "sha256": "db8450dbd6601314ea6f67a6f5249adba96bd6e10c86a54fc03e2afe43f87664"
+          "size": 153216,
+          "sha256": "bf02390d4310d32f6271c9cbd75cf7831716367bb77d353d03e16d22ad4ba609"
         }
       ],
       "preview": "spiral-galaxy.gif"
@@ -1074,18 +1218,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 324,
-          "sha256": "9fa26f9977ed515c8137fb4bf6b0e8a3e981838de3076078d1665d2ec965e1a3"
+          "sha256": "6dc98b68406c86388f48530a23d2f3e1ad9636784f07dcaf7fcdf77a5c5d481a"
         },
         {
           "path": "star-nursery.gif",
-          "size": 154383,
-          "sha256": "1a35182fb1807a693aa4c13d43868845127df4062ecde629d4f6c2cf1e781f22"
+          "size": 172147,
+          "sha256": "ad966e17d7a649e029ac6aacd10614602df5587bae1c4221da48ea9b9b1fc191"
         }
       ],
       "preview": "star-nursery.gif"
@@ -1147,18 +1291,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 305,
-          "sha256": "6fb09fad42882670af39868da7566a5f2b2fded4ad1cea41ff20bda3ea0a081a"
+          "sha256": "0296edea724a1e8695b066e30faae8b91afb020fe8fbaf47dbbef0cfae2a3720"
         },
         {
           "path": "warp-speed.gif",
-          "size": 156706,
-          "sha256": "a9a8e5d539a4bef2b7ea86491221e3f6dd73d7b1d2c766bba359931595e28ad5"
+          "size": 152499,
+          "sha256": "066e9b7f978181412348a980035e2700c8d5a64c3e84ede12b96d57da379a98a"
         }
       ],
       "preview": "warp-speed.gif"

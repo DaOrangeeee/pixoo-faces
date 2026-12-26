@@ -1,0 +1,11 @@
+{
+    "name":  "Galaxy dance",
+    "description":  "Two spiral galaxies whirl around each other in blue and pink. Made from a ChatGPT picture.",
+    "category":  "Art",
+    "picture":  "galaxy-dance.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

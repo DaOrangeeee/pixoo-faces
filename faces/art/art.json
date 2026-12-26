@@ -19,6 +19,14 @@
     "name": "Black hole",
     "description": "Glowing gas races around a black hole that bends the light behind it."
   },
+  "black-hole-close-up": {
+    "name": "Black hole close-up",
+    "description": "Fiery gas streams around a huge black hole. Made from a ChatGPT picture."
+  },
+  "blue-spiral-galaxy": {
+    "name": "Blue spiral galaxy",
+    "description": "A turning spiral galaxy with bright blue arms and pink clouds. Made from a ChatGPT picture."
+  },
   "cosmic-cliffs": {
     "name": "Cosmic cliffs",
     "description": "Glowing mountains of gas under a deep blue sky full of stars."
@@ -43,9 +51,17 @@
     "name": "Colliding galaxies",
     "description": "Two galaxies dance around each other and pull out long tails of stars."
   },
+  "galaxy-dance": {
+    "name": "Galaxy dance",
+    "description": "Two spiral galaxies whirl around each other in blue and pink. Made from a ChatGPT picture."
+  },
   "gas-giant": {
     "name": "Gas giant",
     "description": "Storms race around a huge striped planet with a red spot."
+  },
+  "golden-edge-galaxy": {
+    "name": "Golden galaxy",
+    "description": "A golden galaxy from the edge, cut by a dark lane of dust. Made from a ChatGPT picture."
   },
   "mars-base": {
     "name": "Mars base",
@@ -63,9 +79,17 @@
     "name": "Nebula flight",
     "description": "Fly on and on through colorful clouds and past the stars."
   },
+  "pillars-of-fire": {
+    "name": "Pillars of fire",
+    "description": "Burning towers of gas in front of a drifting teal glow. Made from a ChatGPT picture."
+  },
   "purple-galaxy": {
     "name": "Violet galaxy",
     "description": "A galaxy in violet and teal, close enough to fill the sky."
+  },
+  "rainbow-nebula": {
+    "name": "Rainbow nebula",
+    "description": "A round nebula in rainbow colors that slowly spreads. Made from a ChatGPT picture."
   },
   "rainy-city": {
     "name": "Rainy city",

@@ -77,3 +77,10 @@ def pine(img, X, Y, x, base, h, c, s=3, light=None, side=-1):
     if light is not None: over(img, light, m * step(0, w * .5, (X - x) * side) * .55)
     return m
 def wrap(v, n): return np.mod(v, n)
+def soften(a, r):
+    k = np.arange(-int(3 * r) - 1, int(3 * r) + 2); w = np.exp(-(k / r) ** 2 / 2); w /= w.sum(); p = len(k) // 2
+    for ax in (0, 1): b = np.pad(a, [(p, p) if i == ax else (0, 0) for i in range(a.ndim)], mode='edge'); a = sum(w[i] * np.take(b, np.arange(i, i + a.shape[ax]), axis=ax) for i in range(len(k)))
+    return a
+def crisp(o, fine=.55, wide=.25, sat=1.15, floor=.03):
+    """The last step for every scene: with only 64 x 64 dots, neighbors have to differ clearly or the picture looks blurry."""
+    l = o.max(-1, keepdims=True); d = fine * (l - soften(l, .8)) + wide * (l - soften(l, 3.2)); o = o * np.clip(1 + d / (l + .06), .15, 2.2); o = np.clip((o - floor) / (1 - floor), 0, None); g = o.mean(-1, keepdims=True); return np.clip(g + (o - g) * sat, 0, 1)

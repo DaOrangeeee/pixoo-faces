@@ -1,0 +1,11 @@
+{
+    "name":  "Blue spiral galaxy",
+    "description":  "A turning spiral galaxy with bright blue arms and pink clouds. Made from a ChatGPT picture.",
+    "category":  "Art",
+    "picture":  "blue-spiral-galaxy.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

@@ -1,0 +1,11 @@
+{
+    "name":  "Golden galaxy",
+    "description":  "A golden galaxy from the edge, cut by a dark lane of dust. Made from a ChatGPT picture.",
+    "category":  "Art",
+    "picture":  "golden-edge-galaxy.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

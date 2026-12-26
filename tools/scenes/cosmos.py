@@ -7,14 +7,14 @@ def blur(a, r):
     return a
 def expose(a, s, k=1., bloom=.3, sat=1.12):
     """Light to picture: bright parts bleed a little into their surroundings and never burn out to flat white."""
-    a = down(a, s) * k; a = a + blur(a, 1.6) * bloom * .6 + blur(a, 4.5) * bloom * .4; l = a.max(-1, keepdims=True); m = 1 - np.exp(-l); o = a / (l + 1e-9) * m; o = o + (1 - o) * np.clip((l - 1.6) / 6, 0, .85); g = o.mean(-1, keepdims=True); return np.clip(g + (o - g) * sat, 0, 1)
+    a = down(a, s) * k; a = a + blur(a, 5.) * bloom * .3; l = a.max(-1, keepdims=True); m = 1 - np.exp(-l); o = a / (l + 1e-9) * m; o = o + (1 - o) * np.clip((l - 1.6) / 6, 0, .85); g = o.mean(-1, keepdims=True); return np.clip(g + (o - g) * sat, 0, 1)
 def splat(shape, s, x, y, c, w):
     """Adds many small stars at once."""
     i, j = np.floor(x * s).astype(int), np.floor(y * s).astype(int); ok = (i >= 0) & (j >= 0) & (i < N * s) & (j < N * s); k = j[ok] * N * s + i[ok]; return np.stack([np.bincount(k, (w * c[:, q])[ok], (N * s) ** 2) for q in range(3)], -1).reshape(N * s, N * s, 3) * s * s
 class Field:
     """Stars like in a telescope picture: many faint ones, a few bright ones with spikes."""
     def __init__(s, seed, n=120, bright=4, spots=None):
-        r = np.random.default_rng(seed); tint = [hexc(c) for c in ('ffffff', 'b8d0ff', 'ffdcb0', '9cbcff', 'ffc08c')]; s.a = [(r.uniform(0, 64), r.uniform(0, 64), tint[r.choice(5, p=[.35, .25, .18, .14, .08])], .06 + .7 * r.random() ** 4, r.random(), int(r.integers(1, 3))) for _ in range(n)]
+        r = np.random.default_rng(seed); tint = [hexc(c) for c in ('ffffff', 'b8d0ff', 'ffdcb0', '9cbcff', 'ffc08c')]; s.a = [(int(r.integers(0, 64)) + .5, int(r.integers(0, 64)) + .5, tint[r.choice(5, p=[.35, .25, .18, .14, .08])], .1 + .9 * r.random() ** 5, r.random(), int(r.integers(1, 3))) for _ in range(n)]
         s.b = [(x, y, hexc(c), b, i / 5, 1 + i % 2) for i, (x, y, c, b) in enumerate(spots)] if spots is not None else [(int(r.integers(4, 60)) + .5, int(r.integers(4, 60)) + .5, tint[r.integers(0, 4)], r.uniform(.7, 1), r.random(), int(r.integers(1, 3))) for _ in range(bright)]
     def draw(s, o, t, hide=None, a=1.):
         see = lambda x, y: a * (1 if hide is None else 1 - np.clip(hide[min(63, int(y)), min(63, int(x))], 0, 1))
@@ -22,8 +22,8 @@ class Field:
         for x, y, c, b, ph, sp in s.b:
             v = b * see(x, y) * (.82 + .18 * np.sin(TAU * (sp * t + ph))); dot(o, x, y, 'ffffff', v * 1.3)
             for k in (1, 2, 3):
-                for dx, dy in ((k, 0), (-k, 0), (0, k), (0, -k)): dot(o, x + dx, y + dy, c, v * (.62, .28, .1)[k - 1])
-            for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1)): dot(o, x + dx, y + dy, c, v * .14)
+                for dx, dy in ((k, 0), (-k, 0), (0, k), (0, -k)): dot(o, x + dx, y + dy, c, v * (.5, .14, 0)[k - 1])
+            for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1)): dot(o, x + dx, y + dy, c, v * .05)
         return np.clip(o, 0, 1)
 
 def spiral(cx, cy, size, tilt, turn, wind, seed, core, inner, outer, pink, dust, lit=1., bulge=1., arms=2.4, s=4, field=None, way=1):
@@ -33,26 +33,27 @@ def spiral(cx, cy, size, tilt, turn, wind, seed, core, inner, outer, pink, dust,
     def frame(t):
         p = th - np.pi * t; a = p - wind * L; w = np.mod(a / np.pi, 1); arm = .5 + .5 * np.cos(2 * a); arm2 = .5 + .5 * np.cos(4 * a + 1.9 + L)
         # torn along the arms, as the turning pulls clouds into long threads
-        big = fbm(w * 5, L * 2.6 + 20, 0, 5, seed, px=5); fine = fbm(np.mod(w * 1. + L * .35, 1) * 14, L * 7 + 40, 0, 4, seed + 40, px=14); disk = np.exp(-r * 2.7) * (1 - step(.95, 1.3, r)); body = disk * (.13 + 1.9 * arm ** arms * (.25 + 1.5 * big ** 1.5) + .34 * arm2 ** 3 * big)
-        ridge = 1 - np.abs(2 * fine - 1); lane = np.clip((.5 + .5 * np.cos(2 * a + .95)) ** 5 * 1.25 * (.35 + ridge) + step(.62, .95, ridge) * .55 * step(.12, .3, r), 0, 1.4) * step(.06, .2, r) * np.exp(-r * .9)
-        c = ramp(r, (0, core), (.2, inner), (.5, outer), (1.1, hexc(outer) * .8)); img = c * (body * 7.5 * (.55 + .9 * fine))[..., None]; add(img, pink, disk * arm ** 7 * step(.56, .74, fbm(w * 17, L * 9 + 7, 0, 3, seed + 9, px=17)) * step(.16, .3, r) * 15)
+        big = fbm(w * 6, L * 3 + 20, 0, 4, seed, px=6); fine = fbm(np.mod(w + L * .3, 1) * 22, L * 11 + 40, 0, 3, seed + 40, px=22); grit = noise(np.mod(w, 1) * 64, r * 30, 0, seed + 60, px=64); thread = 1 - np.abs(2 * fine - 1); disk = np.exp(-r * 2.1) * (1 - step(.85, 1.2, r + .25 * (big - .5)))
+        body = disk * (.03 + 2.1 * arm ** arms * step(.2, .75, big * .6 + fine * .5) + .8 * arm2 ** 3 * step(.4, .7, big)) * (.25 + 1.5 * grit)
+        lane = np.clip((.5 + .5 * np.cos(2 * a + .95)) ** 4 * (.5 + 1.1 * thread) + step(.7, .93, thread) * .9 * step(.1, .25, r), 0, 1.6) * step(.05, .16, r)
+        c = ramp(r, (0, core), (.16, inner), (.34, hexc(inner) * .5 + hexc(outer) * .5), (.46, outer), (1.1, hexc(outer) * .85)); img = c * (body * 8.5)[..., None]; blob = arm ** 1.6 * step(.53, .6, fbm(w * 11, L * 7 + 7, 0, 2, seed + 9, px=11)) * step(.24, .36, r) * (1 - step(.95, 1.1, r)); img *= (1 - .75 * blob)[..., None]; add(img, pink, blob * (.5 + 1.2 * grit) * 2.6 * np.exp(-r * .7))
         A = (pa + np.pi * t); xs = []
         for f in (0, np.pi): q = (A + f) * way; U, V = pr * np.cos(q), pr * np.sin(q) * tilt + pz; img += splat(X.shape, s, cx + size * (U * np.cos(turn) - V * np.sin(turn)), cy + size * (U * np.sin(turn) + V * np.cos(turn)), tint, pb * .055 * (.35 + pr))
-        img *= np.exp(-lane[..., None] * dust * (1 - hexc('e8a878') * .55)); b = np.hypot(x, y * (1 + .6 * (1 - tilt))); add(img, core, 3.4 * bulge * np.exp(-(b / .115) ** 1.1)); add(img, inner, .5 * bulge * np.exp(-(b / .3) ** 1.3)); add(img, hexc(outer) * .5, .13 * np.exp(-(r / .8) ** 2)); o = expose(img, s, lit); return field.draw(o, t, hide=o.max(-1) * 1.5)
+        img *= np.exp(-lane[..., None] * dust * (1 - hexc('e8a878') * .55)); b = np.hypot(x, y * (1 + .6 * (1 - tilt))); add(img, core, 3.2 * bulge * np.exp(-(b / .085) ** 1.1)); add(img, inner, .34 * bulge * np.exp(-(b / .24) ** 1.3)); add(img, hexc(outer) * .5, .03 * np.exp(-(r / .8) ** 2)); o = expose(img, s, lit); return field.draw(o, t, hide=o.max(-1) * 1.5)
     return frame
 
 @scene('spiral-galaxy', 'Whirlpool galaxy', 'A great spiral galaxy turning, with blue arms and pink star nurseries.', 40, 16)
-def whirlpool(): return spiral(32, 32, 33, .82, -.5, 2.9, 8, 'ffe6b8', 'ffc890', '6c9cff', 'ff4f96', 1.9, .62)
+def whirlpool(): return spiral(32, 32, 33, .82, -.5, 2.9, 8, 'ffd890', 'ff9c48', '2f7cff', 'ff3c8c', 2.6, .8)
 @scene('andromeda', 'Andromeda', 'Our big neighbor galaxy, seen from the side, with golden light and dark dust.', 40, 18)
-def andromeda(): return spiral(32, 32, 42, .34, -.62, 4.4, 23, 'fff0d0', 'ffcf98', '8c8cff', 'ff6aa8', 2.5, .6, 1.5, 1.7, field=Field(5, 150, 0, [(50.5, 46.5, 'ffe0b0', .55), (9.5, 9.5, 'a8c8ff', .8)]))
+def andromeda(): return spiral(32, 32, 42, .34, -.62, 4.4, 23, 'ffe0a0', 'ffa050', '5a78ff', 'ff4c98', 3.0, .8, 1.5, 1.7, field=Field(5, 150, 0, [(50.5, 46.5, 'ffe0b0', .55), (9.5, 9.5, 'a8c8ff', .8)]))
 @scene('purple-galaxy', 'Violet galaxy', 'A galaxy in violet and teal, close enough to fill the sky.', 40, 17)
-def violet(): return spiral(27, 36, 50, .62, .55, 2.3, 61, 'fff0ff', 'ff9cd8', '7a50ff', '30e8e0', 2.0, .6, .95, 2.6, way=-1)
+def violet(): return spiral(27, 36, 50, .62, .55, 2.3, 61, 'ffe8ff', 'ff58c0', '6a34ff', '20f0e0', 2.4, .8, .95, 2.6, way=-1)
 
 @scene('sombrero-galaxy', 'Sombrero galaxy', 'A glowing galaxy from the edge, cut by a dark ring of dust.', 40, 14)
 def sombrero():
     s = 4; X, Y = grid(s); q = -.2; x = ((X - 32) * np.cos(q) + (Y - 32) * np.sin(q)) / 30; y = (-(X - 32) * np.sin(q) + (Y - 32) * np.cos(q)) / 30; f = Field(33, 130, 0, [(11.5, 13.5, 'a8c8ff', .8), (52.5, 53.5, 'ffd0a0', .6)]); flat = .19; r = np.hypot(x, y / flat); th = np.arctan2(y / flat, x); rnd = np.random.default_rng(4); gx, gy = rnd.normal(0, .42, 90), rnd.normal(0, .3, 90)
     def frame(t):
-        w = np.mod(th / TAU - t, 1); n = fbm(w * 26, r * 9, 0, 4, 3, px=26); n2 = fbm(w * 12, r * 5, 0, 3, 13, px=12); halo = np.exp(-(np.hypot(x, y * 1.45) / .23) ** .95); img = ramp(np.hypot(x, y * 1.4), (0, 'fff4dc'), (.25, 'ffd8a0'), (.6, 'c89ce0'), (1, '6c78d8')) * (halo * 3.4)[..., None]; disk = np.exp(-((r - .55) / .36) ** 2) * (.4 + 1.3 * n2); add(img, 'ffd0a8', disk * .5)
+        w = np.mod(th / TAU - t, 1); n = step(.2, .8, fbm(w * 40, r * 14, 0, 3, 3, px=40)); n2 = fbm(w * 12, r * 5, 0, 3, 13, px=12); halo = np.exp(-(np.hypot(x, y * 1.45) / .23) ** .95); img = ramp(np.hypot(x, y * 1.4), (0, 'fff4dc'), (.25, 'ffd8a0'), (.6, 'c89ce0'), (1, '6c78d8')) * (halo * 3.4)[..., None]; disk = np.exp(-((r - .55) / .36) ** 2) * (.1 + 1.9 * step(.3, .7, n2)); add(img, 'ffd0a8', disk * .5)
         ring = np.exp(-((r - .85) / .14) ** 2) * (.35 + 1.25 * n); inner = np.exp(-((r - .66) / .05) ** 2) * n2 * .55; front = step(-.015, .02, y); cut = (ring * (.5 + 4.6 * front) + inner * (.2 + front)) ; img *= np.exp(-cut[..., None] * (1.25 - hexc('d87848') * .75)); add(img, 'ff9a78', ring * .2 * (1 - front)); add(img, '9cb4ff', np.exp(-((r - 1.01) / .055) ** 2) * (.15 + n) * .5); add(img, 'fff8e8', np.exp(-(np.hypot(x, y * 1.2) / .045) ** 2) * 2.5)
         o = expose(img, s, .82, .4)
         for a, b in zip(gx, gy): dot(o, 32 + a * 30, 32 + b * 30, 'ffe8c8', .22)
@@ -75,8 +76,8 @@ def collision():
         v = v + pull(p) * dt; f = M[1] * (P[1] - P[0]) / (((P[1] - P[0]) ** 2).sum() + .3) ** 1.5; drag = 1 - .012 * dt * (np.hypot(*(P[1] - P[0])[:2]) < 3); V = np.array([V[0] + f * dt, V[1] - f * M[0] / M[1] * dt]) * drag; p = p + v * dt; P = P + V * dt
     mid = P.mean(0); p, P = p - mid, P - mid; size = 6.9; g = np.repeat([0, 1], n); young = rnd.random(2 * n) < .35; c = np.where(young[:, None], hexc('6ca0ff'), np.where(g[:, None] == 0, hexc('ffb478'), hexc('ff9cc0'))); far = np.clip((r0 - .5) / 1.6, 0, 1)[:, None]; c = c * (1 - far * .75) + hexc('4c88ff') * far * .75; knot = rnd.random(2 * n) < .004; c = np.where(knot[:, None], hexc('ff5c9c'), c); w = np.where(knot, 26, 1.) * rnd.random(2 * n) ** 2 * np.clip(.35 + r0 * .55, 0, 1.5); X, Y = grid(s); f = Field(71, 120, 3)
     def frame(t):
-        a, b = .4 * np.sin(TAU * t), .3 + .2 * np.cos(TAU * t); R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]) @ np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]]); q = p @ R.T; e = P @ R.T; img = splat(X.shape, s, 32 + q[:, 0] * size, 32 + q[:, 1] * size, c, w * .026); img = blur(img, 1.1) * 1.25 + blur(img, 5) * .3
-        for k, col in ((0, 'ffe0b0'), (1, 'ffd0d8')): x, y = 32 + e[k, 0] * size, 32 + e[k, 1] * size; h = np.hypot(X - x, Y - y); add(img, col, 2.6 * np.exp(-(h / 1.9) ** 1.2) + .28 * np.exp(-(h / 7) ** 1.3))
+        a, b = .4 * np.sin(TAU * t), .3 + .2 * np.cos(TAU * t); R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]) @ np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]]); q = p @ R.T; e = P @ R.T; img = splat(X.shape, s, 32 + q[:, 0] * size, 32 + q[:, 1] * size, c, w * .05); img = img * .8 + blur(img, 1.2) * .7 + blur(img, 6) * .12
+        for k, col in ((0, 'ffe0b0'), (1, 'ffd0d8')): x, y = 32 + e[k, 0] * size, 32 + e[k, 1] * size; h = np.hypot(X - x, Y - y); add(img, col, 2.6 * np.exp(-(h / 1.3) ** 1.1) + .16 * np.exp(-(h / 6) ** 1.3))
         o = expose(img, s, 1.25, .4); return f.draw(o, t, hide=o.max(-1) * 1.6)
     return frame
 
@@ -84,11 +85,11 @@ def ridges(x, y, z, o, seed, pz): return 1 - np.abs(2 * fbm(x, y, z, o, seed, pz
 @scene('star-nursery', 'Star nursery', 'Tall towers of gas and dust where new stars are born.', 40, 14)
 def pillars():
     s = 4; X, Y = grid(s); f = Field(14, 90, 0, [(47.5, 9.5, 'a8d8ff', 1), (8.5, 20.5, 'ffe0c0', .75), (57.5, 34.5, 'c0dcff', .7), (30.5, 5.5, 'ffc8a0', .55)]); wx = fbm(X * .07, Y * .07, 0, 5, 3) - .5; wy = fbm(X * .07 + 9, Y * .07, 0, 5, 4) - .5; x, y = X + wx * 15, Y + wy * 12; rough = (fbm(X * .22, Y * .2, 0, 4, 21) - .5) * 5
-    d = np.minimum.reduce([bone(x, y, 20, 14, 15, 70, 4.6, 9), bone(x, y, 24, 17, 27, 26, 2.2, 3), bone(x, y, 36, 27, 33, 70, 3.4, 8), bone(x, y, 48, 39, 46, 72, 2.6, 8), 56 + 3 * np.sin(X * .2) - y]) + rough; thick = step(.8, -3.2, d); rim = np.exp(-((d + .4) / 1.25) ** 2); dx, dy = np.gradient(blur(d, 3)); lit = np.clip(.5 - (dx * .85 + dy * -.5) / (np.hypot(dx, dy) + 1e-6) * .6, 0, 1)
-    tex = fbm(x * .16, y * .1, 0, 5, 33)
+    d = np.minimum.reduce([bone(x, y, 20, 14, 15, 70, 4.6, 9), bone(x, y, 24, 17, 27, 26, 2.2, 3), bone(x, y, 36, 27, 33, 70, 3.4, 8), bone(x, y, 48, 39, 46, 72, 2.6, 8), 56 + 3 * np.sin(X * .2) - y]) + rough; thick = step(.8, -3.2, d); rim = np.exp(-((d + .5) / .8) ** 2); dx, dy = np.gradient(blur(d, 3)); lit = np.clip(.5 - (dx * .85 + dy * -.5) / (np.hypot(dx, dy) + 1e-6) * .6, 0, 1)
+    tex = fbm(x * .3, y * .2, 0, 4, 33); tex = tex * .5 + .5 * (1 - np.abs(2 * fbm(x * .2, y * .16, 0, 4, 35) - 1))
     def frame(t):
-        A, B = np.cos(TAU * t) * .35, np.sin(TAU * t) * .35; n = fbm(X * .045 + A + wx, Y * .045 + B, 0, 5, 7); m = fbm(X * .06 - B, Y * .06 + A + wy, 0, 5, 17); img = ramp(Y / 64, (0, '1456a0'), (.4, '1c8c9c'), (.7, 'b08840'), (1, 'd8602c')) * (n ** 2.2 * 2.6)[..., None]; add(img, '30c8d0', step(.48, .8, m) * .55 * (1 - Y / 90)); add(img, 'ffb050', np.exp(-((X - 47) ** 2 + (Y - 10) ** 2) / 420) * .3 * (.5 + n))
-        body = ramp(tex + lit * .35 - .2, (.1, '0c0508'), (.4, '4a1c14'), (.62, 'a84c22'), (.9, 'f0a050')) * (.35 + .9 * lit)[..., None]; img = img * (1 - thick)[..., None] + body * thick[..., None]; shimmer = .85 + .3 * noise(X * .12 + A * 3, Y * .12 + B * 3, 0, 55); add(img, 'ffc070', rim * lit ** 1.3 * 1.7 * shimmer); add(img, '70e8e0', np.exp(-((d - 1.6) / 1.7) ** 2) * lit * .4); add(img, 'ffffff', np.exp(-((X - 21) ** 2 + (Y - 13) ** 2) / 1.4) * (1.6 + .8 * np.sin(TAU * t * 2)))
+        A, B = np.cos(TAU * t) * .35, np.sin(TAU * t) * .35; n = fbm(X * .045 + A + wx, Y * .045 + B, 0, 5, 7); m = fbm(X * .06 - B, Y * .06 + A + wy, 0, 5, 17); img = ramp(Y / 64, (0, '1456a0'), (.4, '1c8c9c'), (.7, 'b08840'), (1, 'd8602c')) * (step(.25, .85, n) ** 1.6 * 1.9 * (.45 + 1.1 * ridges(X * .11 + wx * 3, Y * .11 + A, 0, 4, 71, 0) ** 2))[..., None]; add(img, '30c8d0', step(.48, .8, m) * .55 * (1 - Y / 90)); add(img, 'ffb050', np.exp(-((X - 47) ** 2 + (Y - 10) ** 2) / 420) * .3 * (.5 + n))
+        body = ramp(tex + lit * .35 - .2, (.1, '0c0508'), (.4, '4a1c14'), (.62, 'a84c22'), (.9, 'f0a050')) * (.35 + .9 * lit)[..., None]; img = img * (1 - thick)[..., None] + body * thick[..., None]; shimmer = .85 + .3 * noise(X * .12 + A * 3, Y * .12 + B * 3, 0, 55); add(img, 'ffc070', rim * lit ** 1.3 * 2.4 * shimmer); add(img, '70e8e0', np.exp(-((d - 1.6) / 1.7) ** 2) * lit * .4); add(img, 'ffffff', np.exp(-((X - 21) ** 2 + (Y - 13) ** 2) / 1.4) * (1.6 + .8 * np.sin(TAU * t * 2)))
         o = expose(img, s, 1.15, .3, 1.2); return f.draw(o, t, hide=down(thick, s)[..., 0])
     return frame
 
@@ -96,8 +97,8 @@ def pillars():
 def cliffs():
     s = 4; X, Y = grid(s); f = Field(27, 130, 0, [(12.5, 9.5, 'b0d0ff', 1), (41.5, 14.5, 'ffe8d0', .8), (55.5, 6.5, 'a8c8ff', .65), (27.5, 21.5, 'ffd0b0', .5)]); w = fbm(X * .06, Y * .06, 0, 5, 2) - .5; h = 33 - 13 * (fbm(X[0] * .055, 0, 0, 5, 15) - .5)[None] * 2 + 6 * np.sin(X * .075 + .8) + w * 11; d = Y - h; g = step(-.6, 1.4, d)
     def frame(t):
-        A, B = np.cos(TAU * t) * .3, np.sin(TAU * t) * .3; n = fbm(X * .05 + A, Y * .05 + B, 0, 5, 8); img = ramp(Y / 40, (0, '081c58'), (.6, '1c5ca8'), (1, '58a8d8')) * (.18 + n ** 2 * 1.5)[..., None]; up = np.exp(-np.clip(-d, 0, 99) / 6) * (1 - g); steam = ridges(X * .14 + w * 2, Y * .05 + B * .6, 0, 4, 19, 0); add(img, '90d0f0', up * (.12 + steam ** 3 * .8)); r = ridges(X * .085 + w * 2.4 + A * .22, Y * .1 + w + B * .22, 0, 5, 5, 0); r2 = ridges(X * .19 + w * 3, Y * .22 + A * .3, 0, 4, 6, 0); deep = np.clip(d / 32, 0, 1)
-        q = r * .62 + r2 * .38 - deep * .3; c = ramp(q, (.2, '12060c'), (.42, '5c2018'), (.6, 'c05a24'), (.76, 'ffa858'), (.92, 'fff0d0')) * (.3 + 1.5 * np.clip(q, 0, 1) ** 1.6)[..., None]; img = img * (1 - g)[..., None] + c * g[..., None]; add(img, 'ffc890', np.exp(-((d - .9) / 1.2) ** 2) * (.5 + .9 * noise(X * .3 + A, Y * .1 + B, 0, 41))); add(img, 'ff5a78', g * step(.55, .8, fbm(X * .08 + 5, Y * .08 + A * .5, 0, 3, 29)) * .3)
+        A, B = np.cos(TAU * t) * .3, np.sin(TAU * t) * .3; n = fbm(X * .05 + A, Y * .05 + B, 0, 5, 8); img = ramp(Y / 40, (0, '081c58'), (.6, '1c5ca8'), (1, '58a8d8')) * (.18 + n ** 2 * 1.5)[..., None]; up = np.exp(-np.clip(-d, 0, 99) / 6) * (1 - g); steam = ridges(X * .14 + w * 2, Y * .05 + B * .6, 0, 4, 19, 0); add(img, '90d0f0', up * (.12 + steam ** 3 * .8)); r = ridges(X * .1 + w * 2.6 + A * .2, Y * .12 + w + B * .2, 0, 4, 5, 0); r2 = ridges(X * .3 + w * 3, Y * .34 + A * .3, 0, 3, 6, 0); deep = np.clip(d / 32, 0, 1)
+        q = r * .74 + r2 * .26 - deep * .28; c = ramp(q, (.3, '080306'), (.48, '5a1a12'), (.6, 'c8501c'), (.72, 'ff9a3c'), (.85, 'fff0c8')) * (.3 + 1.5 * np.clip(q, 0, 1) ** 1.6)[..., None]; img = img * (1 - g)[..., None] + c * g[..., None]; add(img, 'ffc890', np.exp(-((d - .9) / 1.2) ** 2) * (.5 + .9 * noise(X * .3 + A, Y * .1 + B, 0, 41))); add(img, 'ff5a78', g * step(.55, .8, fbm(X * .08 + 5, Y * .08 + A * .5, 0, 3, 29)) * .3)
         for x, y, c2 in ((17.5, 47.5, 'ffe0c0'), (38.5, 52.5, 'c8dcff'), (52.5, 42.5, 'fff0d8'), (30.5, 41.5, 'ffc0a0')): add(img, c2, 2.4 * np.exp(-((X - x) ** 2 + (Y - y) ** 2) / .55) * (.8 + .3 * np.sin(TAU * (t + x))))
         o = expose(img, s, 1.3, .3, 1.15); return f.draw(o, t, hide=down(g, s)[..., 0])
     return frame
@@ -106,8 +107,8 @@ def cliffs():
 def eye():
     s = 4; X, Y = grid(s); f = Field(52, 130, 3); q = .5; x, y = (X - 32) / 26, (Y - 32) / 26; u, v = x * np.cos(q) + y * np.sin(q), (-x * np.sin(q) + y * np.cos(q)) / .8; r = np.hypot(u, v); th = np.mod(np.arctan2(v, u) / TAU, 1)
     def frame(t):
-        A = np.sin(TAU * t); n = fbm(th * 10, r * 2.4 + .25 * A, 0, 5, 3, px=10); R = r * (1 + .22 * (n - .5)) * (1 + .018 * A); hair = fbm(th * 46, r * 1.6 - .35 * A, 0, 3, 7, px=46); shell = np.exp(-((R - .67) / .12) ** 2) * (.45 + 1.3 * hair); shell2 = np.exp(-((R - .86 - .05 * np.sin(th * TAU * 2)) / .1) ** 2) * (.2 + 1.2 * hair ** 1.4); inn = np.exp(-(R / .5) ** 4)
-        img = ramp(R, (0, '2a5cd8'), (.35, '28a8e0'), (.52, '40e0c0'), (.62, 'e8e070'), (.72, 'ff8a30'), (.88, 'e82c38'), (1.1, '70102c')) * (inn * (.28 + .5 * n) + shell * 1.75 + shell2 * 1.05 + .11 * np.exp(-(r / .95) ** 6))[..., None]; add(img, 'c01838', np.exp(-((R - 1.12) / .13) ** 2) * hair ** 2 * .7)
+        A = np.sin(TAU * t); n = fbm(th * 10, r * 2.4 + .25 * A, 0, 5, 3, px=10); R = r * (1 + .22 * (n - .5)) * (1 + .018 * A); hair = step(.2, .8, fbm(th * 60, r * 2.6 - .35 * A, 0, 2, 7, px=60)); shell = np.exp(-((R - .67) / .12) ** 2) * (.45 + 1.3 * hair); shell2 = np.exp(-((R - .86 - .05 * np.sin(th * TAU * 2)) / .1) ** 2) * (.2 + 1.2 * hair ** 1.4); inn = np.exp(-(R / .5) ** 4)
+        img = ramp(R, (0, '2a5cd8'), (.35, '28a8e0'), (.52, '40e0c0'), (.62, 'e8e070'), (.72, 'ff8a30'), (.88, 'e82c38'), (1.1, '70102c')) * (inn * (.1 + .75 * n * (.4 + hair)) + shell * 1.75 + shell2 * 1.05 + .11 * np.exp(-(r / .95) ** 6))[..., None]; add(img, 'c01838', np.exp(-((R - 1.12) / .13) ** 2) * hair ** 2 * .7)
         knots = step(.6, .8, hair) * np.exp(-((R - .5) / .07) ** 2); add(img, 'ffd8a0', knots * .8); o = expose(img, s, 1.05, .35, 1.2); f.draw(o, t, hide=o.max(-1) * .8); dot(o, 32, 32, 'ffffff', 1.4 + .3 * np.sin(TAU * t * 2)); return np.clip(o, 0, 1)
     return frame
 
@@ -117,8 +118,8 @@ def flight():
     def frame(t):
         img = np.zeros(X.shape + (3,)); total = 0
         for k in range(L):
-            z = (k + t) / L; zoom = 2 ** (-z * 2.6 + 1.7); w = np.sin(np.pi * z) ** 1.5; sd = 0; ox, oy = k * 0 + 7.3, 3.1; X1, Y1 = x * zoom, y * zoom; a = z * .5; X1, Y1 = X1 * np.cos(a) - Y1 * np.sin(a) + ox, X1 * np.sin(a) + Y1 * np.cos(a) + oy; wx = fbm(X1 * .8, Y1 * .8, 0, 3, 3 + sd) - .5; n = fbm(X1 * 1.1 + wx * 1.8, Y1 * 1.1 - wx, 0, 5, 11 + sd); r = 1 - np.abs(2 * fbm(X1 * 1.5 - wx * 2, Y1 * 1.5, 0, 5, 23 + sd) - 1); h = fbm(X1 * .7 + 4, Y1 * .7, 0, 3, 31)
-            c = ramp(h, (.25, '2050ff'), (.42, '9030f0'), (.55, 'ff3c9c'), (.72, 'ffa050')); d = np.clip(n - .38, 0, 1) * 2.8; img += (c * (d ** 1.4 * (.4 + 1.6 * r ** 3))[..., None] + hexc('60e8ff') * (step(.8, .97, r) * d * .6)[..., None]) * w
+            z = (k + t) / L; zoom = 2 ** (-z * 2.6 + 1.7); w = np.sin(np.pi * z) ** 1.5; sd = 0; ox, oy = k * 0 + 7.3, 3.1; X1, Y1 = x * zoom, y * zoom; a = z * .5; X1, Y1 = X1 * np.cos(a) - Y1 * np.sin(a) + ox, X1 * np.sin(a) + Y1 * np.cos(a) + oy; wx = fbm(X1 * .8, Y1 * .8, 0, 3, 3 + sd) - .5; n = fbm(X1 * 1.6 + wx * 1.8, Y1 * 1.6 - wx, 0, 5, 11 + sd); r = 1 - np.abs(2 * fbm(X1 * 2.4 - wx * 2, Y1 * 2.4, 0, 5, 23 + sd) - 1); h = fbm(X1 * .7 + 4, Y1 * .7, 0, 3, 31)
+            c = ramp(h, (.25, '2050ff'), (.42, '9030f0'), (.55, 'ff3c9c'), (.72, 'ffa050')); d = np.clip(n - .42, 0, 1) * 3.6; img += (c * (d ** 1.6 * (.15 + 2.1 * r ** 3))[..., None] + hexc('60e8ff') * (step(.8, .97, r) * d * .6)[..., None]) * w
         img += hexc('100828') * .6; o = expose(img, s, 1.15, .4, 1.15)
         for a, b, ph, c, br in st:
             z = 1 - (ph + t) % 1; X2, Y2 = a / (z + .06), b / (z + .06); X3 = 32 + X2 * 32; Y3 = 32 + Y2 * 32
@@ -135,8 +136,8 @@ def giant():
         out = 0
         # the belts drift at two speeds
         for turns, w in ((1, 1.),):
-            a = np.mod(lon - turns * t, 1); spot = np.hypot(((np.mod(a - .3, 1) + .5) % 1 - .5) * TAU / .34, (lat - .36) / .17); sw = np.exp(-(spot / 1.5) ** 4); n0 = fbm(a * 9, lat * 6, 0, 4, 3, px=9) - .5; n1 = fbm(a * 14 + n0 * 2.2, lat * 15 + n0 * 2, 0, 4, 9, px=14) - .5; L = lat + .055 * n0 + .1 * n1 * np.abs(np.sin(lat * 7)) - .05 * sw * np.sign(lat - .36) * (spot > .8); b = .5 + .5 * np.sin(L * 15.5 + 1.1 * np.sin(L * 7)) 
-            c = ramp(b + n1 * .55, (0, '8c3c24'), (.25, 'c8703c'), (.5, 'e8b078'), (.72, 'fbe8c4'), (1, 'fffaf0')); c = c * (1 - .25 * step(.8, 1.3, np.abs(lat)))[..., None]; c = c + (hexc('7c88a8') - c) * (step(.85, 1.35, np.abs(lat)) * .6)[..., None]; an = np.arctan2((lat - .36) * 2, (np.mod(a - .3 + .5, 1) - .5) * TAU); red = step(1.05, .75, spot); sp = .5 + .5 * np.sin(spot * 11 + an); c = c + (ramp(sp, (0, 'a82c1c'), (1, 'f0764c')) - c) * red[..., None]; c = c + (hexc('fff4e0') - c) * (np.exp(-((spot - 1.18) / .14) ** 2) * .75)[..., None]
+            a = np.mod(lon - turns * t, 1); spot = np.hypot(((np.mod(a - .3, 1) + .5) % 1 - .5) * TAU / .34, (lat - .36) / .17); sw = np.exp(-(spot / 1.5) ** 4); n0 = fbm(a * 9, lat * 6, 0, 4, 3, px=9) - .5; n1 = fbm(a * 20 + n0 * 2.2, lat * 26 + n0 * 3, 0, 4, 9, px=20) - .5; L = lat + .055 * n0 + .1 * n1 * np.abs(np.sin(lat * 7)) - .05 * sw * np.sign(lat - .36) * (spot > .8); b = .5 + .5 * np.sin(L * 15.5 + 1.1 * np.sin(L * 7)) 
+            c = ramp(b + n1 * .95, (0, '8c3c24'), (.25, 'c8703c'), (.5, 'e8b078'), (.72, 'fbe8c4'), (1, 'fffaf0')); c = c * (1 - .25 * step(.8, 1.3, np.abs(lat)))[..., None]; c = c + (hexc('7c88a8') - c) * (step(.85, 1.35, np.abs(lat)) * .6)[..., None]; an = np.arctan2((lat - .36) * 2, (np.mod(a - .3 + .5, 1) - .5) * TAU); red = step(1.05, .75, spot); sp = .5 + .5 * np.sin(spot * 11 + an); c = c + (ramp(sp, (0, 'a82c1c'), (1, 'f0764c')) - c) * red[..., None]; c = c + (hexc('fff4e0') - c) * (np.exp(-((spot - 1.18) / .14) ** 2) * .75)[..., None]
         img = np.zeros(X.shape + (3,)); add(img, '1c0c30', fbm(X * .05, Y * .05, 0, 4, 2) ** 3); sh = (light ** .85 * .98 + .01); col = c * sh[..., None]; d = np.hypot(X - cx, Y - cy) - R; img = img * (1 - m)[..., None] + col * m[..., None]; add(img, 'ffb070', np.exp(-np.clip(d, 0, 99) / 1.5) * (d > 0) * step(-.1, .9, -x * .72 - y * .42) * .5)
         mm = m * 0; a = TAU * t; mx, my = 38 - 27 * np.cos(a * 1) , 15 + 5 * np.sin(a); 
         if np.sin(a) > -.99:

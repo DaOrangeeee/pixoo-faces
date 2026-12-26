@@ -1,0 +1,11 @@
+{
+    "name":  "Rainbow nebula",
+    "description":  "A round nebula in rainbow colors that slowly spreads. Made from a ChatGPT picture.",
+    "category":  "Art",
+    "picture":  "rainbow-nebula.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}
