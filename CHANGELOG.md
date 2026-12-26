@@ -1,7 +1,8 @@
-Colors now look right on Pixoos that show white too blue.
+Your choices are now saved even when another program is using the file.
 
-- **Screen color:** in Settings, show the color test on your Pixoo and pick the number that looks white there. Every face is corrected, also live ones and pop-ups. Nothing changes until you pick a number
-- **Many new faces:** galaxies, nebulae, planets, a black hole, the Milky Way, northern lights and more. Find them under Get faces
+- **Fixed:** a team, style or other choice under Set up could be forgotten at the next start, when a virus scanner or backup held the app's file at that moment. The app now waits and tries again, and tells you if it still can't save
+
+**New in 1.5:** if white looks blue on your Pixoo, open Settings, Screen color, and pick the number that looks white.
 
 **New here?** Download `PixooFaces.zip` below, right-click it, choose Extract All, then double-click Pixoo Faces. If Windows says it protected your PC, choose More info, then Run anyway.
 

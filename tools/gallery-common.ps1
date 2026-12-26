@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path $PSScriptRoot
 if (-not ('PixooFaces.GalleryRules' -as [type])) {
-    Add-Type -IgnoreWarnings -Path "$Root\src\Gallery.cs", "$Root\src\FaceImage.cs", "$Root\src\Log.cs" -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.IO.Compression, System.Core
+    Add-Type -IgnoreWarnings -Path "$Root\src\Gallery.cs", "$Root\src\FaceImage.cs", "$Root\src\Log.cs", "$Root\src\SafeFile.cs" -ReferencedAssemblies System.Drawing, System.Web.Extensions, System.IO.Compression, System.Core
 }
 $Rules = [PixooFaces.GalleryRules]
 

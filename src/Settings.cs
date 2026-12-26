@@ -47,9 +47,7 @@ namespace PixooFaces
             lock (this)
                 try
                 {
-                    string t = file + ".new";
-                    File.WriteAllText(t, new JavaScriptSerializer().Serialize(this));
-                    if (File.Exists(file)) File.Replace(t, file, null); else File.Move(t, file);
+                    SafeFile.Write(file, new JavaScriptSerializer().Serialize(this));
                     return true;
                 }
                 catch (IOException e) { Log.Write("Settings not saved: " + e.Message); }

@@ -51,7 +51,7 @@ namespace PixooFaces
         static byte[] Salt(string face, string name) { return Encoding.UTF8.GetBytes("Pixoo Faces|" + face.ToLowerInvariant() + "|" + name); }
 
         /// <summary>Saves a key; empty text removes it.</summary>
-        public void Set(string face, string name, string value)
+        public bool Set(string face, string name, string value)
         {
             lock (gate)
             {
@@ -61,17 +61,19 @@ namespace PixooFaces
                 if (string.IsNullOrEmpty(value)) mine.Remove(name);
                 else mine[name] = Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(value), Salt(face, name), DataProtectionScope.CurrentUser));
                 if (mine.Count == 0) all.Remove(face);
-                Save();
+                return Save();
             }
         }
 
         public void Forget(string face) { lock (gate) if (all.Remove(face.ToLowerInvariant())) Save(); }
 
-        void Save()
+        /// <summary>False when Windows kept the file blocked. What was chosen then lasts until the app quits.</summary>
+        bool Save()
         {
-            string t = file + ".new";
-            File.WriteAllText(t, new JavaScriptSerializer().Serialize(all));
-            if (File.Exists(file)) File.Replace(t, file, null); else File.Move(t, file);
+            try { SafeFile.Write(file, new JavaScriptSerializer().Serialize(all)); return true; }
+            catch (IOException e) { Log.Write(Path.GetFileName(file) + " not saved: " + e.Message); }
+            catch (UnauthorizedAccessException e) { Log.Write(Path.GetFileName(file) + " not saved: " + e.Message); }
+            return false;
         }
     }
 }

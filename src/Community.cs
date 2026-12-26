@@ -143,8 +143,7 @@ namespace PixooFaces
 
         void Save(Dictionary<string, object> j)
         {
-            string t = file + ".new";
-            try { File.WriteAllText(t, GalleryRules.Write(j)); if (File.Exists(file)) File.Replace(t, file, null); else File.Move(t, file); }
+            try { SafeFile.Write(file, GalleryRules.Write(j)); }
             catch (IOException e) { Log.Write("The login was not saved: " + e.Message); }       // it still works until the app quits
             catch (UnauthorizedAccessException e) { Log.Write("The login was not saved: " + e.Message); }
         }

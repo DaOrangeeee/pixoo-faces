@@ -115,7 +115,7 @@ namespace PixooFaces
             string old = exe + ".old", next = exe + ".new";
             if (File.Exists(old)) File.Delete(old);
             File.Copy(fresh, next, true);
-            File.Replace(next, exe, old);
+            SafeFile.Patiently(delegate { File.Replace(next, exe, old); });
             try { if (File.Exists(notes)) File.Copy(notes, Path.Combine(Path.GetDirectoryName(exe), ReadMe), true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             Log.Write("Updated to " + u.Version);
         }

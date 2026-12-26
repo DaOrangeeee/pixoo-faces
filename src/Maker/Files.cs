@@ -33,13 +33,7 @@ namespace PixooFaces.Maker
         /// <summary>Writes beside the old file first, so a full disk or a crash never leaves half a face.</summary>
         public static void Save(string path, IList<Frame> frames, int speedMs)
         {
-            var bytes = Encode(frames, speedMs); string part = path + "." + Guid.NewGuid().ToString("N").Substring(0, 6) + ".saving";
-            try
-            {
-                File.WriteAllBytes(part, bytes);
-                if (File.Exists(path)) File.Replace(part, path, null); else File.Move(part, path);
-            }
-            finally { try { File.Delete(part); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+            SafeFile.Write(path, Encode(frames, speedMs));
         }
 
         // ---- names ----

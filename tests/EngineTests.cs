@@ -90,6 +90,18 @@ static class EngineTests {
         using (var p = new FakePixoo()) { var l = new PixooLink(); Rig.Quick(l); l.LookupUrl = p.LookupUrl; string seen = ""; l.Found += a => seen = a; l.Start("", p.Address); Until("last known address", () => seen == p.Address); Check("no lookup needed", p.Lookups == 0); Until("reads brightness", () => l.Brightness == 80); l.Dispose(); }
         using (var p = new FakePixoo("/post")) { var l = new PixooLink(); Rig.Quick(l); l.LookupUrl = p.LookupUrl; l.Start("", ""); Until("asks Divoom", () => p.Lookups > 0); l.SetAddress("http://" + p.Address + "/"); Until("typed address, older Pixoo", () => l.State == LinkState.Connected); l.Dispose(); }
     }
+    static void Blocked() { using (var r = new Rig()) {
+        r.Script("s", "{\"script\":\"run.ps1\",\"settings\":[{\"name\":\"TINT\",\"label\":\"Tint\",\"type\":\"choice\",\"default\":\"Red\",\"options\":[{\"value\":\"Red\",\"label\":\"R\"},{\"value\":\"Blue\",\"label\":\"B\"},{\"value\":\"Lime\",\"label\":\"L\"}]}]}", Paint + "Paint $env:FACE_SET_TINT\nwhile($true){Start-Sleep 1}"); r.Go(); var f = r.Ready("s"); Check("fine: " + f.Problem, f.Problem == null);
+        Func<string, Dictionary<string, string>> T = v => new Dictionary<string, string> { { "TINT", v } }; string file = Path.Combine(r.Data, "face-settings.json"); Func<string> kept = () => new SettingStore(file).For("s", f.Settings)["TINT"];
+        Check("saved", r.C.SetUp("s", null, T("Red"))); r.C.ShowNow("s"); Until("red", () => r.Shows(Color.Red));
+        // another program holds the file for a moment, like a virus scanner does
+        var held = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read); var let = new Thread(() => { Thread.Sleep(600); held.Close(); }); let.Start(); var t = Stopwatch.StartNew();
+        Check("saved after waiting", r.C.SetUp("s", null, T("Blue"))); Check("it did wait", t.ElapsedMilliseconds > 400); let.Join(); Check("on disk", kept() == "Blue"); Until("blue", () => r.Shows(Color.Blue));
+        // and here it never lets go
+        using (new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read)) { Check("says it is not saved", !r.C.SetUp("s", null, T("Lime"))); Until("used all the same", () => r.Shows(Color.Lime)); }
+        Check("old file is whole", kept() == "Blue"); Check("saved next time", r.C.SetUp("s", null, T("Lime")) && kept() == "Lime"); Check("nothing left behind", Directory.GetFiles(r.Data, "*.new").Length == 0);
+        string s = Path.Combine(r.Data, "settings.json"); r.S.ScreenColor = 3; r.S.Save(); held = new FileStream(s, FileMode.Open, FileAccess.Read, FileShare.Read); let = new Thread(() => { Thread.Sleep(500); held.Close(); }); let.Start(); r.S.ScreenColor = 4; Check("settings wait too", r.S.Save()); let.Join(); Check("settings kept", Settings.Load(r.Data, r.Dir).ScreenColor == 4);
+    } }
     static void ScreenColors() { using (var r = new Rig()) {
         Png(r.F("white.png"), Color.White); r.Script("s", "{\"script\":\"run.ps1\"}", Paint + "Paint White\nwhile($true){Start-Sleep 1}"); r.Go(); Check("off at first", r.S.ScreenColor == 1); r.Ready("white.png"); r.Ready("s"); r.C.ShowNow("white.png"); Until("plain white", () => r.Shows(Color.White));
         var four = Color.FromArgb(255, 210, 150); r.C.Link.ScreenColor = 4; Until("corrected at once", () => r.Shows(four)); Check("the app's own picture stays white", r.C.Image.Frames[0][2] == 255);
@@ -168,7 +180,7 @@ static class EngineTests {
     }
     static int Main(string[] a) {
         ScriptRunner.UnitMs = 200; FaceStore.RescanMs = 1000; Controller.NightTickMs = 200;
-        var all = new Dictionary<string, Action> { { "folder changes", FolderChanges }, { "broken faces", BrokenFaces }, { "switching faces and quitting", Switching }, { "crash and restart", Crashes }, { "every and default", Every }, { "Pixoo offline and back", OffAndOn }, { "screen color", ScreenColors }, { "GIFs", Gifs }, { "finding the Pixoo", Finding }, { "picture sizes", Pictures }, { "folder switch and removing", FolderSwitchAndLetGo }, { "screen off at night", Night }, { "background and alerts", Background }, { "private keys", PrivateKeys }, { "face settings", FaceSettings }, { "clean start", CleanStart } };
+        var all = new Dictionary<string, Action> { { "folder changes", FolderChanges }, { "broken faces", BrokenFaces }, { "switching faces and quitting", Switching }, { "crash and restart", Crashes }, { "every and default", Every }, { "Pixoo offline and back", OffAndOn }, { "screen color", ScreenColors }, { "blocked files", Blocked }, { "GIFs", Gifs }, { "finding the Pixoo", Finding }, { "picture sizes", Pictures }, { "folder switch and removing", FolderSwitchAndLetGo }, { "screen off at night", Night }, { "background and alerts", Background }, { "private keys", PrivateKeys }, { "face settings", FaceSettings }, { "clean start", CleanStart } };
         int bad = 0; var ts = all.Where(x => a.Length == 0 || a.Contains(x.Key)).Select(x => { var t = new Thread(() => { var s = Stopwatch.StartNew(); try { x.Value(); Console.WriteLine("PASS " + x.Key + " (" + s.ElapsedMilliseconds + " ms)"); } catch (Exception e) { Interlocked.Increment(ref bad); Console.WriteLine("FAIL " + x.Key + ": " + e.Message + (e is NullReferenceException ? e.StackTrace : "")); } }); t.Start(); return t; }).ToList(); ts.ForEach(t => t.Join());
         Console.WriteLine(bad == 0 ? "ALL PASSED" : bad + " FAILED"); return bad;
     }

@@ -103,14 +103,16 @@ namespace PixooFaces
             return r;
         }
 
-        public void Set(string face, Dictionary<string, string> values) { lock (gate) { all[face.ToLowerInvariant()] = new Dictionary<string, string>(values); Save(); } }
+        public bool Set(string face, Dictionary<string, string> values) { lock (gate) { all[face.ToLowerInvariant()] = new Dictionary<string, string>(values); return Save(); } }
         public void Forget(string face) { lock (gate) if (all.Remove(face.ToLowerInvariant())) Save(); }
 
-        void Save()
+        /// <summary>False when Windows kept the file blocked. What was chosen then lasts until the app quits.</summary>
+        bool Save()
         {
-            string t = file + ".new";
-            File.WriteAllText(t, new JavaScriptSerializer { MaxJsonLength = 8 << 20 }.Serialize(all));
-            if (File.Exists(file)) File.Replace(t, file, null); else File.Move(t, file);
+            try { SafeFile.Write(file, new JavaScriptSerializer { MaxJsonLength = 8 << 20 }.Serialize(all)); return true; }
+            catch (IOException e) { Log.Write(Path.GetFileName(file) + " not saved: " + e.Message); }
+            catch (UnauthorizedAccessException e) { Log.Write(Path.GetFileName(file) + " not saved: " + e.Message); }
+            return false;
         }
     }
 

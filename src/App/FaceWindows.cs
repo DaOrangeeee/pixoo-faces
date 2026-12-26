@@ -137,7 +137,7 @@ namespace PixooFaces
                 var typed = boxes.Where(b => b.Value.Password.Trim() != "").ToDictionary(b => b.Key, b => b.Value.Password.Trim());
                 if (say == null) foreach (var k in f.Keys) if (!typed.ContainsKey(k) && !saved.ContainsKey(k)) say = "Please fill in \"" + (f.KeyLabels.ContainsKey(k) ? f.KeyLabels[k] : k) + "\"." + (f.Guide != null ? " The guide shows where to get it." : "");
                 if (say != null) { wrong.Text = say; wrong.Visibility = Visibility.Visible; return; }
-                d.Close(); c.SetUp(f.Id, typed, chosen); notice(f.Name + " is set up."); if (after != null) after();
+                d.Close(); bool stays = c.SetUp(f.Id, typed, chosen); notice(f.Name + (stays ? " is set up." : " is set up, but only until the app quits. Another program is blocking the app's Data folder. Try again in a moment.")); if (after != null) after();
             };
             d.Loaded += delegate { if (first != null) first.Focus(); };
             d.ShowDialog();

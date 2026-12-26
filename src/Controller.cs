@@ -147,13 +147,14 @@ namespace PixooFaces
 
         public void SetKeys(string id, Dictionary<string, string> typed) { SetUp(id, typed, null); }
 
-        /// <summary>Saves what the owner chose and typed, and restarts the script with it.</summary>
-        public void SetUp(string id, Dictionary<string, string> typed, Dictionary<string, string> chosen)
+        /// <summary>Saves what the owner chose and typed, and restarts the script with it. False when it could not be kept for the next start.</summary>
+        public bool SetUp(string id, Dictionary<string, string> typed, Dictionary<string, string> chosen)
         {
-            if (typed != null) foreach (var k in typed) Keys.Set(id, k.Key, k.Value);
-            if (chosen != null) Choices.Set(id, chosen);
+            bool saved = true;
+            if (typed != null) foreach (var k in typed) saved &= Keys.Set(id, k.Key, k.Value);
+            if (chosen != null) saved &= Choices.Set(id, chosen);
             lock (gate) { Live l; if (live.TryGetValue(id, out l)) { live.Remove(id); l.Runner.Stop(); } }
-            Sync(); Raise();
+            Sync(); Raise(); return saved;
         }
 
         // ---- alerts: a picture that covers the face for a few seconds ----

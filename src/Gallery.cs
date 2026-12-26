@@ -106,15 +106,13 @@ namespace PixooFaces
 
         static void Keep(string file, byte[] bytes)
         {
-            string t = file + "." + Guid.NewGuid().ToString("N") + ".new";
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(file));
-                File.WriteAllBytes(t, bytes);
-                if (File.Exists(file)) File.Replace(t, file, null); else File.Move(t, file);
+                SafeFile.Write(file, bytes);
             }
-            catch (IOException e) { Log.Write("Gallery copy not kept: " + e.Message); TryDelete(t); }
-            catch (UnauthorizedAccessException e) { Log.Write("Gallery copy not kept: " + e.Message); TryDelete(t); }
+            catch (IOException e) { Log.Write("Gallery copy not kept: " + e.Message); }
+            catch (UnauthorizedAccessException e) { Log.Write("Gallery copy not kept: " + e.Message); }
         }
 
         static void TryDelete(string file) { try { File.Delete(file); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
