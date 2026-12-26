@@ -90,6 +90,15 @@ static class EngineTests {
         using (var p = new FakePixoo()) { var l = new PixooLink(); Rig.Quick(l); l.LookupUrl = p.LookupUrl; string seen = ""; l.Found += a => seen = a; l.Start("", p.Address); Until("last known address", () => seen == p.Address); Check("no lookup needed", p.Lookups == 0); Until("reads brightness", () => l.Brightness == 80); l.Dispose(); }
         using (var p = new FakePixoo("/post")) { var l = new PixooLink(); Rig.Quick(l); l.LookupUrl = p.LookupUrl; l.Start("", ""); Until("asks Divoom", () => p.Lookups > 0); l.SetAddress("http://" + p.Address + "/"); Until("typed address, older Pixoo", () => l.State == LinkState.Connected); l.Dispose(); }
     }
+    static void ScreenColors() { using (var r = new Rig()) {
+        Png(r.F("white.png"), Color.White); r.Script("s", "{\"script\":\"run.ps1\"}", Paint + "Paint White\nwhile($true){Start-Sleep 1}"); r.Go(); Check("off at first", r.S.ScreenColor == 1); r.Ready("white.png"); r.Ready("s"); r.C.ShowNow("white.png"); Until("plain white", () => r.Shows(Color.White));
+        var four = Color.FromArgb(255, 210, 150); r.C.Link.ScreenColor = 4; Until("corrected at once", () => r.Shows(four)); Check("the app's own picture stays white", r.C.Image.Frames[0][2] == 255);
+        r.C.TryOut(ScreenColor.TestPicture()); Until("the test is sent as it is", () => { var s = r.P.Showing; int i = 65 * 3, k = (33 * 64 + 1) * 3; return s != null && s[0][0] == 0 && s[0][i + 2] == 255 && s[0][k] == 255 && s[0][k + 1] == 210 && s[0][k + 2] == 150; });
+        r.C.TryOut(null); Until("the face is back, corrected", () => r.Shows(four)); r.C.ShowNow("s"); Thread.Sleep(300); Until("live faces too", () => r.C.ScriptProcessId > 0 && r.C.Image != null && r.Shows(four));
+        r.C.Link.ScreenColor = 1; Until("off again", () => r.Shows(Color.White)); r.S.ScreenColor = 5; r.S.Save(); Check("remembered", Settings.Load(r.Data, r.Dir).ScreenColor == 5);
+        File.WriteAllText(r.Data + "\\settings.json", "{\"ScreenColor\":99}"); Check("nonsense is ignored", Settings.Load(r.Data, r.Dir).ScreenColor == 1); File.WriteAllText(r.Data + "\\settings.json", "{}"); Check("old settings", Settings.Load(r.Data, r.Dir).ScreenColor == 1);
+        var c = ScreenColor.Correct(new byte[] { 1, 1, 1, 0, 0, 0 }, 6); Check("dark dots stay on, black stays black", c[2] == 1 && c[5] == 0);
+    } }
     static void FolderSwitchAndLetGo() { using (var r = new Rig()) {
         Png(r.F("red.png"), Color.Red); r.Script("s", "{\"script\":\"run.ps1\"}", Paint + "Paint Blue\nwhile($true){Start-Sleep 1}"); r.Go(); r.Ready("s"); r.C.ShowNow("s"); Until("script", () => r.Shows(Color.Blue)); int pid = r.C.ScriptProcessId; Check("runs", Alive(pid));
         string other = Path.Combine(r.Dir, "Empty"); Directory.CreateDirectory(other); r.C.SetFolder(other); Check("old script ended with its folder", !Alive(pid)); r.C.SetFolder(r.Faces); Until("back", () => r.C.Store.Get("red.png") != null);
@@ -159,7 +168,7 @@ static class EngineTests {
     }
     static int Main(string[] a) {
         ScriptRunner.UnitMs = 200; FaceStore.RescanMs = 1000; Controller.NightTickMs = 200;
-        var all = new Dictionary<string, Action> { { "folder changes", FolderChanges }, { "broken faces", BrokenFaces }, { "switching faces and quitting", Switching }, { "crash and restart", Crashes }, { "every and default", Every }, { "Pixoo offline and back", OffAndOn }, { "GIFs", Gifs }, { "finding the Pixoo", Finding }, { "picture sizes", Pictures }, { "folder switch and removing", FolderSwitchAndLetGo }, { "screen off at night", Night }, { "background and alerts", Background }, { "private keys", PrivateKeys }, { "face settings", FaceSettings }, { "clean start", CleanStart } };
+        var all = new Dictionary<string, Action> { { "folder changes", FolderChanges }, { "broken faces", BrokenFaces }, { "switching faces and quitting", Switching }, { "crash and restart", Crashes }, { "every and default", Every }, { "Pixoo offline and back", OffAndOn }, { "screen color", ScreenColors }, { "GIFs", Gifs }, { "finding the Pixoo", Finding }, { "picture sizes", Pictures }, { "folder switch and removing", FolderSwitchAndLetGo }, { "screen off at night", Night }, { "background and alerts", Background }, { "private keys", PrivateKeys }, { "face settings", FaceSettings }, { "clean start", CleanStart } };
         int bad = 0; var ts = all.Where(x => a.Length == 0 || a.Contains(x.Key)).Select(x => { var t = new Thread(() => { var s = Stopwatch.StartNew(); try { x.Value(); Console.WriteLine("PASS " + x.Key + " (" + s.ElapsedMilliseconds + " ms)"); } catch (Exception e) { Interlocked.Increment(ref bad); Console.WriteLine("FAIL " + x.Key + ": " + e.Message + (e is NullReferenceException ? e.StackTrace : "")); } }); t.Start(); return t; }).ToList(); ts.ForEach(t => t.Join());
         Console.WriteLine(bad == 0 ? "ALL PASSED" : bad + " FAILED"); return bad;
     }

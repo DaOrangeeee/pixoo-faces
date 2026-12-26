@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Markup;
@@ -64,6 +65,13 @@ namespace PixooFaces
             Get<Button>("Add").Click += delegate { PickFiles(); };
             Get<Button>("OpenFolder").Click += delegate { OpenFolder(c.Settings.Folder); };
             Get<Button>("OpenSettings").Click += delegate { ShowSettings(true); };
+            for (int i = 1; i <= ScreenColor.Most; i++)
+            {
+                var n = new RadioButton { Content = i.ToString(), Tag = i, GroupName = "color", Style = (Style)W.FindResource("Chip"), Margin = new Thickness(0, 0, 8, 0) };
+                AutomationProperties.SetName(n, i == 1 ? "Color 1, no correction" : "Color " + i); n.Checked += delegate { ShowColorNote(); }; Get<StackPanel>("ColorNumbers").Children.Add(n);
+            }
+            Get<Button>("ColorTest").Click += delegate { TestColors(!testingColors); };
+            W.IsVisibleChanged += delegate { if (!W.IsVisible) TestColors(false); };
             Get<Button>("CancelSettings").Click += delegate { ShowSettings(false); };
             Get<Button>("SaveSettings").Click += delegate { SaveSettings(); };
             Get<Button>("Quit").Click += delegate { quit(); };
@@ -584,10 +592,28 @@ namespace PixooFaces
                 settingsUseOwn = c.Settings.FacesFolder == ""; folderBox.Text = c.Settings.Folder; startup.IsChecked = Shell.StartsWithWindows;
                 night.IsChecked = nightTimes.IsEnabled = c.Settings.NightOff; nightFrom.Text = Time(c.Settings.NightFrom); nightTo.Text = Time(c.Settings.NightTo); Get<TextBlock>("NightError").Visibility = Visibility.Collapsed;
                 Get<CheckBox>("AutoUpdates").IsChecked = c.Settings.CheckForUpdates; ShowVersion("");
-                refreshing = false;
+                foreach (RadioButton n in Get<StackPanel>("ColorNumbers").Children) n.IsChecked = (int)n.Tag == c.Settings.ScreenColor;
+                ShowColorNote(); refreshing = false;
             }
+            else TestColors(false);
             tutorial.Visibility = Visibility.Collapsed; settingsPage.Visibility = on ? Visibility.Visible : Visibility.Collapsed; right.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
             if (on) (autoAddress.IsChecked == true ? autoAddress : typedAddress).Focus(); else Get<Button>("OpenSettings").Focus();
+        }
+
+        // ---- screen color: a test picture on the Pixoo, and the number that looks white there ----
+        bool testingColors;
+        int ColorPicked { get { foreach (RadioButton n in Get<StackPanel>("ColorNumbers").Children) if (n.IsChecked == true) return (int)n.Tag; return 1; } }
+        void TestColors(bool on)
+        {
+            if (on == testingColors) return;
+            testingColors = on; c.TryOut(on ? ScreenColor.TestPicture() : null);
+            Get<Button>("ColorTest").Content = on ? "End the test" : "Show the test"; ShowColorNote();
+        }
+        void ShowColorNote()
+        {
+            int n = ColorPicked;
+            Get<TextBlock>("ColorNote").Text = testingColors ? (c.Link.State == LinkState.Connected ? "The test is on your Pixoo now. Pick its whitest number, then Save." : "The test shows as soon as your Pixoo is connected.")
+                : n == 1 ? "1 changes nothing." : "Every face is sent with less blue. 1 turns this off.";
         }
 
         static string Time(int minutes) { return DateTime.Today.AddMinutes(minutes).ToShortTimeString(); }
@@ -613,6 +639,7 @@ namespace PixooFaces
             if ((startup.IsChecked == true) != Shell.StartsWithWindows) Shell.StartsWithWindows = startup.IsChecked == true;
             if (wantNight != c.Settings.NightOff || from != c.Settings.NightFrom || to != c.Settings.NightTo) c.SetNight(wantNight, from, to);
             c.Settings.CheckForUpdates = Get<CheckBox>("AutoUpdates").IsChecked == true;
+            c.Link.ScreenColor = c.Settings.ScreenColor = ColorPicked;
             bool saved = c.Settings.Save();
             ShowSettings(false); Notice(saved ? "Settings saved." : "Settings could not be saved. Windows did not allow writing to the app's Data folder.");
         }

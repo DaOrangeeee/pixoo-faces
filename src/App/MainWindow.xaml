@@ -249,6 +249,12 @@
           <TextBlock Text="Opens quietly as an icon by the clock and shows your default face." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="52,4,0,0"/>
         </StackPanel></Border>
         <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
+          <DockPanel><Button x:Name="ColorTest" DockPanel.Dock="Right" Content="Show the test" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Show the color test on the Pixoo"/>
+            <StackPanel><TextBlock Text="Screen color" FontWeight="SemiBold"/><TextBlock Text="Does white look blue on your Pixoo? Show the test on it, then pick the number that looks white there." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel></DockPanel>
+          <StackPanel x:Name="ColorNumbers" Orientation="Horizontal" Margin="0,12,0,0"/>
+          <TextBlock x:Name="ColorNote" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel></Border>
+        <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
           <CheckBox x:Name="Night" Style="{StaticResource Switch}" Content="Turn the Pixoo screen off at night"/>
           <StackPanel x:Name="NightTimes" Orientation="Horizontal" Margin="52,10,0,0"><TextBlock Text="From" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBox x:Name="NightFrom" Width="100" AutomationProperties.Name="Screen off from"/><TextBlock Text="to" VerticalAlignment="Center" Margin="10,0"/><TextBox x:Name="NightTo" Width="100" AutomationProperties.Name="Screen on again at"/></StackPanel>
           <TextBlock x:Name="NightError" Text="Type both times, like 11:00 PM and 7:00 AM." Foreground="{StaticResource Bad}" Margin="52,6,0,0" Visibility="Collapsed"/>

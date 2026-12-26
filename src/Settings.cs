@@ -18,6 +18,7 @@ namespace PixooFaces
         public List<string> Background = new List<string>();     // faces whose scripts always run
         public bool NightOff;                   // turn the screen off overnight
         public int NightFrom = 23 * 60, NightTo = 7 * 60;     // minutes after midnight
+        public int ScreenColor = 1;             // the number that looks white on this Pixoo, 1 to 6
         public bool NightTurnedItOff;           // so it is turned on again even after a restart
 
         string file, appFolder;
@@ -36,6 +37,7 @@ namespace PixooFaces
             }
             s = s ?? new Settings();
             s.PixooAddress = s.PixooAddress ?? ""; s.FacesFolder = s.FacesFolder ?? ""; s.DefaultFace = s.DefaultFace ?? ""; s.LastFound = s.LastFound ?? ""; s.Background = s.Background ?? new List<string>();
+            s.ScreenColor = PixooFaces.ScreenColor.Clean(s.ScreenColor);
             s.file = path; s.appFolder = appFolder;
             return s;
         }

@@ -19,6 +19,7 @@ namespace PixooFaces
         public byte[][] Frames;
         public int SpeedMs = 1000;
         public int SourceFrames = 1;
+        public bool AsIs;           // sent without the screen color correction
 
         public bool SameAs(FaceImage o)
         {

@@ -42,6 +42,7 @@ namespace PixooFaces
             Link.Found += delegate(string a) { NightCheck(true); if (Settings.LastFound != a) { Settings.LastFound = a; Settings.Save(); } };
             if (Settings.DefaultFace != "") currentId = Settings.DefaultFace;
             Store.Start(Settings.Folder);
+            Link.ScreenColor = Settings.ScreenColor;
             Link.Start(Settings.PixooAddress, Settings.LastFound);
             Sync();
             night = new Timer(delegate { NightCheck(false); }, null, 500, NightTickMs);

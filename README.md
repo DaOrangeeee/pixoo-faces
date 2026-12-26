@@ -130,6 +130,7 @@ You only need an account for sharing and reporting. [What gets in](CONTRIBUTING.
 | Close the window but keep it running | Just close it. The app stays as an icon by the clock, sometimes behind the small arrow |
 | Switch faces or dim the Pixoo quickly | Right-click that icon |
 | Quit completely | Right-click that icon, **Quit** |
+| Fix white that looks blue on the Pixoo | **Settings**, **Screen color**, **Show the test**, then pick the number that looks white |
 | Turn the Pixoo off at night | **Settings**, Turn the Pixoo screen off at night |
 | Show a face to a friend | **⋯**, **Copy picture for sharing**, then paste it into a chat |
 | See what became of a face you shared | **Get faces**, **Account** |

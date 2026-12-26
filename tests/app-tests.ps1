@@ -50,7 +50,7 @@ public static class M { delegate bool P(IntPtr h, IntPtr l); [DllImport("user32"
         function Popups { [M]::All($p.Id, 'HwndWrapper', $true) | Where-Object { $_ -ne $hw } }
         function MenuItem($name) { foreach ($h in Popups) { $e = Find ($AE::FromHandle($h)) $name; if ($e) { return $e } } }
         $null = Until 'connected' { Find $w 'Pixoo connected' }
-        Click $w 'Make Fireplace the default'; $null = Until 'default' { (Status) -match 'pictures=1' }
+        $null = Until 'card is there' { Find $w 'Make Fireplace the default' }; Click $w 'Make Fireplace the default'; $null = Until 'default' { (Status) -match 'pictures=1' }
         Click $w 'More for Fireplace'; Until 'card menu opens' { MenuItem 'Stop using as default' }; Start-Sleep -Milliseconds 300; ShotOf @(Popups)[0] "$out\5-card-menu.png"
         (MenuItem 'Stop using as default').GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Until 'default can be cleared' { Find $w 'Make Fireplace the default' }
         # what Windows sends when the icon by the clock is right-clicked
@@ -68,7 +68,7 @@ public static class M { delegate bool P(IntPtr h, IntPtr l); [DllImport("user32"
         function Any($name) { $c = New-Object Windows.Automation.PropertyCondition $AE::ProcessIdProperty, $p.Id; foreach ($t in $AE::RootElement.FindAll($TS::Children, $c)) { $e = Find $t $name; if ($e) { return $e } } }
         function Press($name) { (Any $name).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() }
         $null = Until 'connected' { Find $w 'Pixoo connected' }
-        Click $w 'More for Live'; Until 'background switch is in the menu' { Any 'Run in background' }; Press 'Run in background'; $ids = Pids; Until 'card says so' { Find $w 'Running in the background' }
+        $null = Until 'card is there' { Find $w 'More for Live' }; Click $w 'More for Live'; Until 'background switch is in the menu' { Any 'Run in background' }; Press 'Run in background'; $ids = Pids; Until 'card says so' { Find $w 'Running in the background' }
         Click $w 'Show Fireplace now'; Until 'another face is on' { (Status) -match 'frames=24' }; if (Gone $ids) { throw 'background script ended' }; 'PASS script keeps running behind it'
         Set-Content "$dir\Faces\live\face.json" '{"name":"Live","script":"run.ps1","keys":["TEST_TOKEN"]}'
         Until 'card asks to be set up' { Find $w 'Set up Live' }
@@ -80,6 +80,9 @@ public static class M { delegate bool P(IntPtr h, IntPtr l); [DllImport("user32"
         $box = $dlg.FindFirst($TS::Descendants, (New-Object Windows.Automation.PropertyCondition $AE::IsPasswordProperty, $true)); $box.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern).SetValue('made-up-123')
         $h2 = [IntPtr]$dlg.Current.NativeWindowHandle; $r = New-Object U+R; [void][U]::GetWindowRect($h2, [ref]$r); $b = New-Object Drawing.Bitmap ($r.Rt - $r.L), ($r.B - $r.T), ([Drawing.Imaging.PixelFormat]::Format24bppRgb); $g = [Drawing.Graphics]::FromImage($b); $dc = $g.GetHdc(); [void][U]::PrintWindow($h2, $dc, 2); $g.ReleaseHdc($dc); $b.Save("$out\9-keys.png")
         Click $dlg 'Save'; Until 'script runs with its key and is shown' { Find $w 'Show Live again' }
+        # the screen color: a test picture on the Pixoo, then the number that looks white
+        $before = [int]([regex]::Match((Status), 'pictures=(\d+)').Groups[1].Value); Click $w 'Settings'; Click $w 'Show the color test on the Pixoo'; Until 'color test is on the Pixoo' { [int]([regex]::Match((Status), 'pictures=(\d+)').Groups[1].Value) -gt $before }
+        (Find $w 'Color 4').GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select(); Start-Sleep -Milliseconds 300; Shot $p "$out\10-screen-color.png"; Click $w 'Save'; Until 'number is kept' { (Get-Content "$dir\data\settings.json" -Raw) -match '"ScreenColor":4' }; Until 'the face is back' { Find $w 'Show Live again' }
         if ((Get-Content "$dir\data\keys.json" -Raw) -match 'made-up') { throw 'key is readable' }; 'PASS key is encrypted'
     }
     if ((Status) -notmatch 'errors=\s*$') { throw (Status) }

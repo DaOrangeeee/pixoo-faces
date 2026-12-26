@@ -47,6 +47,8 @@ namespace PixooFaces
         FaceImage wanted;
         int wantedVersion;
 
+        int screenColor = 1;
+
         string lookupProblem;                       // stays until a lookup works; used on the Pixoo thread only
         LinkState state = LinkState.Looking;
         string message = "", address = "", refused = "";
@@ -129,6 +131,17 @@ namespace PixooFaces
         {
             lock (gate) { wanted = img; wantedVersion++; refused = ""; }
             wake.Set();
+        }
+
+        /// <summary>The number that looks white on this Pixoo. What it shows is sent again when this changes.</summary>
+        public int ScreenColor
+        {
+            get { lock (gate) return screenColor; }
+            set
+            {
+                lock (gate) { value = PixooFaces.ScreenColor.Clean(value); if (value == screenColor) return; screenColor = value; if (wanted != null) wantedVersion++; }
+                wake.Set();
+            }
         }
 
         /// <summary>Check right now, for example after the PC wakes up.</summary>
@@ -319,10 +332,10 @@ namespace PixooFaces
         {
             while (!stop)
             {
-                FaceImage img; int version, config;
-                lock (gate) { img = wanted; version = wantedVersion; config = configVersion; }
+                FaceImage img; int version, config, color;
+                lock (gate) { img = wanted; version = wantedVersion; config = configVersion; color = img != null && img.AsIs ? 1 : screenColor; }
                 if (img == null || sentVersion == version) return;
-                if (!Send(url, img, delegate { lock (gate) return stop || wantedVersion != version || configVersion != config; }))
+                if (!Send(url, img, color, delegate { lock (gate) return stop || wantedVersion != version || configVersion != config; }))
                 {
                     lock (gate) if (configVersion != config) return;
                     continue;       // a newer picture is waiting
@@ -334,7 +347,7 @@ namespace PixooFaces
             }
         }
 
-        bool Send(string url, FaceImage img, Func<bool> cancelled)
+        bool Send(string url, FaceImage img, int color, Func<bool> cancelled)
         {
             Command(url, "{\"Command\":\"Draw/ResetHttpGifId\"}", SendTimeoutMs);
             for (int i = 0; i < img.Frames.Length; i++)
@@ -342,7 +355,7 @@ namespace PixooFaces
                 if (cancelled()) return false;
                 SendControls(url);          // a slider should not wait for a long GIF
                 Command(url, "{\"Command\":\"Draw/SendHttpGif\",\"PicNum\":" + img.Frames.Length + ",\"PicWidth\":64,\"PicOffset\":" + i +
-                    ",\"PicID\":1,\"PicSpeed\":" + img.SpeedMs + ",\"PicData\":\"" + Convert.ToBase64String(img.Frames[i]) + "\"}", SendTimeoutMs);
+                    ",\"PicID\":1,\"PicSpeed\":" + img.SpeedMs + ",\"PicData\":\"" + Convert.ToBase64String(PixooFaces.ScreenColor.Correct(img.Frames[i], color)) + "\"}", SendTimeoutMs);
             }
             return true;
         }
