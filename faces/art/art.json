@@ -1,18 +1,102 @@
 {
+  "andromeda": {
+    "name": "Andromeda",
+    "description": "Our big neighbor galaxy, seen from the side, with golden light and dark dust."
+  },
   "aquarium": {
     "name": "Aquarium",
     "description": "Fish, bubbles and swaying plants."
+  },
+  "astronaut": {
+    "name": "Astronaut",
+    "description": "An astronaut floating high above the Earth."
+  },
+  "aurora": {
+    "name": "Northern lights",
+    "description": "Green and violet lights dance over snowy mountains and a frozen lake."
+  },
+  "black-hole": {
+    "name": "Black hole",
+    "description": "Glowing gas races around a black hole that bends the light behind it."
+  },
+  "cosmic-cliffs": {
+    "name": "Cosmic cliffs",
+    "description": "Glowing mountains of gas under a deep blue sky full of stars."
   },
   "deep-space": {
     "name": "Deep space",
     "description": "A ringed planet, its moon and a passing comet."
   },
+  "earth": {
+    "name": "Earth",
+    "description": "Our planet turning in the sunlight, with clouds and city lights at night."
+  },
+  "eye-nebula": {
+    "name": "Eye of the sky",
+    "description": "The glowing shells an old star left behind, like a giant eye."
+  },
   "fireplace": {
     "name": "Fireplace",
     "description": "A crackling fire under a mantel."
   },
+  "galaxy-collision": {
+    "name": "Colliding galaxies",
+    "description": "Two galaxies dance around each other and pull out long tails of stars."
+  },
+  "gas-giant": {
+    "name": "Gas giant",
+    "description": "Storms race around a huge striped planet with a red spot."
+  },
+  "mars-base": {
+    "name": "Mars base",
+    "description": "Evening at a small base on Mars, with a rover on patrol."
+  },
+  "milky-way": {
+    "name": "Milky Way",
+    "description": "The Milky Way over a quiet mountain lake, with a shooting star now and then."
+  },
+  "moonrise": {
+    "name": "Moon over the sea",
+    "description": "A huge moon behind drifting clouds, with its light on the waves."
+  },
+  "nebula-flight": {
+    "name": "Nebula flight",
+    "description": "Fly on and on through colorful clouds and past the stars."
+  },
+  "purple-galaxy": {
+    "name": "Violet galaxy",
+    "description": "A galaxy in violet and teal, close enough to fill the sky."
+  },
   "rainy-city": {
     "name": "Rainy city",
     "description": "Neon and headlights on a wet street at night."
+  },
+  "rocket": {
+    "name": "Rocket",
+    "description": "A rocket on its way up, out of the clouds and into the stars."
+  },
+  "saturn": {
+    "name": "Saturn",
+    "description": "The ringed planet with its shadow falling across thousands of icy rings."
+  },
+  "solar-system": {
+    "name": "Solar system",
+    "description": "The planets on their way around the sun."
+  },
+  "sombrero-galaxy": {
+    "name": "Sombrero galaxy",
+    "description": "A glowing galaxy from the edge, cut by a dark ring of dust."
+  },
+  "spiral-galaxy": {
+    "name": "Whirlpool galaxy",
+    "description": "A great spiral galaxy turning, with blue arms and pink star nurseries."
+  },
+  "star-nursery": {
+    "name": "Star nursery",
+    "description": "Tall towers of gas and dust where new stars are born."
+  },
+  "warp-speed": {
+    "name": "Warp speed",
+    "description": "Stars rush past at the speed of light."
   }
 }

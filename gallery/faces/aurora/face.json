@@ -1,0 +1,11 @@
+{
+    "name":  "Northern lights",
+    "description":  "Green and violet lights dance over snowy mountains and a frozen lake.",
+    "category":  "Art",
+    "picture":  "aurora.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

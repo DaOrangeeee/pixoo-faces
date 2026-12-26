@@ -1,0 +1,11 @@
+{
+    "name":  "Black hole",
+    "description":  "Glowing gas races around a black hole that bends the light behind it.",
+    "category":  "Art",
+    "picture":  "black-hole.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

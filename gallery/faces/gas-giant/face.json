@@ -1,0 +1,11 @@
+{
+    "name":  "Gas giant",
+    "description":  "Storms race around a huge striped planet with a red spot.",
+    "category":  "Art",
+    "picture":  "gas-giant.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

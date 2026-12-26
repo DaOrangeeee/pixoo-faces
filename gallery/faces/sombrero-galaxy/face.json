@@ -1,0 +1,11 @@
+{
+    "name":  "Sombrero galaxy",
+    "description":  "A glowing galaxy from the edge, cut by a dark ring of dust.",
+    "category":  "Art",
+    "picture":  "sombrero-galaxy.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

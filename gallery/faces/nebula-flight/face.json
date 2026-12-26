@@ -1,0 +1,11 @@
+{
+    "name":  "Nebula flight",
+    "description":  "Fly on and on through colorful clouds and past the stars.",
+    "category":  "Art",
+    "picture":  "nebula-flight.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

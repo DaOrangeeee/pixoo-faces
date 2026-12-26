@@ -65,7 +65,7 @@ Open **Get faces**, pick a category and choose **Add**. The face is then under *
 | **Chat and social** | Discord, Twitch chat, YouTube live chat |
 | **Time and weather** | Clock, weather |
 | **Games** | Minecraft server: who's online, and a warning if it goes down |
-| **Art** | Fireplace, aquarium, deep space, rainy city |
+| **Art** | Galaxies, nebulae, a black hole, planets, the Milky Way, northern lights, a moonlit sea, a fireplace, an aquarium and more |
 
 Faces from the community appear here too, with their maker's name. A person looks at each one before it is added. Something wrong with one? Open its **⋯** menu and choose **Report this face**.
 

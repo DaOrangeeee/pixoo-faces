@@ -1,0 +1,11 @@
+{
+    "name":  "Eye of the sky",
+    "description":  "The glowing shells an old star left behind, like a giant eye.",
+    "category":  "Art",
+    "picture":  "eye-nebula.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

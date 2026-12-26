@@ -1,0 +1,11 @@
+{
+    "name":  "Whirlpool galaxy",
+    "description":  "A great spiral galaxy turning, with blue arms and pink star nurseries.",
+    "category":  "Art",
+    "picture":  "spiral-galaxy.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

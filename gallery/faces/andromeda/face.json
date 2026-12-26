@@ -1,0 +1,11 @@
+{
+    "name":  "Andromeda",
+    "description":  "Our big neighbor galaxy, seen from the side, with golden light and dark dust.",
+    "category":  "Art",
+    "picture":  "andromeda.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

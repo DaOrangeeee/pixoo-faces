@@ -1,0 +1,11 @@
+{
+    "name":  "Violet galaxy",
+    "description":  "A galaxy in violet and teal, close enough to fill the sky.",
+    "category":  "Art",
+    "picture":  "purple-galaxy.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

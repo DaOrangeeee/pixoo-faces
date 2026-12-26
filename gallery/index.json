@@ -2,6 +2,30 @@
   "version": 1,
   "faces": [
     {
+      "id": "andromeda",
+      "name": "Andromeda",
+      "description": "Our big neighbor galaxy, seen from the side, with golden light and dark dust.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "andromeda.gif",
+          "size": 153679,
+          "sha256": "0cbcc5e74a90ba4dfa597ae5fd4580b812a4880877f2c675cba0312c2daced7a"
+        },
+        {
+          "path": "face.json",
+          "size": 342,
+          "sha256": "dc8b44e500c1281a14bbb8aec780940533ad44c48b145a112318d5a897532249"
+        }
+      ],
+      "preview": "andromeda.gif"
+    },
+    {
       "id": "aquarium",
       "name": "Aquarium",
       "description": "Fish, bubbles and swaying plants.",
@@ -24,6 +48,78 @@
         }
       ],
       "preview": "aquarium.gif"
+    },
+    {
+      "id": "astronaut",
+      "name": "Astronaut",
+      "description": "An astronaut floating high above the Earth.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "astronaut.gif",
+          "size": 144605,
+          "sha256": "ab02b41c453a61de126978fecb6a7242cb4dc32b793232f1c1783de6c9ebdce4"
+        },
+        {
+          "path": "face.json",
+          "size": 308,
+          "sha256": "8c922d688947a002e37a919666ad64060a436312d00fa2fd264550f20655ff93"
+        }
+      ],
+      "preview": "astronaut.gif"
+    },
+    {
+      "id": "aurora",
+      "name": "Northern lights",
+      "description": "Green and violet lights dance over snowy mountains and a frozen lake.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "aurora.gif",
+          "size": 152014,
+          "sha256": "178d3f256e8926e775b52cd8a457ab26be9798d380a45fd9758983fe2fbdc5c1"
+        },
+        {
+          "path": "face.json",
+          "size": 337,
+          "sha256": "1d4d9664539f3a3fbe2d201275c8419cc89df35fe2ab782e82698bb50ca8088a"
+        }
+      ],
+      "preview": "aurora.gif"
+    },
+    {
+      "id": "black-hole",
+      "name": "Black hole",
+      "description": "Glowing gas races around a black hole that bends the light behind it.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "black-hole.gif",
+          "size": 140524,
+          "sha256": "a6bea58808749dace06f04d65d8d9bf859cd6247b2b958b3578eb8cf28b57e2c"
+        },
+        {
+          "path": "face.json",
+          "size": 336,
+          "sha256": "334ae2c1247d968188c26c7272aa8ded2264405e5c48b6329f29b8bff23aa976"
+        }
+      ],
+      "preview": "black-hole.gif"
     },
     {
       "id": "clock",
@@ -203,6 +299,30 @@
       "preview": "preview.gif"
     },
     {
+      "id": "cosmic-cliffs",
+      "name": "Cosmic cliffs",
+      "description": "Glowing mountains of gas under a deep blue sky full of stars.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "cosmic-cliffs.gif",
+          "size": 156928,
+          "sha256": "ec862fe766cd5c9b6957753069f78b5acab2d89b82fb50d8b2e17ba1a6bef2b8"
+        },
+        {
+          "path": "face.json",
+          "size": 334,
+          "sha256": "10c588b4760bbb9939af9d02d79adf5ca1369c1c18edd359a45aa70ba3de2bcd"
+        }
+      ],
+      "preview": "cosmic-cliffs.gif"
+    },
+    {
       "id": "deep-space",
       "name": "Deep space",
       "description": "A ringed planet, its moon and a passing comet.",
@@ -283,6 +403,54 @@
       "preview": "preview.gif"
     },
     {
+      "id": "earth",
+      "name": "Earth",
+      "description": "Our planet turning in the sunlight, with clouds and city lights at night.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "earth.gif",
+          "size": 142682,
+          "sha256": "e0296d25ed57fe9edea8d6c46774ab7fbbad15a4238493bcfb4e0332ed4f83cd"
+        },
+        {
+          "path": "face.json",
+          "size": 330,
+          "sha256": "5385c56c5bb985f7168ebc77c760b282e61a524920cf729ee5637c738d3c7c5c"
+        }
+      ],
+      "preview": "earth.gif"
+    },
+    {
+      "id": "eye-nebula",
+      "name": "Eye of the sky",
+      "description": "The glowing shells an old star left behind, like a giant eye.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "eye-nebula.gif",
+          "size": 150627,
+          "sha256": "d7b94a63c76c741a8d912c8acc0588d48d6e08bf2fac5ec4d5b9dc06603069e4"
+        },
+        {
+          "path": "face.json",
+          "size": 332,
+          "sha256": "f2fa52c27716f33254045fab90822632939a840331e3fb1acfd919956cca8d41"
+        }
+      ],
+      "preview": "eye-nebula.gif"
+    },
+    {
       "id": "fireplace",
       "name": "Fireplace",
       "description": "A crackling fire under a mantel.",
@@ -305,6 +473,102 @@
         }
       ],
       "preview": "fireplace.gif"
+    },
+    {
+      "id": "galaxy-collision",
+      "name": "Colliding galaxies",
+      "description": "Two galaxies dance around each other and pull out long tails of stars.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 351,
+          "sha256": "055eba5de00e5944c4d3a982ba927a535c1c47b172ffa44f753098639ef84988"
+        },
+        {
+          "path": "galaxy-collision.gif",
+          "size": 158605,
+          "sha256": "e3f363908c0dcf06626999fdc3c28bd0cdfc9df5e0ffa8e781e84cdee4d77f05"
+        }
+      ],
+      "preview": "galaxy-collision.gif"
+    },
+    {
+      "id": "gas-giant",
+      "name": "Gas giant",
+      "description": "Storms race around a huge striped planet with a red spot.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 322,
+          "sha256": "a78c25aee8a0f617ef206a42832ba72447d702bc2f5ea5658f94e5b008ac1deb"
+        },
+        {
+          "path": "gas-giant.gif",
+          "size": 141597,
+          "sha256": "92e0a4e0a28688643f151301c773809b644c35ed96caaabb64cdbe0e01c0363e"
+        }
+      ],
+      "preview": "gas-giant.gif"
+    },
+    {
+      "id": "mars-base",
+      "name": "Mars base",
+      "description": "Evening at a small base on Mars, with a rover on patrol.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 321,
+          "sha256": "2619c22a4d8ecc290ce0c03938f457cc0d80f85b3a3cb833e55edf8ca2577cd4"
+        },
+        {
+          "path": "mars-base.gif",
+          "size": 102771,
+          "sha256": "b41177157638850279b49d08d29517558267907137f61e78f62d67849b60742e"
+        }
+      ],
+      "preview": "mars-base.gif"
+    },
+    {
+      "id": "milky-way",
+      "name": "Milky Way",
+      "description": "The Milky Way over a quiet mountain lake, with a shooting star now and then.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 341,
+          "sha256": "91d6ef0a7e3cf5a43ef1a6b0019c35e5d133608534a949eb5f606a9652ecd0cb"
+        },
+        {
+          "path": "milky-way.gif",
+          "size": 154184,
+          "sha256": "210d3281c5dcf23151cd390b458c2222e568fc5f5a049f57989e0c46115756b6"
+        }
+      ],
+      "preview": "milky-way.gif"
     },
     {
       "id": "minecraft-server",
@@ -410,6 +674,30 @@
       "preview": "preview.gif"
     },
     {
+      "id": "moonrise",
+      "name": "Moon over the sea",
+      "description": "A huge moon behind drifting clouds, with its light on the waves.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 336,
+          "sha256": "6244c95b1ba874d6196abba68a129674ab9e70fcae18f1c3aa507650c18a7533"
+        },
+        {
+          "path": "moonrise.gif",
+          "size": 153052,
+          "sha256": "545e99eaa9d326bbd36067652fae73d462479df1bb3dabace5ebfc7d9a0a01cd"
+        }
+      ],
+      "preview": "moonrise.gif"
+    },
+    {
       "id": "nba",
       "name": "NBA",
       "description": "Live scores of today's games, or one team: its last or live game, record and next games. Four styles.",
@@ -467,6 +755,30 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "nebula-flight",
+      "name": "Nebula flight",
+      "description": "Fly on and on through colorful clouds and past the stars.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 330,
+          "sha256": "d731d43362fbe309677461f1a8afa1d53ae4cdacb5b13211366be93aa2704d1d"
+        },
+        {
+          "path": "nebula-flight.gif",
+          "size": 146958,
+          "sha256": "3a96286d49b78cef1ddba241df52d47967677bf773b5485e97c4fd6742c90c0b"
+        }
+      ],
+      "preview": "nebula-flight.gif"
     },
     {
       "id": "nfl",
@@ -587,6 +899,30 @@
       "preview": "preview.gif"
     },
     {
+      "id": "purple-galaxy",
+      "name": "Violet galaxy",
+      "description": "A galaxy in violet and teal, close enough to fill the sky.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 331,
+          "sha256": "144dc58b0960682e5cb30b9a87397f6cb28dd5ae24afbf49498a0e0d7019cba2"
+        },
+        {
+          "path": "purple-galaxy.gif",
+          "size": 155860,
+          "sha256": "5ce6afe74c64cd14c06aeb5137e2e50e252bb698cc968f20eadf146490b2dd61"
+        }
+      ],
+      "preview": "purple-galaxy.gif"
+    },
+    {
       "id": "rainy-city",
       "name": "Rainy city",
       "description": "Neon and headlights on a wet street at night.",
@@ -609,6 +945,150 @@
         }
       ],
       "preview": "rainy-city.gif"
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "description": "A rocket on its way up, out of the clouds and into the stars.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 320,
+          "sha256": "e3a79a5c244bc8036b14606741ad4206483be94e9aad7ecef59dc252abff230c"
+        },
+        {
+          "path": "rocket.gif",
+          "size": 116034,
+          "sha256": "319d04a797ad1f74001b4a9b9508a64c7d0b5e59766e44f50cf28672636ce47a"
+        }
+      ],
+      "preview": "rocket.gif"
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "description": "The ringed planet with its shadow falling across thousands of icy rings.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 331,
+          "sha256": "8977c5a7f89b2f300a9a87ad656dbf647b7f065cd2ae6516d4a775edc403358e"
+        },
+        {
+          "path": "saturn.gif",
+          "size": 150801,
+          "sha256": "fa0469bf229b7e5b8798a3bee2f9a40b5e86d7c6bac03ec09c7ef416bbd503ee"
+        }
+      ],
+      "preview": "saturn.gif"
+    },
+    {
+      "id": "solar-system",
+      "name": "Solar system",
+      "description": "The planets on their way around the sun.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 311,
+          "sha256": "a57d6836a61fc505260c3d6dc6a1063200ab7e24c7f8594f6e4a1656d564da8b"
+        },
+        {
+          "path": "solar-system.gif",
+          "size": 158979,
+          "sha256": "3ffb5949ccb39039d38b06ded23d88c2846172b14d419aed34daf9ce00982cc2"
+        }
+      ],
+      "preview": "solar-system.gif"
+    },
+    {
+      "id": "sombrero-galaxy",
+      "name": "Sombrero galaxy",
+      "description": "A glowing galaxy from the edge, cut by a dark ring of dust.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 336,
+          "sha256": "e425d368bda721af90f0e77ce43bf51a9fa7051b58527511006442b0597c3b54"
+        },
+        {
+          "path": "sombrero-galaxy.gif",
+          "size": 138321,
+          "sha256": "876fcbb1d08f9dfdf8e974a6868d6718ac69f85f46e856cf8d36e8c0d51185aa"
+        }
+      ],
+      "preview": "sombrero-galaxy.gif"
+    },
+    {
+      "id": "spiral-galaxy",
+      "name": "Whirlpool galaxy",
+      "description": "A great spiral galaxy turning, with blue arms and pink star nurseries.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 346,
+          "sha256": "0e700c87766a6d4eb829b0e7fa877620a5d7d68f029ddc4a0adbf63eaff9a198"
+        },
+        {
+          "path": "spiral-galaxy.gif",
+          "size": 171628,
+          "sha256": "db8450dbd6601314ea6f67a6f5249adba96bd6e10c86a54fc03e2afe43f87664"
+        }
+      ],
+      "preview": "spiral-galaxy.gif"
+    },
+    {
+      "id": "star-nursery",
+      "name": "Star nursery",
+      "description": "Tall towers of gas and dust where new stars are born.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 324,
+          "sha256": "9fa26f9977ed515c8137fb4bf6b0e8a3e981838de3076078d1665d2ec965e1a3"
+        },
+        {
+          "path": "star-nursery.gif",
+          "size": 154383,
+          "sha256": "1a35182fb1807a693aa4c13d43868845127df4062ecde629d4f6c2cf1e781f22"
+        }
+      ],
+      "preview": "star-nursery.gif"
     },
     {
       "id": "twitch",
@@ -658,6 +1138,30 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "warp-speed",
+      "name": "Warp speed",
+      "description": "Stars rush past at the speed of light.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-26",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 305,
+          "sha256": "6fb09fad42882670af39868da7566a5f2b2fded4ad1cea41ff20bda3ea0a081a"
+        },
+        {
+          "path": "warp-speed.gif",
+          "size": 156706,
+          "sha256": "a9a8e5d539a4bef2b7ea86491221e3f6dd73d7b1d2c766bba359931595e28ad5"
+        }
+      ],
+      "preview": "warp-speed.gif"
     },
     {
       "id": "weather",

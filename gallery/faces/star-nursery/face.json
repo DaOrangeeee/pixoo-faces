@@ -1,0 +1,11 @@
+{
+    "name":  "Star nursery",
+    "description":  "Tall towers of gas and dust where new stars are born.",
+    "category":  "Art",
+    "picture":  "star-nursery.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

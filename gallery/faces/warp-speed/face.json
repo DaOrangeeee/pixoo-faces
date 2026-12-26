@@ -1,0 +1,11 @@
+{
+    "name":  "Warp speed",
+    "description":  "Stars rush past at the speed of light.",
+    "category":  "Art",
+    "picture":  "warp-speed.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

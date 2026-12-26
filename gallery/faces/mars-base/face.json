@@ -1,0 +1,11 @@
+{
+    "name":  "Mars base",
+    "description":  "Evening at a small base on Mars, with a rover on patrol.",
+    "category":  "Art",
+    "picture":  "mars-base.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

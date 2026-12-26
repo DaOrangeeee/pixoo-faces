@@ -1,0 +1,11 @@
+{
+    "name":  "Rocket",
+    "description":  "A rocket on its way up, out of the clouds and into the stars.",
+    "category":  "Art",
+    "picture":  "rocket.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

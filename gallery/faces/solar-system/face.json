@@ -1,0 +1,11 @@
+{
+    "name":  "Solar system",
+    "description":  "The planets on their way around the sun.",
+    "category":  "Art",
+    "picture":  "solar-system.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

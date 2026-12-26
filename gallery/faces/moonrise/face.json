@@ -1,0 +1,11 @@
+{
+    "name":  "Moon over the sea",
+    "description":  "A huge moon behind drifting clouds, with its light on the waves.",
+    "category":  "Art",
+    "picture":  "moonrise.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

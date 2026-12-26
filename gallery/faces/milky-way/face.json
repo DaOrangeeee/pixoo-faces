@@ -1,0 +1,11 @@
+{
+    "name":  "Milky Way",
+    "description":  "The Milky Way over a quiet mountain lake, with a shooting star now and then.",
+    "category":  "Art",
+    "picture":  "milky-way.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

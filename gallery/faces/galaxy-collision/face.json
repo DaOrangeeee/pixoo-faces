@@ -1,0 +1,11 @@
+{
+    "name":  "Colliding galaxies",
+    "description":  "Two galaxies dance around each other and pull out long tails of stars.",
+    "category":  "Art",
+    "picture":  "galaxy-collision.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}

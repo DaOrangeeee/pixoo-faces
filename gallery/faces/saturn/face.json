@@ -1,0 +1,11 @@
+{
+    "name":  "Saturn",
+    "description":  "The ringed planet with its shadow falling across thousands of icy rings.",
+    "category":  "Art",
+    "picture":  "saturn.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-26",
+                    "revision":  1
+                }
+}
