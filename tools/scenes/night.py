@@ -7,7 +7,7 @@ def forest(img, X, Y, s, h, c, seed, gap=2.6, size=(6, 11)):
     r = np.random.default_rng(seed); x = -2.
     while x < 66: b = np.interp(x, X[0], h); pine(img, X, Y, x, b + 1.5, r.uniform(*size), c, s); x += r.uniform(.6, 1.4) * gap
 
-@scene('milky-way', 'Milky Way', 'The Milky Way over a quiet mountain lake, with a shooting star now and then.', 40, 14)
+@scene('milky-way', 'Milky Way', 'The Milky Way over a quiet mountain lake, with a shooting star now and then.', 40, 10)
 def milky():
     s = 4; X, Y = grid(s); f = Field(6, 260, 0, [(9.5, 11.5, 'b8d0ff', .8), (52.5, 27.5, 'ffe0c0', .7), (58.5, 7.5, 'c0d4ff', .55)]); q = -1.02; W = 44
     def heavens(X, Y):
@@ -30,7 +30,7 @@ def milky():
         return np.clip(out, 0, 1)
     return frame
 
-@scene('aurora', 'Northern lights', 'Green and violet lights dance over snowy mountains and a frozen lake.', 40, 11)
+@scene('aurora', 'Northern lights', 'Green and violet lights dance over snowy mountains and a frozen lake.', 40, 7)
 def aurora():
     s = 4; X, Y = grid(s); f = Field(12, 110, 0, [(8.5, 7.5, 'c0d8ff', .7), (56.5, 12.5, 'ffe8d0', .6)]); far = crest(X[0], 47, 7, .05, 33) - 11 * np.maximum.reduce([np.clip(1 - np.abs(X[0] - c) / w, 0, 1) * h for c, w, h in ((14, 17, .8), (37, 21, 1.15), (57, 14, .7))]) + 2.2 * (fbm(X[0] * .4, 0, 0, 3, 6) - .5); near = crest(X[0], 49, 6, .09, 9)
     def frame(t):
@@ -44,7 +44,7 @@ def aurora():
         cr = np.abs(fbm(X * .12, Y * .3, 0, 3, 44) - .5) < .012; out += down((cr * (Y > shore + 1) * .3)[..., None], s) * hexc('a0f0e0'); out[shore] = out[shore] * .4 + hexc('a8dcd8') * .35; return np.clip(out, 0, 1)
     return frame
 
-@scene('moonrise', 'Moon over the sea', 'A huge moon behind drifting clouds, with its light on the waves.', 40, 12)
+@scene('moonrise', 'Moon over the sea', 'A huge moon behind drifting clouds, with its light on the waves.', 40, 8)
 def moonrise():
     s = 4; X, Y = grid(s); f = Field(41, 90, 2); cx, cy, R = 32, 23, 16.5; x, y = (X - cx) / R, (Y - cy) / R; seas = [(-.38, -.42, .33, .27), (.18, -.42, .22, .2), (.38, -.12, .24, .2), (.62, .12, .16, .24), (.44, .3, .16, .14), (.7, -.36, .12, .14), (-.62, .02, .27, .48), (-.22, .32, .24, .2), (-.52, .46, .13, .11), (.02, -.74, .5, .07)]; w = (fbm(X * .2, Y * .2, 0, 4, 5) - .5) * .5; dark = np.zeros(X.shape)
     for a, b, p, q in seas: dark = np.maximum(dark, step(1.25, .75, np.hypot((x - a + w * .4) / p, (y - b + w * .3) / q)))

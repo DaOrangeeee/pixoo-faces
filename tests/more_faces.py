@@ -16,11 +16,11 @@ def draw(face, answer=None, now=NOW, wait=1.0, says='ok', pops=None, web=True, b
     try:
         until('%s says %s, not %s' % (face, says, f.lines[-1:]), lambda: says in f.last(), 22); time.sleep(wait)
         if says == 'ok': assert all(l == 'ok' for l in f.lines), f.lines[-3:]
-        assert lit(f.out, 0, 0, 64, 64) > 120, 'nearly empty'
+        assert len(set(__import__('PIL.Image').Image.open(io.BytesIO(open(f.out, 'rb').read())).convert('RGB').getdata())) > 2, 'nearly empty'
         if pops is not None: got = f.pops(); assert len(got) == pops, '%d pop-ups, not %d' % (len(got), pops); return open(got[0], 'rb').read() if got else open(f.out, 'rb').read()
         for _ in range(20):
             b = open(f.out, 'rb').read()
-            if b[-8:-4] == b'IEND': return b
+            if b[-8:-4] == b'IEND' or b[:3] == b'GIF' and b[-1:] == b';': return b
             time.sleep(.05)
         return b
     except Exception: print('  lines of', face, f.lines[-4:], flush=True); raise
@@ -82,7 +82,7 @@ def main():
         for face in {names[i][0] for i in pick if i < len(SHOW)}:
             mine = [i for i in pick if i < len(SHOW) and names[i][0] == face]; d = os.path.join(ROOT, 'faces', face); pics = [Image.open(io.BytesIO(out[i])).convert('RGB').quantize(255, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for i in mine]
             for i in mine:
-                if names[i][1]: os.makedirs(d + '/styles', exist_ok=True); open('%s/styles/%s.png' % (d, names[i][1]), 'wb').write(out[i])
+                if names[i][1]: os.makedirs(d + '/styles', exist_ok=True); Image.open(io.BytesIO(out[i])).convert('RGB').save('%s/styles/%s.png' % (d, names[i][1]))
             pics[0].save(d + '/preview.gif', save_all=True, append_images=pics[1:], duration=2200, loop=0, disposal=1)
         print('saved')
     print('PASS', len(out), 'pictures of', len(pick), 'in %d s' % (time.time() - T0)); print('ALL PASSED' if not bad else '%d FAILED' % len(bad), flush=True); os.environ.get('MORE_BUILT') or shutil.rmtree(ft.BUILT, ignore_errors=True); os._exit(len(bad))

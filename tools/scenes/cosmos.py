@@ -23,7 +23,7 @@ class Field:
             for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1)): dot(o, x + dx, y + dy, c, v * .05)
         return np.clip(o, 0, 1)
 
-@scene('gas-giant', 'Gas giant', 'Storms race around a huge striped planet with a red spot.', 40, 13)
+@scene('gas-giant', 'Gas giant', 'Storms race around a huge striped planet with a red spot.', 40, 9)
 def giant():
     s = 4; X, Y = grid(s); cx, cy, R = 38, 36, 34; x, y = (X - cx) / R, (Y - cy) / R; q = .22; u, v = x * np.cos(q) + y * np.sin(q), -x * np.sin(q) + y * np.cos(q); rr = x * x + y * y; z = np.sqrt(np.clip(1 - rr, 0, 1)); lat = np.arcsin(np.clip(v, -1, 1)); lon = np.arctan2(u, z) / TAU; f = Field(77, 90, 2); light = np.clip(-x * .72 - y * .42 + z * .62, 0, 1); m = edge(np.hypot(X - cx, Y - cy) - R, s)
     def frame(t):
@@ -41,7 +41,7 @@ def giant():
         o = np.clip(down(img, s), 0, 1); return f.draw(o, t, hide=down(np.maximum(m, mm), s)[..., 0])
     return frame
 
-@scene('saturn', 'Saturn', 'The ringed planet with its shadow falling across thousands of icy rings.', 40, 13)
+@scene('saturn', 'Saturn', 'The ringed planet with its shadow falling across thousands of icy rings.', 40, 9)
 def saturn():
     s = 5; X, Y = grid(s); R = 14.5; q = -.38; flat = .33; x, y = X - 32, Y - 32; u, v = x * np.cos(q) - y * np.sin(q), x * np.sin(q) + y * np.cos(q); f = Field(18, 130, 3); r = np.hypot(u, v / .92) / R; z = np.sqrt(np.clip(1 - r * r, 0, 1)); pm = edge(np.hypot(u, v / .92) - R, s); e = np.hypot(u, v / flat) / R; th = np.arctan2(v / flat, u); sun = np.array([-.75, -.3, .58]); lat = v / .92 / R * np.sqrt(1 - flat ** 2) - z * flat
     prof = np.interp(e, [1.22, 1.26, 1.5, 1.53, 1.92, 1.95, 2.02, 2.05, 2.2, 2.215, 2.235, 2.25, 2.3, 2.33], [0, .22, .34, .85, 1, .1, .08, .72, .66, .15, .15, .6, .5, 0]); grain = .72 + .5 * noise(e * 46, 0, 0, 5) * (.5 + noise(e * 17, 0, 0, 6))

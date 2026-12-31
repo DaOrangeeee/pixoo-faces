@@ -42,7 +42,7 @@ namespace PixooFaces
             Link.Found += delegate(string a) { NightCheck(true); if (Settings.LastFound != a) { Settings.LastFound = a; Settings.Save(); } };
             if (Settings.DefaultFace != "") currentId = Settings.DefaultFace;
             Store.Start(Settings.Folder);
-            Link.ScreenColor = Settings.ScreenColor;
+            Link.Color = Settings.Color;
             Link.Start(Settings.PixooAddress, Settings.LastFound);
             Sync();
             night = new Timer(delegate { NightCheck(false); }, null, 500, NightTickMs);
@@ -367,7 +367,7 @@ namespace PixooFaces
                 running = f;
                 if (f == null) return;                  // the last picture stays on; it comes back by itself
                 Log.Write("Face: " + f.Id);
-                Put(f.IsScript ? live[f.Id].Image : f.Picture, false);
+                Put(f.IsScript ? live[f.Id].Image ?? Recent(f.Id) : f.Picture, false);
             }
         }
 
@@ -387,8 +387,8 @@ namespace PixooFaces
                 lock (gate)
                 {
                     if (!mine() || i.SameAs(l.Image)) return;
-                    l.Image = i;
-                    if (ReferenceEquals(running, f)) Put(i, image != null);       // a face's first picture never waits
+                    bool first = l.Image == null; l.Image = i;
+                    if (ReferenceEquals(running, f)) Put(i, !first);       // a face's first picture never waits
                 }
                 try { i.SavePng(LastPicture(f.Id)); } catch (Exception e) { Log.Write("Preview not kept: " + e.Message); }
                 Raise();
@@ -410,6 +410,16 @@ namespace PixooFaces
         }
 
         public string LastPicture(string id) { return Path.Combine(OutputFolder(id), "last.png"); }
+
+        /// <summary>What the face showed a moment ago, so switching to it is quick while its script starts. Null when that is too old.</summary>
+        FaceImage Recent(string id)
+        {
+            try { var p = new FileInfo(LastPicture(id)); return p.Exists && DateTime.UtcNow - p.LastWriteTimeUtc < TimeSpan.FromMinutes(RecentMinutes) ? FaceImage.Load(p.FullName) : null; }
+            catch (IOException) { return null; }
+            catch (UnauthorizedAccessException) { return null; }
+            catch (InvalidDataException) { return null; }
+        }
+        public static double RecentMinutes = 10;
 
         /// <summary>For the grid: a script's most recent picture, else its preview.</summary>
         public FaceImage PreviewOf(Face f)

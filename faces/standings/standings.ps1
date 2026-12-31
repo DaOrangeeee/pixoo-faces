@@ -35,5 +35,5 @@ Start-Face {
         if ($Style -eq 'colors') { Fill-Down 0 $y 64 10 $e.Color (Mix-Color $e.Color (0, 0, 0) 0.35); if ($own) { Fill-Box 0 $y 64 1 $Yellow; Fill-Box 0 ($y + 9) 64 1 $Yellow }; Write-Clear ([string]$i) 2 ($y + 3) $Small $Yellow; $k = 62 - (Get-Width $r $Small); Write-Clear $r ($k + 1) ($y + 3) $Small $White; $x = if ($i -gt 9) { 11 } else { 8 }; $n = if ((Get-Width $e.Name $Small) -le $k - $x - 2) { $e.Name } else { $e.Abbr }; Write-Clear (Limit-Text $n $Small ($k - $x - 1)) $x ($y + 3) $Small $White; $y += 11 }
         else { if ($own) { Fill-Box 0 $y 64 7 (70, 58, 16) }; $n = [string]$i; Write-Right $n 7 ($y + 1) $Small $Gray; Fill-Box 10 $y 2 7 $e.Color; Write-Text (Limit-Text $e.Abbr $Small 22) 14 ($y + 1) $Small $(if ($own) { $Yellow } else { $White }); Write-Right $r 62 ($y + 1) $Small $(if ($own) { $Yellow } else { 190, 200, 225 }); $y += 8 }
     }
-    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 60 }; if ($pages -gt 1) { return 8 }; return 60
+    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 60 }; if ($pages -gt 1) { return 5 }; return 60
 } 'STANDINGS' $Bar "Can't get the table right now. Trying again by itself."

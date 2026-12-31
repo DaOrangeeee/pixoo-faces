@@ -31,5 +31,5 @@ Start-Face {
         Clear-Face $null; Fill-Down 0 0 64 64 (14, 30, 84) (6, 10, 34); foreach ($r in 26, 18, 9) { for ($k = 0; $k -lt 70; $k++) { $a = $k * [Math]::PI / 35; Set-Dot ([int](50 + [Math]::Cos($a) * $r)) ([int](22 + [Math]::Sin($a) * 26)) (70, 120, 220) 0.3 } }; foreach ($y in 9, 22, 35) { Fill-Shade 24 $y 40 1 (70, 120, 220) 0.25 }
         Fill-Box 0 0 64 9 $c; Fill-Box 0 9 64 1 (255, 255, 255); Write-Text (Limit-Text $script:Name $Small 46) 2 2 $Small $White; if (($script:At % 2) -eq 0) { Fill-Disc 58 4 2 (255, 255, 255) } else { Fill-Disc 58 4 2 (255, 170, 160) }; Write-News $n.Text 2 12 61 42 $White; Fill-Box 0 56 64 8 (240, 240, 245); Write-Text $age 2 58 $Small (30, 34, 60); $q = "$($script:At + 1)/$($script:List.Count)"; Write-Right $q 62 58 $Small $c
     }
-    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 60 }; return 10
+    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 60 }; return 7
 } 'HEADLINES' (190, 20, 30) "Can't open the news right now. Trying again by itself."

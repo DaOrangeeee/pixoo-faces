@@ -36,5 +36,5 @@ Start-Face {
     }
     $live = @($script:List | Where-Object { $_.Live })
     if ($Style -eq 'spotlight' -and $live.Count) { $pages = $live.Count; $script:Page = ($script:Page + 1) % $pages; Show-Spot $live[$script:Page] $false $script:Page $pages } else { $pages = [Math]::Ceiling($script:List.Count / 3); $script:Page = ($script:Page + 1) % $pages; Show-Streamers $script:List $script:Page }
-    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($pages -gt 1) { return 8 }; return 30
+    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($pages -gt 1) { return 5 }; return 30
 } 'WHO IS LIVE' $Purple "Can't ask Twitch right now. Trying again by itself."

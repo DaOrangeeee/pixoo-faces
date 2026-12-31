@@ -30,10 +30,10 @@ function Draw-Behind([int]$beat, [bool]$joy) {
     switch ($Look) {
         'newyear' {
             Fill-Down 0 0 64 64 (8, 6, 32) (46, 22, 84); $spots = @(9, 33), @(55, 30), @(12, 13), @(52, 12), @(32, 24), @(22, 38), @(44, 38)
-            $n = 0; foreach ($s in $spots) { $on = ($n + $beat) % 3; if ($on -lt 2 -and ($joy -or $n -lt 2)) { Draw-Burst $s[0] $s[1] $(if ($on) { 8 } else { 5 }) $Party[($n + $beat) % 6] $(if ($joy) { 1 } else { 0.55 }) }; $n++ }; Draw-Town
+            $n = 0; foreach ($s in $spots) { $p = ($beat / 12 + $n * 0.29) % 1; if ($joy -or $n -lt 3) { Draw-Burst $s[0] $s[1] (1.5 + 8.5 * [Math]::Sqrt($p)) $Party[$n % 6] ($(if ($joy) { 1.0 } else { 0.7 }) * [Math]::Min(1.0, 1.5 * (1 - $p))) }; $n++ }; Draw-Town
         }
         'birthday' {
-            Fill-Down 0 0 64 64 (58, 18, 74) (120, 34, 92); for ($n = 0; $n -lt 26; $n++) { Fill-Box (($n * 23 + 5) % 64) (($n * 17 + $beat * 5) % 46) 1 $(if ($n % 2) { 2 } else { 1 }) $Party[$n % 6] }
+            Fill-Down 0 0 64 64 (58, 18, 74) (120, 34, 92); for ($n = 0; $n -lt 26; $n++) { Fill-Box (($n * 23 + 5) % 64) (($n * 17 + [int]($beat * 46 / 12)) % 46) 1 $(if ($n % 2) { 2 } else { 1 }) $Party[$n % 6] }
             Fill-Box 0 61 64 3 (70, 20, 60); Fill-Round 14 52 36 10 (255, 236, 214); Fill-Box 14 56 36 2 (255, 120, 160); for ($x = 15; $x -lt 49; $x += 4) { Fill-Box $x 52 2 3 (255, 120, 160) }; Fill-Box 14 51 36 2 (255, 150, 186)
             foreach ($x in 20, 28, 36, 44) { Fill-Box $x 46 1 5 (120, 220, 255); Fill-Box $x (44 - ($x / 4 + $beat) % 2) 1 2 (255, 220, 90) }
         }
@@ -43,7 +43,7 @@ function Draw-Behind([int]$beat, [bool]$joy) {
             Draw-Art ('..w.......', 'w..ww.....', 'wwwwwwwwb.', '...ww.....', '..w.......') (46 - $beat % 3) 51 @{ w = $White; b = (90, 170, 255) }
         }
         'holiday' {
-            Fill-Down 0 0 64 64 (8, 18, 50) (30, 56, 104); for ($n = 0; $n -lt 30; $n++) { Set-Dot (($n * 29 + 3) % 64) (($n * 19 + $beat * 3) % 60) (255, 255, 255) 0.8 }; for ($x = 0; $x -lt 64; $x++) { $h = 58 + [int](1.6 * [Math]::Sin($x / 9 + 1)); Fill-Box $x $h 1 (64 - $h) (232, 240, 255) }
+            Fill-Down 0 0 64 64 (8, 18, 50) (30, 56, 104); for ($n = 0; $n -lt 30; $n++) { Set-Dot (($n * 29 + 3) % 64) (($n * 19 + $beat * 5) % 60) (255, 255, 255) 0.8 }; for ($x = 0; $x -lt 64; $x++) { $h = 58 + [int](1.6 * [Math]::Sin($x / 9 + 1)); Fill-Box $x $h 1 (64 - $h) (232, 240, 255) }
             foreach ($t in @(8, 1), @(56, 0)) { $cx = $t[0]; for ($j = 0; $j -lt 18; $j++) { $w = [int](($j % 6 + [Math]::Floor($j / 6) * 2 + 1) * 0.8); Fill-Box ($cx - $w) (41 + $j) (2 * $w + 1) 1 (28, (120 - $j * 2), 62) }; Fill-Box ($cx - 1) 59 3 3 (110, 70, 44); $k = 0; foreach ($p in @(-1, 46), @(2, 49), @(-3, 52), @(1, 54), @(4, 57), @(-4, 57)) { Fill-Box ($cx + $p[0]) $p[1] 1 1 $Party[($k++ + $beat) % 6] }; Fill-Box ($cx - 1) 40 3 1 (255, 220, 90); Fill-Box $cx 39 1 3 (255, 220, 90) }
         }
         default { Fill-Down 0 0 64 64 (14, 20, 54) (64, 30, 110); for ($n = 0; $n -lt 24; $n++) { Set-Dot (($n * 31 + 7) % 64) (($n * 13 + 2) % 64) (255, 255, 255) (0.25 + 0.5 * (($n + $beat) % 3) / 2) } }
@@ -51,28 +51,35 @@ function Draw-Behind([int]$beat, [bool]$joy) {
 }
 
 # ---------------- RUN ----------------
-$script:Beat = 0; $What = if ($Name) { $Name } else { switch ($Look) { 'newyear' { 'NEW YEAR' } 'birthday' { 'BIRTHDAY' } 'trip' { 'TRIP' } 'holiday' { 'CHRISTMAS' } default { 'COUNTDOWN' } } }
+$script:Loop = ''; $script:Beat = 0; $What = if ($Name) { $Name } else { switch ($Look) { 'newyear' { 'NEW YEAR' } 'birthday' { 'BIRTHDAY' } 'trip' { 'TRIP' } 'holiday' { 'CHRISTMAS' } default { 'COUNTDOWN' } } }
 function Write-Number([string]$n, $y, [int]$scale) { Write-Clear $n (Get-Middle $n $Big $scale) $y $Big $White $scale }
-if (-not $Typed -and $Look -in 'birthday', 'trip', 'plain') { Show-SetUp 'COUNTDOWN' (120, 60, 200) 'THE DATE'; Wait-ForHelp 'Type the date under Set up, like June 14 or 6/14/2027.' }
-Start-Face {
-    $day = Get-Day; if (-not $day) { throw "HELP|DATE NOT|UNDERSTOOD|The date '$Typed' was not understood. Try June 14, or 6/14/2027 7:00 PM." }
-    $now = Get-Now; $left = $day - $now; $script:Beat++; $past = $left.TotalSeconds -le 0; Draw-Behind $script:Beat ($past -and $left.TotalHours -gt -24)
+function Show-Moment($day, [datetime]$now, [int]$beat) {
+    # one picture. Returns the seconds until it changes
+    $left = $day - $now; $past = $left.TotalSeconds -le 0; Draw-Behind $beat ($past -and $left.TotalHours -gt -24)
     if ($past) {
-        if ($left.TotalHours -le -24) { Write-Best $What 8 $White; Write-Number ([string][int][Math]::Floor(-$left.TotalDays)) 20 2; Write-Best 'DAYS AGO' 37 $White; Save-Face $env:FACE_OUTPUT; return 60 }
+        if ($left.TotalHours -le -24) { Write-Best $What 8 $White; Write-Number ([string][int][Math]::Floor(-$left.TotalDays)) 20 2; Write-Best 'DAYS AGO' 37 $White; return 60 }
         if ($Look -eq 'newyear' -and -not $Name) { Write-Best 'HAPPY' 6 $Yellow; Write-Best 'NEW YEAR' 16 $White; Write-Number ([string]$day.Year) 28 2 }
         elseif ($Look -eq 'birthday') { Write-Best 'HAPPY' 6 $Yellow; Write-Best 'BIRTHDAY' 16 $White; if ($Name) { Write-Best $Name 28 $White } }
         elseif ($Look -eq 'holiday' -and -not $Name) { Write-Best 'MERRY' 10 $Yellow; Write-Best 'CHRISTMAS' 21 $White }
         else { Write-Best $What 10 $White; Write-Best 'IS HERE' 22 $Yellow }
-        Save-Face $env:FACE_OUTPUT; return 6
+        return 600
     }
     Write-Best $What 2 $White
     if ($left.TotalHours -ge 24) {
         $n = [string][int][Math]::Floor($left.TotalDays); $scale = if ($n.Length -le 3 -and $Look -notin 'birthday') { 3 } else { 2 }; if ((Get-Width $n $Big) * $scale -gt 60) { $scale = 2 }; Write-Number $n 12 $scale; $y = 12 + 7 * $scale + 2
-        $rest = "$(if ($n -eq '1') { 'DAY' } else { 'DAYS' }) $($left.Hours)H $($left.Minutes)M"; Write-Clear $rest (Get-Middle $rest $Small) $y $Small $Yellow; Save-Face $env:FACE_OUTPUT; return [Math]::Max(1, 60 - $now.Second)
+        $rest = "$(if ($n -eq '1') { 'DAY' } else { 'DAYS' }) $($left.Hours)H $($left.Minutes)M"; Write-Clear $rest (Get-Middle $rest $Small) $y $Small $Yellow; return [Math]::Max(1, 60 - $now.Second)
     }
-    if ($left.TotalHours -ge 1) { $t = '{0}:{1:00}' -f [Math]::Floor($left.TotalHours), $left.Minutes; Write-Number $t 14 2; $w = 'HOURS LEFT'; Write-Clear $w (Get-Middle $w $Small) 31 $Small $Yellow; Save-Face $env:FACE_OUTPUT; return [Math]::Max(1, 60 - $now.Second) }
+    if ($left.TotalHours -ge 1) { $t = '{0}:{1:00}' -f [Math]::Floor($left.TotalHours), $left.Minutes; Write-Number $t 14 2; $w = 'HOURS LEFT'; Write-Clear $w (Get-Middle $w $Small) 31 $Small $Yellow; return [Math]::Max(1, 60 - $now.Second) }
     $s = [int][Math]::Ceiling($left.TotalSeconds); if ($s -le 60) { $k = if ($Look -eq 'birthday') { 3 } else { 4 }; Write-Number ([string]$s) 12 $k; if ($k -eq 3) { Write-Clear 'SECONDS' (Get-Middle 'SECONDS' $Small) 36 $Small $Yellow } } else { Write-Number ('{0}:{1:00}' -f [Math]::Floor($s / 60), ($s % 60)) 14 2; Write-Clear 'MINUTES' (Get-Middle 'MINUTES' $Small) 31 $Small $Yellow }
     # every second only in the last minute; a Pixoo can freeze when that goes on for long
     $most = if ($s -gt 60) { [Math]::Min(15.0, $left.TotalSeconds - 60) } else { 1.0 }; $wait = $left.TotalSeconds % 15; if ($s -gt 60) { if ($wait -lt 0.3) { $wait += 15 } } else { $wait = 1 - (Get-Now).Millisecond / 1000 }
-    Save-Face $env:FACE_OUTPUT; return [Math]::Max(0.2, [Math]::Min($most, $wait) + 0.02)
+    return [Math]::Max(0.2, [Math]::Min($most, $wait) + 0.02)
+}
+if (-not $Typed -and $Look -in 'birthday', 'trip', 'plain') { Show-SetUp 'COUNTDOWN' (120, 60, 200) 'THE DATE'; Wait-ForHelp 'Type the date under Set up, like June 14 or 6/14/2027.' }
+Start-Face {
+    $day = Get-Day; if (-not $day) { throw "HELP|DATE NOT|UNDERSTOOD|The date '$Typed' was not understood. Try June 14, or 6/14/2027 7:00 PM." }
+    # twelve pictures that make a loop; the last hour is drawn one by one, because it changes too often
+    $now = Get-Now; $left = $day - $now; $moving = $left.TotalMinutes -ge 60 -or $left.TotalSeconds -le 0; if (-not $moving) { $script:Beat++; $script:Loop = ''; $wait = Show-Moment $day $now $script:Beat; Save-Face $env:FACE_OUTPUT; return $wait }
+    $state = [string]($left.TotalSeconds -le 0); if ($script:Loop -ne $state) { $script:Loop = $state; [void](Show-Moment $day $now 4); Save-Face $env:FACE_OUTPUT }      # something to see at once, while the loop is made
+    $all = @(); foreach ($k in 0..11) { $wait = Show-Moment $day $now $k; $all += , $script:Px.Clone() }; Save-Loop $all 130; return $wait
 } 'COUNTDOWN' (120, 60, 200) "Can't draw the countdown right now."

@@ -143,4 +143,4 @@ def rainy(n=24):
     return out
 if __name__ == '__main__':
     d = sys.argv[1]; os.makedirs(d, exist_ok=True)
-    for name, fn, cs in (('fireplace', fireplace, 9), ('aquarium', aquarium, 11), ('deep-space', space, 11), ('rainy-city', rainy, 9)): save(os.path.join(d, name + '.gif'), fn(), cs)
+    for name, fn, cs in (('fireplace', fireplace, 9), ('aquarium', aquarium, 8), ('deep-space', space, 8), ('rainy-city', rainy, 9)): save(os.path.join(d, name + '.gif'), fn(), cs)

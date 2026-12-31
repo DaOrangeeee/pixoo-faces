@@ -38,5 +38,5 @@ Start-Face {
     }
     $all = @($script:Now | ForEach-Object { @{ G = $_; Tag = 'FREE NOW'; Foot = "UNTIL $(Format-Until $_.To)"; C = (20, 150, 80) } }) + @($script:Soon | ForEach-Object { @{ G = $_; Tag = 'FREE SOON'; Foot = "FROM $(Format-Until $_.From)"; C = (50, 90, 200) } })
     if (-not $all.Count) { Show-Notice 'FREE GAMES' (50, 90, 200) ('NONE', 'RIGHT NOW'); if ($TestWeb) { return 1 }; return 600 }
-    $script:At = ($script:At + 1) % $all.Count; $x = $all[$script:At]; Show-Game $x.G $x.Tag $x.Foot $x.C; Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 60 }; if ($all.Count -gt 1) { return 12 }; return 300
+    $script:At = ($script:At + 1) % $all.Count; $x = $all[$script:At]; Show-Game $x.G $x.Tag $x.Foot $x.C; Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 60 }; if ($all.Count -gt 1) { return 7 }; return 300
 } 'FREE GAMES' (50, 90, 200) "Can't open the store's list right now. Trying again by itself."

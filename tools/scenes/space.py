@@ -10,7 +10,7 @@ LAND = [  # rough outlines of the continents, as longitude and latitude
     [(114, -22), (114, -34), (124, -33), (132, -32), (138, -35), (144, -38), (150, -37), (153, -28), (146, -19), (142, -11), (139, -17), (132, -12), (125, -14)],
     [(-52, 60), (-44, 60), (-22, 70), (-18, 77), (-30, 83), (-55, 82), (-70, 77), (-54, 70)], [(-5, 50), (1, 51), (-2, 57), (-6, 57)], [(131, 32), (140, 35), (142, 43), (144, 44), (139, 39), (133, 35)], [(44, -24), (47, -25), (50, -15), (47, -15)], [(96, 5), (105, -5), (114, -8), (106, -7), (100, 0)], [(109, 1), (117, 6), (118, 0), (114, -4)], [(131, -1), (141, -3), (150, -10), (141, -9)], [(119, 0), (125, 1), (121, -5)], [(120, 18), (125, 12), (125, 6), (121, 12)], [(173, -36), (178, -38), (170, -46), (167, -46)], [(-85, 22), (-75, 20), (-70, 18), (-78, 20)], [(-24, 65), (-14, 65), (-19, 63)],
     [(-180, -78), (-150, -76), (-100, -73), (-62, -65), (-58, -74), (-20, -73), (20, -70), (60, -67), (110, -66), (160, -70), (180, -78), (180, -90), (-180, -90)]]
-@scene('earth', 'Earth', 'Our planet turning in the sunlight, with clouds and city lights at night.', 40, 13)
+@scene('earth', 'Earth', 'Our planet turning in the sunlight, with clouds and city lights at night.', 40, 9)
 def earth():
     s = 4; X, Y = grid(s); m = Image.new('L', (1440, 720)); d = ImageDraw.Draw(m); [d.polygon([((a + 180) * 4, (90 - b) * 4) for a, b in p], fill=255) for p in LAND]; land = np.asarray(m) / 255
     cx, cy, R = 32, 32, 27.5; x, y = (X - cx) / R, (Y - cy) / R; rr = x * x + y * y; on = rr < 1; z = np.sqrt(np.clip(1 - rr, 0, 1)); q = .38; u = x * np.cos(q) + y * np.sin(q); v = -x * np.sin(q) + y * np.cos(q)
@@ -50,7 +50,7 @@ def rocket():
         return o
     return frame
 
-@scene('astronaut', 'Astronaut', 'An astronaut floating high above the Earth.', 40, 11)
+@scene('astronaut', 'Astronaut', 'An astronaut floating high above the Earth.', 40, 7)
 def astronaut():
     s = 4; X, Y = grid(s); stars = Stars(9, 75, 50, 4); R = 78; cx, cy = 20, 122; far = np.hypot(X - cx, Y - cy) - R; ang = np.arctan2(X - cx, cy - Y); up = -far
     def frame(t):
@@ -70,7 +70,7 @@ def astronaut():
         o = down(img, s); stars.draw(o, t, hide=np.clip(down(np.maximum(mask, g), s)[..., 0], 0, 1)); return o
     return frame
 
-@scene('mars-base', 'Mars base', 'Evening at a small base on Mars, with a rover on patrol.', 40, 12)
+@scene('mars-base', 'Mars base', 'Evening at a small base on Mars, with a rover on patrol.', 40, 8)
 def mars():
     s = 3; X, Y = grid(s); stars = Stars(31, 45, 30, 2)
     def hill(base, amp, f, seed): return base - amp * fbm(X[0] * f, 0, 0, 4, seed)[None, :]
@@ -112,7 +112,7 @@ def warp():
         return img
     return frame
 
-@scene('solar-system', 'Solar system', 'The planets on their way around the sun.', 40, 11)
+@scene('solar-system', 'Solar system', 'The planets on their way around the sun.', 40, 7)
 def solar():
     s = 4; X, Y = grid(s); stars = Stars(17, 60); q = -.2; flat = .52
     P = [(9.5, 4, .1, 1.4, 'c8b4a0', '5a4a48'), (13.5, 3, .55, 2, 'ffdc96', 'a0641e'), (17.5, 2, .3, 2.3, '6ab8ff', '103c90'), (21.5, 2, .82, 1.8, 'ff8a5a', '7a2414'), (26, 1, .15, 3.6, 'f0c896', '7c4a2c'), (31, 1, .63, 2.5, 'ffe4a8', '8c6a34')]

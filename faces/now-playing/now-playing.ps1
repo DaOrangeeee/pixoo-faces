@@ -38,16 +38,21 @@ function Write-Any([string]$text, $y, [int]$most, $c, $x = 2, $room = 60) {
     foreach ($l in (Split-Lines $t $Small $room $most)) { Write-Clear $l $x $y $Small $c; $y += 7 }; return $y
 }
 function Draw-Part([double]$f, $c, [bool]$on) { Fill-Shade 0 62 64 2 (0, 0, 0) 0.55; $w = [int][Math]::Round(64 * $f); if ($w) { Fill-Box 0 62 $w 2 $(if ($on) { $c } else { $Gray }) } }
+function Draw-Label([int]$turn) {
+    # the middle of the record, turned
+    if (-not $script:Cover) { $c = Get-Accent; Fill-Disc 24 22 9 $c; $a = $turn * [Math]::PI / 180; Fill-Disc (24 + [Math]::Cos($a) * 6) (22 + [Math]::Sin($a) * 6) 1.2 (Mix-Color $c (0, 0, 0) 0.6); Fill-Disc 24 22 1.2 (10, 10, 14); return }
+    $b = New-Object Drawing.Bitmap 21, 21; $g = [Drawing.Graphics]::FromImage($b); $g.TranslateTransform(10.5, 10.5); $g.RotateTransform($turn); $g.InterpolationMode = 'HighQualityBicubic'; $side = [Math]::Min($script:Cover.Width, $script:Cover.Height); $g.DrawImage($script:Cover, (New-Object Drawing.RectangleF -11, -11, 22, 22), (New-Object Drawing.RectangleF (($script:Cover.Width - $side) / 2), (($script:Cover.Height - $side) / 2), $side, $side), [Drawing.GraphicsUnit]::Pixel); $g.Dispose()
+    for ($j = 0; $j -lt 21; $j++) { for ($i = 0; $i -lt 21; $i++) { if (($i - 10) * ($i - 10) + ($j - 10) * ($j - 10) -le 92) { $q = $b.GetPixel($i, $j); Fill-Box (14 + $i) (12 + $j) 1 1 ($q.R, $q.G, $q.B) } } }; $b.Dispose(); Fill-Disc 24 22 1.2 (10, 10, 14)
+}
+function Draw-Bars([int]$k, $c, [bool]$on) { $n = 0; foreach ($h in 5, 9, 6, 11, 4, 8, 10, 6, 9, 5) { $q = if ($on) { [int](2 + 4.5 * (1 + [Math]::Sin($k * [Math]::PI / 6 * (1 + $n % 3) + $h)) ) } else { 2 }; Fill-Down (17 + $n * 4) (13 - $q) 3 $q (Mix-Color $c (255, 255, 255) 0.4) $c; $n++ } }
 function Show-Playing($p, [int]$beat) {
     $c = Get-Accent; $t = $p.Title; $a = $p.Artist -replace ' - Topic$', ''; Clear-Face $null; Fill-Down 0 0 64 64 (Mix-Color $c (0, 0, 0) 0.7) (Mix-Color $c (0, 0, 0) 0.92)
     if ($Style -eq 'record') {
-        Fill-Disc 24 22 20 (16, 16, 22); foreach ($r in 18, 15.5, 13) { for ($n = 0; $n -lt 90; $n++) { $q = $n * [Math]::PI / 45; $s = [Math]::Pow([Math]::Max(0.0, [Math]::Cos($q * 2 + 1 + $beat * 0.5)), 4); Set-Dot ([int](24 + [Math]::Cos($q) * $r)) ([int](22 + [Math]::Sin($q) * $r)) (120, 122, 140) (0.12 + 0.5 * $s) } }
-        $k = 10; if ($script:Cover) { $b = New-Object Drawing.Bitmap 21, 21; $g = [Drawing.Graphics]::FromImage($b); $g.TranslateTransform(10.5, 10.5); $g.RotateTransform($beat * 24); $g.InterpolationMode = 'HighQualityBicubic'; $side = [Math]::Min($script:Cover.Width, $script:Cover.Height); $g.DrawImage($script:Cover, (New-Object Drawing.RectangleF -11, -11, 22, 22), (New-Object Drawing.RectangleF (($script:Cover.Width - $side) / 2), (($script:Cover.Height - $side) / 2), $side, $side), [Drawing.GraphicsUnit]::Pixel); $g.Dispose()
-            for ($j = 0; $j -lt 21; $j++) { for ($i = 0; $i -lt 21; $i++) { if (($i - 10) * ($i - 10) + ($j - 10) * ($j - 10) -le 92) { $q = $b.GetPixel($i, $j); Set-Dot (14 + $i) (12 + $j) ($q.R, $q.G, $q.B) } } }; $b.Dispose() } else { Fill-Disc 24 22 9 $c }
-        Fill-Disc 24 22 1.2 (10, 10, 14); $x = if ($p.On) { 40 } else { 50 }; Draw-Line 56 5 56 20 1.6 (200, 204, 220); Draw-Line 56 20 $x $(if ($p.On) { 32 } else { 36 }) 1.6 (200, 204, 220); Fill-Disc 56 5 3 (120, 124, 144)
+        Fill-Disc 24 22 20 (16, 16, 22); foreach ($r in 18, 15.5, 13) { for ($n = 0; $n -lt 90; $n++) { $q = $n * [Math]::PI / 45; $s = [Math]::Pow([Math]::Max(0.0, [Math]::Cos($q * 2 + 1)), 4); Set-Dot ([int](24 + [Math]::Cos($q) * $r)) ([int](22 + [Math]::Sin($q) * $r)) (120, 122, 140) (0.12 + 0.5 * $s) } }
+        Draw-Label 0; $x = if ($p.On) { 40 } else { 50 }; Draw-Line 56 5 56 20 1.6 (200, 204, 220); Draw-Line 56 20 $x $(if ($p.On) { 32 } else { 36 }) 1.6 (200, 204, 220); Fill-Disc 56 5 3 (120, 124, 144)
         $y = Write-Any $t 45 1 $White; [void](Write-Any $a $y 1 $c)
     } elseif ($Style -eq 'words') {
-        Draw-Art $Note 3 4 @{ w = $c }; $n = 0; foreach ($h in 5, 9, 6, 11, 4, 8, 10, 6, 9, 5) { $q = if ($p.On) { 2 + ($h * 7 + $beat * 5 + $n * 3) % 10 } else { 2 }; Fill-Down (17 + $n * 4) (13 - $q) 3 $q (Mix-Color $c (255, 255, 255) 0.4) $c; $n++ }
+        Draw-Art $Note 3 4 @{ w = $c }; Draw-Bars 0 $c $p.On
         $plain = Get-Plain $t; $f = if ((Split-Lines $plain $Mid 60 4).Count -le 3) { $Mid } else { $Small }; if (Test-Drawable $plain) { $y = 18; foreach ($l in (Split-Lines $plain $f 60 $(if ($f -eq $Mid) { 3 } else { 4 }))) { Write-Text $l 2 $y $f $White; $y += $(if ($f -eq $Mid) { 9 } else { 7 }) } } else { $y = Write-Any $t 18 2 $White }
         [void](Write-Any $a ([Math]::Max($y + 1, 47)) 2 $c)
     } else {
@@ -57,9 +62,13 @@ function Show-Playing($p, [int]$beat) {
     }
     Draw-Part $p.Part $c $p.On
 }
-$script:Beat = 0
+$script:Shown = ''; $script:Song = ''
 Start-Face {
-    $p = $null; try { $p = Get-Playing } catch { $script:Manager = $null; throw }; $script:Beat++
-    if (-not $p) { Clear-Face $null; Fill-Down 0 0 64 64 (30, 16, 44) (10, 8, 20); Draw-Art $Note 20 8 @{ w = (255, 90, 140) } 3; Write-Middle 'NOTHING' 39 $Mid $White; Write-Middle 'IS PLAYING' 50 $Small $Gray; Save-Face $env:FACE_OUTPUT; return 3 }
-    Show-Playing $p $script:Beat; Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1.5 }; if ($p.On -and $Style -ne 'cover') { return 6 }; return 3
+    $p = $null; try { $p = Get-Playing } catch { $script:Manager = $null; throw }
+    if (-not $p) { $script:Shown = ''; Clear-Face $null; Fill-Down 0 0 64 64 (30, 16, 44) (10, 8, 20); Draw-Art $Note 20 8 @{ w = (255, 90, 140) } 3; Write-Middle 'NOTHING' 39 $Mid $White; Write-Middle 'IS PLAYING' 50 $Small $Gray; Save-Face $env:FACE_OUTPUT; return 3 }
+    # drawn again for a new song, when it stops or goes on, and now and then for the line at the bottom
+    $now = "$($p.Title)|$($p.Artist)|$($p.On)|$([bool]$script:Cover)|$([int][Math]::Floor($p.Part * 12))"; if ($now -eq $script:Shown) { return 1.5 }; Show-Playing $p 0
+    $song = $now -replace '\|\d+$', ''; $new = $song -ne $script:Song; $script:Song = $song; if (-not $p.On -or $Style -eq 'cover') { Save-Face $env:FACE_OUTPUT; $script:Shown = $now; return 1.5 }; if ($new) { Save-Face $env:FACE_OUTPUT }
+    $still = $script:Px.Clone(); $all = @(); $c = Get-Accent; foreach ($k in 0..11) { $script:Px = $still.Clone(); if ($Style -eq 'record') { Draw-Label ($k * 30); $x = 40; Draw-Line 56 20 $x 32 1.6 (200, 204, 220) } else { Fill-Box 17 2 40 11 (Mix-Color $c (0, 0, 0) 0.72); Draw-Bars $k $c $true }; $all += , $script:Px }
+    Save-Loop $all $(if ($Style -eq 'record') { 120 } else { 90 }); $script:Shown = $now; return 1.5
 } 'MUSIC' (190, 40, 110) "Windows doesn't say what is playing. Windows 10 or newer is needed." 5

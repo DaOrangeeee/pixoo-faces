@@ -50,11 +50,11 @@ namespace PixooFaces
 
         // A Pixoo can freeze when it gets a new picture every second for a long time. So there is a store of pictures that may
         // go out at once, which fills up again slowly. Quiet faces never notice; a very busy chat settles at one picture every few seconds.
-        public int MostAtOnce = 70, OneMoreEveryMs = 5000;
+        public int MostAtOnce = 120, OneMoreEveryMs = 4000;
         double store = double.MaxValue; DateTime storeAt = DateTime.UtcNow;      // used on the Pixoo thread only
         double Store() { var now = DateTime.UtcNow; store = Math.Min(MostAtOnce, store + Math.Max(0, (now - storeAt).TotalMilliseconds) / OneMoreEveryMs); storeAt = now; return store; }
 
-        int screenColor = 1;
+        ScreenColor tune = ScreenColor.Off;
 
         string lookupProblem;                       // stays until a lookup works; used on the Pixoo thread only
         LinkState state = LinkState.Looking;
@@ -143,15 +143,11 @@ namespace PixooFaces
             wake.Set();
         }
 
-        /// <summary>The number that looks white on this Pixoo. What it shows is sent again when this changes.</summary>
-        public int ScreenColor
+        /// <summary>How colors are corrected for this Pixoo. What it shows is sent again when this changes.</summary>
+        public ScreenColor Color
         {
-            get { lock (gate) return screenColor; }
-            set
-            {
-                lock (gate) { value = PixooFaces.ScreenColor.Clean(value); if (value == screenColor) return; screenColor = value; if (wanted != null) wantedVersion++; }
-                wake.Set();
-            }
+            get { lock (gate) return tune; }
+            set { lock (gate) { if (value.Same(tune)) return; tune = value; if (wanted != null) wantedVersion++; } wake.Set(); }
         }
 
         /// <summary>Check right now, for example after the PC wakes up.</summary>
@@ -344,11 +340,11 @@ namespace PixooFaces
         {
             while (!stop)
             {
-                FaceImage img; int version, config, color; bool may;
-                lock (gate) { img = wanted; version = wantedVersion; config = configVersion; color = img != null && img.AsIs ? 1 : screenColor; may = calm; }
+                FaceImage img; int version, config; ScreenColor color; bool may;
+                lock (gate) { img = wanted; version = wantedVersion; config = configVersion; color = img != null && img.AsIs ? ScreenColor.Off : tune; may = calm; }
                 if (img == null || sentVersion == version) return;
                 if (may && Store() < 1) { turnInMs = Math.Max(20, (int)((1 - store) * OneMoreEveryMs)); return; }
-                store = Math.Max(0, Store() - 1);
+                store = Math.Max(0, Store() - 1 - img.Frames.Length / 12.0);
                 if (!Send(url, img, color, delegate { lock (gate) return stop || wantedVersion != version || configVersion != config; }))
                 {
                     lock (gate) if (configVersion != config) return;
@@ -361,7 +357,7 @@ namespace PixooFaces
             }
         }
 
-        bool Send(string url, FaceImage img, int color, Func<bool> cancelled)
+        bool Send(string url, FaceImage img, ScreenColor color, Func<bool> cancelled)
         {
             Command(url, "{\"Command\":\"Draw/ResetHttpGifId\"}", SendTimeoutMs);
             for (int i = 0; i < img.Frames.Length; i++)
@@ -369,7 +365,7 @@ namespace PixooFaces
                 if (cancelled()) return false;
                 SendControls(url);          // a slider should not wait for a long GIF
                 Command(url, "{\"Command\":\"Draw/SendHttpGif\",\"PicNum\":" + img.Frames.Length + ",\"PicWidth\":64,\"PicOffset\":" + i +
-                    ",\"PicID\":1,\"PicSpeed\":" + img.SpeedMs + ",\"PicData\":\"" + Convert.ToBase64String(PixooFaces.ScreenColor.Correct(img.Frames[i], color)) + "\"}", SendTimeoutMs);
+                    ",\"PicID\":1,\"PicSpeed\":" + img.SpeedMs + ",\"PicData\":\"" + Convert.ToBase64String(color.Correct(img.Frames[i])) + "\"}", SendTimeoutMs);
             }
             return true;
         }
@@ -395,6 +391,7 @@ namespace PixooFaces
         {
             var q = (HttpWebRequest)WebRequest.Create(url);
             q.Method = "POST"; q.ContentType = "application/json"; q.Timeout = timeout; q.ReadWriteTimeout = timeout;
+            q.ServicePoint.UseNagleAlgorithm = false;       // else Windows holds every picture back for a moment, which doubles the time
             q.ServicePoint.Expect100Continue = false;       // small devices often stall on this
             q.AllowAutoRedirect = !local;
             if (local) q.Proxy = null;

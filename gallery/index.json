@@ -9,18 +9,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "aquarium.gif",
           "size": 67877,
-          "sha256": "43832446c9b6e08430e0e93070d793484f0d07f77dbbcf87325ffa58d927bf88"
+          "sha256": "4929275cc9efdd4243cdd960a8e020d9377ccc1ca50a80dc3a8be8b7799b7111"
         },
         {
           "path": "face.json",
           "size": 296,
-          "sha256": "3702884784ded669e0ad612c871aa303827d17d7f1ff2d05fe55c1b77187a5c5"
+          "sha256": "8acaf32b8b2be3c47941619dc28f7b6245025ae806ad574042538b9e77e4c9db"
         }
       ],
       "preview": "aquarium.gif"
@@ -33,18 +33,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "astronaut.gif",
           "size": 147429,
-          "sha256": "e04d567eb5ced0149366c000aceea56d2ee22b04f39d475d60a5e87abe457803"
+          "sha256": "dffe876e215043c0dbbc44af0fd2c998edb2e3686dda1280306a4434ed675102"
         },
         {
           "path": "face.json",
           "size": 308,
-          "sha256": "eeaa8eb7edcb45f04dbc0fbb9cf921b140f0ea6fad2b46344d2da64b85679555"
+          "sha256": "b5b9fe1d98126910ba1a0ee96bf48eb8b42374b56a5df9956eba8e5157cd6aee"
         }
       ],
       "preview": "astronaut.gif"
@@ -57,18 +57,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "aurora.gif",
           "size": 168246,
-          "sha256": "bfc410f49cd1466176192e483cf112d83b52e33361ec7d900beaa3f9e463a414"
+          "sha256": "d930732710551a7334116f428185dfb0d521931eaec25d8a99312092eabef069"
         },
         {
           "path": "face.json",
           "size": 337,
-          "sha256": "763a01c96379b7219f9f881b350c7651fa7162ef7a2e0692ac45844cf56d00e9"
+          "sha256": "fa345855997a1fd4cbd0dd22c0942d062854a625e5d27f6b6e29fed48f6348d0"
         }
       ],
       "preview": "aurora.gif"
@@ -81,7 +81,7 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [
         "Private calendar link"
       ],
@@ -93,13 +93,13 @@
         },
         {
           "path": "calendar.ps1",
-          "size": 43795,
-          "sha256": "0e0671760d9681819bd32b7d0e9bd8f4dfca1a237f03a14cd99916916f92a642"
+          "size": 47352,
+          "sha256": "883350d533a3935e962ac7fccae6f6555c10ad44e06b8ea9c01c8b50434ce38c"
         },
         {
           "path": "face.json",
           "size": 4025,
-          "sha256": "22044e5adac8ca63825770ec4d08c20ccd59dae19a518453be4f0dde1a98468a"
+          "sha256": "fc840323cdc62c85dd281230acd0ae4a9907194d8391a5dc7bc483cfae777702"
         },
         {
           "path": "preview.gif",
@@ -309,48 +309,48 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "countdown.ps1",
-          "size": 36200,
-          "sha256": "801e64ae268a04293827f0d200cb251f2d77e421afee634647af365bb9c7cfdc"
+          "size": 40464,
+          "sha256": "f6d7d21038f61cc68a2572f9d431f9a4f8d79d91ba83416c10d53b10e902b492"
         },
         {
           "path": "face.json",
           "size": 2978,
-          "sha256": "30e3c71d74331c35f06da18550c5e832c05a6fd91162a5392f2928f50f87dbd3"
+          "sha256": "d18903e6e11ceec3de4946ffd222fb730f8377ba55f280e93e98dafb7bce7621"
         },
         {
           "path": "preview.gif",
-          "size": 8729,
-          "sha256": "1b11906ac96a784e222508fdb074a92162b3982c9f1a19acf8e601df385105c5"
+          "size": 8243,
+          "sha256": "44c9039e0feeace3f6b3fbf127d6f844c6017d504248bf3b7ccbd23ebd934eee"
         },
         {
           "path": "styles/birthday.png",
-          "size": 1142,
-          "sha256": "3ed557da8466ee2b6561098d7ed0826fb9a0f6cc971b778eafbdf0034e6a83a4"
+          "size": 1263,
+          "sha256": "a8c4183d72ac09a375f2b4294e6bba3330acd91e6f75c2e593d5073a53b1dd2b"
         },
         {
           "path": "styles/holiday.png",
-          "size": 1333,
-          "sha256": "b0b97921e994f2e072a34150110cd322dbd12a5c887eeb5ac1cb87423848ecac"
+          "size": 1656,
+          "sha256": "b8c65c3a7e1a4d367da3464fb80305009b1ba47cfde361989c4d5f257a05e5eb"
         },
         {
           "path": "styles/newyear.png",
-          "size": 1195,
-          "sha256": "7880bee86b12f670123e98585ba72989f95bec4a63021a1b914fc2fffe84c1d3"
+          "size": 1432,
+          "sha256": "25546150876bacb5be26d513db6d0d66706eb90d1bb5b612972a5072315ffbb6"
         },
         {
           "path": "styles/plain.png",
-          "size": 1156,
-          "sha256": "5d5ccdfa5e708bdb1b37ffc97048c6dbbdd298e114635e8d23743532d682df45"
+          "size": 1348,
+          "sha256": "be1c671d56beadfe2ff55cb131543c32b78615461b1ac71ed86ae5562bf2a718"
         },
         {
           "path": "styles/trip.png",
-          "size": 1552,
-          "sha256": "01a3c12dd377332fe2e45dae434ded5d2a7486d75f58d72cecb205242ff11227"
+          "size": 1795,
+          "sha256": "2c829fbabffdcaaa10ba4822b32b1f0f97e3a8e67bc52b9c3468699b9011fa07"
         }
       ],
       "preview": "preview.gif"
@@ -363,18 +363,18 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "crypto-prices.ps1",
-          "size": 35529,
-          "sha256": "208ea4c4657d523868af7a9da794fcc5ffa327638b37d462278f482ae88fb4ef"
+          "size": 39086,
+          "sha256": "ac8ad5c2e4c772b4e3840293df99f6debb2c2de4b7ef1883305c5148eec51c16"
         },
         {
           "path": "face.json",
           "size": 19369,
-          "sha256": "375e11d454026ca0a606e273c1fe54b13d5626f19e34ca6e66181e0d6d6d94b8"
+          "sha256": "4f68634cb851544a8cbf3be01d088cdc98d881d2ce41552513d9a9f736adfdcc"
         },
         {
           "path": "preview.gif",
@@ -407,18 +407,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-25",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "deep-space.gif",
           "size": 52068,
-          "sha256": "7e6d70c9106fe07df0d8e8315a1b3a4e8c5322147dce5eb4ad92b6771cff80ac"
+          "sha256": "6c6a69f7a40f231736a7be0ee09e60d3cc47ab92dad39f260d236125239f7a59"
         },
         {
           "path": "face.json",
           "size": 313,
-          "sha256": "fa6d8273d1f9d11554f87296af2f8f24fd69612ed30d33521f1e4de33540739c"
+          "sha256": "4478bdd727b8931b7024c985ac23c1402855731d126b51753ca1da1ee4e275e9"
         }
       ],
       "preview": "deep-space.gif"
@@ -487,18 +487,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "earth.gif",
           "size": 129577,
-          "sha256": "77a1d885f779f253f70822eba930684650cbb990f4d3c547d99719aa8f8b6579"
+          "sha256": "78c3e8fbcc4b42cc57ecb2b3ca876329b7a4f058e86fa56b1679a3b464db2fed"
         },
         {
           "path": "face.json",
           "size": 330,
-          "sha256": "9fdc1a76de64bfc2f18629584272206ace5e3d5b157d7b5b83fb9b5ef406212f"
+          "sha256": "6cf6453b70d0954dd829cef02f14addec1f3c34c1f78da7af76f465df52e9496"
         }
       ],
       "preview": "earth.gif"
@@ -535,18 +535,18 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 1729,
-          "sha256": "1efb1c82c35c52abe6c8b36e1f8f014eac3013298875b95920c87f4f8f89aa3d"
+          "sha256": "2d5e7c611fcb40223434f75f86480d51def64d36b56835c30ecb97393e1f9387"
         },
         {
           "path": "free-games.ps1",
-          "size": 33616,
-          "sha256": "f8cd689b66d7eded191f07c171c060a481d354235061706b90414bb09369e278"
+          "size": 37172,
+          "sha256": "92d6709ed7fe85cbf811e91cb9b212de8aee2591dc27b6f81b219f76cb5a5abb"
         },
         {
           "path": "preview.gif",
@@ -574,7 +574,7 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
@@ -585,12 +585,12 @@
         {
           "path": "face.json",
           "size": 1678,
-          "sha256": "1c6755efa00ea896696e7b0e946c9c5b956af28dc7c7ad7d4f9f1265d1c080c3"
+          "sha256": "304686a296a8f994303a411c11037586907af3eceb223017e28a5a0698992bb0"
         },
         {
           "path": "game-day.ps1",
-          "size": 66266,
-          "sha256": "b98c9b44c12888cabeaf1a6b1bc9549896948d419d218a3068c8ca620cfdb653"
+          "size": 69823,
+          "sha256": "e9f49cb460461a0206fa8ae084c69877a42194359e75fac05857f9e0cc47e25d"
         },
         {
           "path": "preview.gif",
@@ -623,18 +623,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 322,
-          "sha256": "9bfc3f8ab0c75b92b747b078efb5100041cff80a3bfd45e81858cbf2769949c5"
+          "sha256": "386b1e3480928798b0346145a719ddbd02efeceb6c72178c8ec0c6f1c18265d7"
         },
         {
           "path": "gas-giant.gif",
           "size": 133556,
-          "sha256": "e47950318a6ba2a9d99f7a567bc619e5ce66f415bdf1a7c410db42e5ccac8603"
+          "sha256": "7ca74b1a4bb7cb6fa6b508bb41060179ce834747d72aa4ace6af6346e3979ea7"
         }
       ],
       "preview": "gas-giant.gif"
@@ -647,18 +647,18 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 4002,
-          "sha256": "1d7fab157ab7822d5823de10951b599f0a95eab8d03d0758ec4d8a4a253b2699"
+          "size": 4085,
+          "sha256": "e7b006a7295aed752879e3655f3e47c5d04d8644cf172ad2d5386620268e7505"
         },
         {
           "path": "headlines.ps1",
-          "size": 34245,
-          "sha256": "231281bcb180ef1df15d563743df6c5fc2c4a722a677f697c627c8808fa904db"
+          "size": 37801,
+          "sha256": "3e0ac7b8ec318924eef651978363648c98da5a0f971648af2cae4dc2a74cfc23"
         },
         {
           "path": "preview.gif",
@@ -691,18 +691,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 321,
-          "sha256": "ce3aba3523f1afee475d507cdae861d82e2db298823393a5b019e724da6d4e1d"
+          "sha256": "2ad431da7b07be42967c26e4a98e1c3ddd91491afeae5ba59313f1c2eef0a27a"
         },
         {
           "path": "mars-base.gif",
           "size": 110204,
-          "sha256": "9cd89993fbabbb8f1c6ccc46b865ffc1d288902d388c4303b45b02d5bd0d3b76"
+          "sha256": "c5962cbef12d3e809c9b696db2a8ea13fba268d3b7ba3a71613338fd7037da31"
         }
       ],
       "preview": "mars-base.gif"
@@ -715,18 +715,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 341,
-          "sha256": "a42f7861acfa0d1b1c4885715e9c1d30fd9adbb98deaf8ffe6053d3df50f0e6a"
+          "sha256": "bf5243811b835c620e0edc799fec5ce9cac02b59d4527d925d231e1e28d83c60"
         },
         {
           "path": "milky-way.gif",
           "size": 164348,
-          "sha256": "f1395b319949b980938eda88162adc96af6c3433300801eacf1c2dd7e21c93bd"
+          "sha256": "6aeb5a49bd82b047285bc385aa9dcf2df4dbc96901f4a0363459a18e96f81b81"
         }
       ],
       "preview": "milky-way.gif"
@@ -842,18 +842,18 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 2015,
-          "sha256": "e29f6aafc931ab9fe564c7f88d33a1505b7b369035899962427ae48c2ec922e9"
+          "sha256": "5afd0bb65d451cd234757729dcf3dfa5d935def686176eb13f4d0a603b88b536"
         },
         {
           "path": "moon-and-sun.ps1",
-          "size": 35956,
-          "sha256": "fc0056c513bf521d7587299c38339993e07e3eba59524fbf0994469efa05ac24"
+          "size": 39513,
+          "sha256": "5afdfadeaf7c7f9364e10726876b3a272a382e24771027174588da0095f67c03"
         },
         {
           "path": "preview.gif",
@@ -886,18 +886,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 336,
-          "sha256": "834db19e10d28ed971b5bc4976d694f4f84d4a7959f21620d31a386df3a9ffcc"
+          "sha256": "f7c026b016b013f7ba4ef0dc0bdfcaa0b00a94c05973f00e63d3b9cdcb92ba98"
         },
         {
           "path": "moonrise.gif",
           "size": 155126,
-          "sha256": "b50f68281c46e1a2a347a7d336daecf146c2ba8885ed752248676034f1dab2c2"
+          "sha256": "7fad6e24d0c22d5397dfe14b40e9ce55aff0bdf0c480d1052742613e930cf583"
         }
       ],
       "preview": "moonrise.gif"
@@ -1087,38 +1087,38 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 1682,
-          "sha256": "6a7114f042b88c70a9f7303516e9b634d711dc19dc0bc23c26f257dba2231cf4"
+          "sha256": "3dae62d711b140f22b63901fe1c4f614c62c837b798d87cbefe40d868ac29c5a"
         },
         {
           "path": "now-playing.ps1",
-          "size": 35655,
-          "sha256": "74181f5a8e1bd2c7fdb3fedfe7617789811aeb39ab4cc007018466f1ba3d3298"
+          "size": 40369,
+          "sha256": "4aaaf67b4451814e024a98372cbfacea31c0b0909333f087c95d9ef2c6998921"
         },
         {
           "path": "preview.gif",
-          "size": 6943,
-          "sha256": "9964a28aef035e4cbc0ac1f94206a9bbac75f04421f37f704b4899c2bb2d7a11"
+          "size": 5835,
+          "sha256": "db5013a7cf80022e1c1e40f8614df7fa909dbf64abcd4bbf2124261a1a0ba9b9"
         },
         {
           "path": "styles/cover.png",
-          "size": 2474,
-          "sha256": "66e3714429074b5a547b263c2aa3f5e4c645eba3983fc6d5ab4f72da381b245b"
+          "size": 1997,
+          "sha256": "da5f4c4d605303e3a60b47496e83118993b48159cbfbfa3a2240c571e3522ab9"
         },
         {
           "path": "styles/record.png",
-          "size": 2971,
-          "sha256": "9526ed924cf50e95dd0471e2d4bcbb270b8214704d21ca0442d6973aac34cb61"
+          "size": 2451,
+          "sha256": "32f28ffcb51be63d563de735c50ecd4b11e89cafb1dfaba4d851c38a9801fd36"
         },
         {
           "path": "styles/words.png",
-          "size": 1071,
-          "sha256": "a8811efe92431830911486e5258b992c01d01560e1b1f4826c787a56b9e970f3"
+          "size": 1032,
+          "sha256": "c29d9001dbd2ac5d2d12e1d8ab5de4359b58a074c6653dc23ff020d9f23ab4fe"
         }
       ],
       "preview": "preview.gif"
@@ -1131,18 +1131,18 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 1626,
-          "sha256": "ff6d236b1ae54ec706be25d43c33472995e7862c6b25798a4001ebc13c5abe69"
+          "sha256": "708e9a45f76c9e4fedfebcfe300c54c3e3f329f1609555a66cdaef5b9ef1f3ce"
         },
         {
           "path": "pc-monitor.ps1",
-          "size": 34289,
-          "sha256": "bc5306c997d0da184f79bc054011c31fb3baa369edce31b9c7be1c8f83f116bd"
+          "size": 37846,
+          "sha256": "b254f2b105eaf20797e56b628bb06125af0de52926cd1cbb6df8187e0ce5db90"
         },
         {
           "path": "preview.gif",
@@ -1199,13 +1199,13 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 12544,
-          "sha256": "e4628633cf98e83d1b7fd96f1455c0e18a05f997e94e2b288eaded984eb039f5"
+          "sha256": "d500a441c3f966faf5d371c5676f350d58dc186f5a012bcef7b7a0b521ef6f56"
         },
         {
           "path": "preview.gif",
@@ -1214,8 +1214,8 @@
         },
         {
           "path": "reminders.ps1",
-          "size": 35882,
-          "sha256": "842b0ce8aaa9567ce2a428eb643e74615da4883922662d97c69d9844a4537d66"
+          "size": 39439,
+          "sha256": "ac130b123962a09bad424cb07368338f7aff9613996410a277bf37140babb536"
         },
         {
           "path": "styles/card.png",
@@ -1267,13 +1267,13 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 2040,
-          "sha256": "480b0c1292365e27b926c8a6ef07b527e4deba4c97ac5a7ddca896eb1ba54961"
+          "sha256": "6be8a9d81396bb6621b492cc09bbfa2c1dd8b4712a106574b14e6c3c823f5df0"
         },
         {
           "path": "preview.gif",
@@ -1282,8 +1282,8 @@
         },
         {
           "path": "rocket-launch.ps1",
-          "size": 34824,
-          "sha256": "224d4de3d6e5da8220edc6e15a2f548f59496aa089e72b6a82dcadab274aded6"
+          "size": 38381,
+          "sha256": "9604af63e32952395d65653cd7196bc02e4f0e85b7b720705904f4192ddae50d"
         },
         {
           "path": "styles/clock.png",
@@ -1311,18 +1311,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 331,
-          "sha256": "43306a81cee6400947a15e418b0b452f612c886a572cd0fd9be37b3027d10ab0"
+          "sha256": "5745ff7d4a90634141539dacdeef94d9da30781cd7634fca29942f53dd51abd3"
         },
         {
           "path": "saturn.gif",
           "size": 122965,
-          "sha256": "7002b67e9999065b80207a8b4a5e4d728fa45fa194d2de5f7c1dcff0fc572b8a"
+          "sha256": "443936f84c0c5050d3bbd856fb72e8946189ed64f2b38eb5925f1ba32e5ebc18"
         }
       ],
       "preview": "saturn.gif"
@@ -1335,18 +1335,18 @@
       "author": "Pixoo Faces",
       "kind": "animation",
       "added": "2026-12-26",
-      "revision": 2,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 311,
-          "sha256": "8e70153aaeb6e37e3f2798fe1bbe2251922cdc768e26cd6cf156bc1ac95a2d7e"
+          "sha256": "986e50c331350ec8b9860adbf06243b234eb806abc9f30d334ffb3ddac430ed6"
         },
         {
           "path": "solar-system.gif",
           "size": 159913,
-          "sha256": "9937390cd8a162d717711bacf4fb4b7f6ae46fb946f315a32df9ce9327926675"
+          "sha256": "ac6c8a5b36043decbdcc6b88a57b36e2b84833b88f19a59ef4784a954ee6f790"
         }
       ],
       "preview": "solar-system.gif"
@@ -1359,13 +1359,13 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 2043,
-          "sha256": "0b45af220fe0ee0db55fc2d4d94415825dd0d9032d8e2b4b41c962f291bbc971"
+          "size": 2090,
+          "sha256": "1115142d7335d5a6ccd3b9909637ec09b98f4b567d587d618f4084f7c54d92ec"
         },
         {
           "path": "preview.gif",
@@ -1374,8 +1374,8 @@
         },
         {
           "path": "space-station.ps1",
-          "size": 44034,
-          "sha256": "4416193127ed8ecd7f58d182e9d914276c9b244c7f0693df62e84c76add11d13"
+          "size": 47591,
+          "sha256": "b6358d3e19ed325aa4030cc18d530c7ec635d4702986992be304cc0019950574"
         },
         {
           "path": "styles/globe.png",
@@ -1398,7 +1398,7 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
@@ -1409,7 +1409,7 @@
         {
           "path": "face.json",
           "size": 27661,
-          "sha256": "cf45394bc3af323c3ca1cc618605686847228715746cebe015016f3abb9963af"
+          "sha256": "06483094eb85397b8c03b9e173c4510efd195eae00e8a1a89824f9acebacbd12"
         },
         {
           "path": "preview.gif",
@@ -1418,8 +1418,8 @@
         },
         {
           "path": "standings.ps1",
-          "size": 34297,
-          "sha256": "75cd410d366900bea35116738bc4ed1a2f4921a15a1ec8c2b2559aeb3b5d1a82"
+          "size": 37854,
+          "sha256": "815853a4d0e3d3faa7db2a779be07aa4051b86504ae09aa9d5a74ba5b3a0af97"
         },
         {
           "path": "styles/colors.png",
@@ -1447,7 +1447,7 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [
         "Finnhub API key"
       ],
@@ -1460,7 +1460,7 @@
         {
           "path": "face.json",
           "size": 2284,
-          "sha256": "17031c1e55582488b0b88b8a3f64e819890590c22c7aa3e2047ffb5616d3d0ab"
+          "sha256": "2f1bad14c2c2d5adaeaed52d3088d230498064ac462850c4aa0bf7309d0a6749"
         },
         {
           "path": "preview.gif",
@@ -1469,8 +1469,8 @@
         },
         {
           "path": "stock-prices.ps1",
-          "size": 35936,
-          "sha256": "250c07cb1b2880288d7d9525a81f67ffcb9f033409b332d6261db673bf0c996b"
+          "size": 39493,
+          "sha256": "395f1ee09c9bce64d698f94907dcd8cd2de889db512f4501c6179aad4d21d93e"
         },
         {
           "path": "styles/big.png",
@@ -1498,7 +1498,7 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [
         "Google API key"
       ],
@@ -1511,7 +1511,7 @@
         {
           "path": "face.json",
           "size": 2698,
-          "sha256": "4382f9cea9e1dd4ed96c3ee412db0536774867d9c4ae4d94ee6844730e2e77a7"
+          "sha256": "be35860b2f1e42c873f06f4ecb75d646b471baafa7558521c15efaf42ba7571c"
         },
         {
           "path": "preview.gif",
@@ -1535,8 +1535,8 @@
         },
         {
           "path": "subscribers.ps1",
-          "size": 34734,
-          "sha256": "c74b335237e1d0dc73b456da5b47a9f0a4d691e956ec425a9bda478eecf707af"
+          "size": 38291,
+          "sha256": "233b3b43d45cbece42ca40a134029efc0937ec8ccc3d2f2ab6a75b93467d0b03"
         }
       ],
       "preview": "preview.gif"
@@ -1671,13 +1671,13 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 1994,
-          "sha256": "99e65d4cdc900b507671b641005d1915d272830166aaab35a02e16d47ea815fc"
+          "sha256": "b3427059b2dff33b20913cce686f74614f19e0e82c634f31451ee3b4ff6ddfa8"
         },
         {
           "path": "preview.gif",
@@ -1686,8 +1686,8 @@
         },
         {
           "path": "weather-alerts.ps1",
-          "size": 33815,
-          "sha256": "037735576d4f9448ac2291cfc876f4f08071d301bf7b0449ea384a5f2f02552b"
+          "size": 37372,
+          "sha256": "2768bdae1b40bca7c558f26517740a03dec290eb57178450487ebd2cc30d3fa8"
         }
       ],
       "preview": "preview.gif"
@@ -1700,13 +1700,13 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 2119,
-          "sha256": "96f059636641e7619f83a55ad70c8c6f4166c3dd2a8536628270f111408ef283"
+          "sha256": "9eba3232772dce46e4fa81e3a50493c7bac838ba7bf16a12e27eee64f75b5bde"
         },
         {
           "path": "preview.gif",
@@ -1725,8 +1725,8 @@
         },
         {
           "path": "whos-live.ps1",
-          "size": 33297,
-          "sha256": "742f0fbc37448fa85689b17bb85f9ddd0a4526db04e65968f157dc6d077a0e42"
+          "size": 36854,
+          "sha256": "f906de73dc0417273d4a7b78fb00c483755c8ff8f7188c611ba1f2c9c9958ccb"
         }
       ],
       "preview": "preview.gif"
@@ -1798,13 +1798,13 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-30",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
           "size": 2667,
-          "sha256": "74ecc65bbb046acad595c1bdb4ec2b204bb0c9783c67db715b8bea0632eba79c"
+          "sha256": "20f9a023f7fbb452556177f2bf78f058c3d843f283111fc6964036467e7e3b10"
         },
         {
           "path": "preview.gif",
@@ -1828,8 +1828,8 @@
         },
         {
           "path": "world-clock.ps1",
-          "size": 34121,
-          "sha256": "f92267bc628cc71f7cfc674d644afdee34b386182bdb94051d5ca22b55613e98"
+          "size": 37678,
+          "sha256": "6d963f7ec10fc1ceb371ae91354dc8e2a90c67f105dc231561380b3870cd4c84"
         }
       ],
       "preview": "preview.gif"

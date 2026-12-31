@@ -249,10 +249,8 @@
           <TextBlock Text="Opens quietly as an icon by the clock and shows your default face." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="52,4,0,0"/>
         </StackPanel></Border>
         <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
-          <DockPanel><Button x:Name="ColorTest" DockPanel.Dock="Right" Content="Show the test" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Show the color test on the Pixoo"/>
-            <StackPanel><TextBlock Text="Screen color" FontWeight="SemiBold"/><TextBlock Text="Does white look blue on your Pixoo? Show the test on it, then pick the number that looks white there." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel></DockPanel>
-          <StackPanel x:Name="ColorNumbers" Orientation="Horizontal" Margin="0,12,0,0"/>
-          <TextBlock x:Name="ColorNote" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+          <DockPanel><Button x:Name="Calibrate" DockPanel.Dock="Right" Content="Calibrate" Margin="12,0,0,0" VerticalAlignment="Center" AutomationProperties.Name="Calibrate the colors"/>
+            <StackPanel><TextBlock Text="Color calibration" FontWeight="SemiBold"/><TextBlock Text="Does white look blue on your Pixoo? Fix it in about a minute, for every face." Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/><TextBlock x:Name="ColorNote" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/></StackPanel></DockPanel>
         </StackPanel></Border>
         <Border Background="{StaticResource Surface}" CornerRadius="12" Padding="20,16,20,18" Margin="0,12,0,0"><StackPanel>
           <CheckBox x:Name="Night" Style="{StaticResource Switch}" Content="Turn the Pixoo screen off at night"/>

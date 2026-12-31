@@ -35,5 +35,5 @@ Start-Face {
         foreach ($a in $script:List) { $k = "$($a.Name)|$($a.Until)"; if (-not $script:Told[$k]) { $script:Told[$k] = $true; if ($PopUp -eq 'all' -or ($PopUp -eq 'warnings' -and $a.Level -eq 3)) { Show-Warning $a 0 1; Send-Alert } } }
     }
     $n = $script:List.Count; if (-not $n) { Show-Clear ([string]$script:Place.name) } else { $script:Page = ($script:Page + 1) % $n; Show-Warning $script:List[$script:Page] $script:Page $n }
-    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($n -gt 1) { return 8 }; return 60
+    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($n -gt 1) { return 6 }; return 60
 } 'WARNINGS' (200, 50, 50) "Can't reach the National Weather Service right now. Trying again by itself."

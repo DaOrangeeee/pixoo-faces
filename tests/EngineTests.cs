@@ -52,7 +52,7 @@ static class EngineTests {
         r.C.ShowNow("tick"); Until("first picture", () => r.Shows(Color.Blue)); Until("second picture", () => r.Shows(Color.Lime));
         var ids = File.ReadAllText(pids).Trim().Split(' ').Select(int.Parse).ToArray(); Check("both running", ids.All(Alive)); Check("no window", Process.GetProcessById(ids[0]).MainWindowHandle == IntPtr.Zero);
         r.C.ShowNow("red.png"); Check("script and child ended", !ids.Any(Alive)); Until("red", () => r.Shows(Color.Red)); Thread.Sleep(700); Check("old script cannot draw", r.Shows(Color.Red));
-        File.Delete(pids); r.C.ShowNow("tick"); Until("again", () => r.Shows(Color.Lime)); ids = File.ReadAllText(pids).Trim().Split(' ').Select(int.Parse).ToArray();
+        File.Delete(pids); r.C.ShowNow("tick"); Until("again", () => r.Shows(Color.Lime) && File.Exists(pids) && File.ReadAllText(pids).Trim().Contains(" ")); ids = File.ReadAllText(pids).Trim().Split(' ').Select(int.Parse).ToArray();
         r.C.Dispose(); Check("quit ends them", !ids.Any(Alive));
     } }
     static void Crashes() { using (var r = new Rig()) {
@@ -100,7 +100,13 @@ static class EngineTests {
         // and here it never lets go
         using (new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read)) { Check("says it is not saved", !r.C.SetUp("s", null, T("Lime"))); Until("used all the same", () => r.Shows(Color.Lime)); }
         Check("old file is whole", kept() == "Blue"); Check("saved next time", r.C.SetUp("s", null, T("Lime")) && kept() == "Lime"); Check("nothing left behind", Directory.GetFiles(r.Data, "*.new").Length == 0);
-        string s = Path.Combine(r.Data, "settings.json"); r.S.ScreenColor = 3; r.S.Save(); held = new FileStream(s, FileMode.Open, FileAccess.Read, FileShare.Read); let = new Thread(() => { Thread.Sleep(500); held.Close(); }); let.Start(); r.S.ScreenColor = 4; Check("settings wait too", r.S.Save()); let.Join(); Check("settings kept", Settings.Load(r.Data, r.Dir).ScreenColor == 4);
+        string s = Path.Combine(r.Data, "settings.json"); r.S.ColorDark = 3; r.S.Save(); held = new FileStream(s, FileMode.Open, FileAccess.Read, FileShare.Read); let = new Thread(() => { Thread.Sleep(500); held.Close(); }); let.Start(); r.S.ColorDark = 4; Check("settings wait too", r.S.Save()); let.Join(); Check("settings kept", Settings.Load(r.Data, r.Dir).ColorDark == 4);
+    } }
+    static void Quick2() { using (var r = new Rig()) {
+        // a slow script: its last picture is there at once when the owner comes back to it, unless that is old
+        r.Script("slow", "{\"script\":\"run.ps1\"}", Paint + "if(Test-Path '" + Path.Combine(r.Dir, "wait") + "'){Start-Sleep 5}\nPaint Blue\nwhile($true){Start-Sleep 1}"); Png(r.F("red.png"), Color.Red); r.Go(); r.Ready("slow"); r.Ready("red.png"); r.C.ShowNow("slow"); Until("blue", () => r.Shows(Color.Blue)); Until("kept", () => File.Exists(r.C.LastPicture("slow"))); File.WriteAllText(Path.Combine(r.Dir, "wait"), "");
+        r.C.ShowNow("red.png"); Until("red", () => r.Shows(Color.Red)); var t = Stopwatch.StartNew(); r.C.ShowNow("slow"); Until("blue again", () => r.Shows(Color.Blue)); Check("at once, not " + t.ElapsedMilliseconds, t.ElapsedMilliseconds < 2500);
+        r.C.ShowNow("red.png"); Until("red again", () => r.Shows(Color.Red)); File.SetLastWriteTimeUtc(r.C.LastPicture("slow"), DateTime.UtcNow.AddHours(-1)); r.C.ShowNow("slow"); Thread.Sleep(1500); Check("an old picture is not shown", r.Shows(Color.Red)); Until("then the new one", () => r.Shows(Color.Blue));
     } }
     static void Busy() { using (var r = new Rig()) {
         // a script that draws all the time, like a very busy chat: 300 pictures in about 15 seconds
@@ -108,17 +114,19 @@ static class EngineTests {
         r.Script("busy", "{\"script\":\"run.ps1\"}", paint); Png(r.F("red.png"), Color.Red); r.C = new Controller(r.Data, r.S); Rig.Quick(r.C.Link); r.C.Link.MostAtOnce = 5; r.C.Link.OneMoreEveryMs = 1000; r.C.Start(); r.Ready("busy"); r.Ready("red.png");
         r.C.ShowNow("busy"); Until("first picture", () => r.P.Pictures > 0); Until("the store is used up", () => r.P.Pictures >= 5); int a = r.P.Pictures; var t = Stopwatch.StartNew(); Thread.Sleep(6000); double each = t.Elapsed.TotalSeconds / Math.Max(1, r.P.Pictures - a); Check("about one a second, not " + each.ToString("0.00"), each > 0.8 && each < 1.7);
         Check("the newest one", r.P.Showing != null && r.P.Showing[0][2] == 9); int slow = r.P.Pictures; t.Restart(); r.C.ShowNow("red.png"); Until("what the owner picks does not wait", () => r.Shows(Color.Red)); Check("at once: " + t.ElapsedMilliseconds, t.ElapsedMilliseconds < 700);
-        Thread.Sleep(3500); int b = r.P.Pictures; r.C.ShowNow("busy"); Until("it filled up again", () => r.P.Pictures >= b + 3); r.C.TryOut(ScreenColor.TestPicture()); Until("the maker and tests go first", () => r.P.Showing != null && r.P.Showing[0][65 * 3] == 255 && r.P.Showing[0][0] == 0); r.C.TryOut(null);
+        Thread.Sleep(3500); int b = r.P.Pictures; r.C.ShowNow("busy"); Until("it filled up again", () => r.P.Pictures >= b + 3); r.C.TryOut(ScreenColor.CheckPicture()); Until("the maker and tests go first", () => r.P.Showing != null && r.P.Showing[0][2] == 255); r.C.TryOut(null);
         r.P.GoOffline(); Until("off", () => r.C.Link.State == LinkState.Missing); r.P.GoOnline(); Until("on again", () => r.P.Showing != null);
     } }
     static void ScreenColors() { using (var r = new Rig()) {
-        Png(r.F("white.png"), Color.White); r.Script("s", "{\"script\":\"run.ps1\"}", Paint + "Paint White\nwhile($true){Start-Sleep 1}"); r.Go(); Check("off at first", r.S.ScreenColor == 1); r.Ready("white.png"); r.Ready("s"); r.C.ShowNow("white.png"); Until("plain white", () => r.Shows(Color.White));
-        var four = Color.FromArgb(255, 210, 150); r.C.Link.ScreenColor = 4; Until("corrected at once", () => r.Shows(four)); Check("the app's own picture stays white", r.C.Image.Frames[0][2] == 255);
-        r.C.TryOut(ScreenColor.TestPicture()); Until("the test is sent as it is", () => { var s = r.P.Showing; int i = 65 * 3, k = (33 * 64 + 1) * 3; return s != null && s[0][0] == 0 && s[0][i + 2] == 255 && s[0][k] == 255 && s[0][k + 1] == 210 && s[0][k + 2] == 150; });
+        Png(r.F("white.png"), Color.White); r.Script("s", "{\"script\":\"run.ps1\"}", Paint + "Paint White\nwhile($true){Start-Sleep 1}"); r.Go(); Check("off at first", r.S.Color.IsOff); r.Ready("white.png"); r.Ready("s"); r.C.ShowNow("white.png"); Until("plain white", () => r.Shows(Color.White));
+        var four = Color.FromArgb(255, 209, 150); r.C.Link.Color = ScreenColor.FromNumber(4); Until("corrected at once", () => r.Shows(four)); Check("the app's own picture stays white", r.C.Image.Frames[0][2] == 255);
+        var nine = Enumerable.Range(0, 9).Select(n => ScreenColor.From(n - 1, 0)).ToArray(); Check("the second box is plain white", nine[1].IsOff && nine[0].Red < 95 && nine[0].Blue == 100 && nine[8].Blue < 45 && nine[8].Red == 100); Check("tint", ScreenColor.From(3, -5).Green < ScreenColor.From(3, 0).Green && ScreenColor.From(0, 8).Green == 100 && ScreenColor.From(0, 8).Red < 100);
+        r.C.TryOut(ScreenColor.Boxes(nine)); Until("the boxes are sent as they are", () => { var s = r.P.Showing; int i = (1 * 64 + 22) * 3, k = (43 * 64 + 43) * 3; return s != null && s[0][0] == 0 && s[0][i] == 255 && s[0][i + 2] == 255 && s[0][k] == 255 && s[0][k + 2] < 115; });
         r.C.TryOut(null); Until("the face is back, corrected", () => r.Shows(four)); r.C.ShowNow("s"); Thread.Sleep(300); Until("live faces too", () => r.C.ScriptProcessId > 0 && r.C.Image != null && r.Shows(four));
-        r.C.Link.ScreenColor = 1; Until("off again", () => r.Shows(Color.White)); r.S.ScreenColor = 5; r.S.Save(); Check("remembered", Settings.Load(r.Data, r.Dir).ScreenColor == 5);
-        File.WriteAllText(r.Data + "\\settings.json", "{\"ScreenColor\":99}"); Check("nonsense is ignored", Settings.Load(r.Data, r.Dir).ScreenColor == 1); File.WriteAllText(r.Data + "\\settings.json", "{}"); Check("old settings", Settings.Load(r.Data, r.Dir).ScreenColor == 1);
-        var c = ScreenColor.Correct(new byte[] { 1, 1, 1, 0, 0, 0 }, 6); Check("dark dots stay on, black stays black", c[2] == 1 && c[5] == 0);
+        r.C.Link.Color = ScreenColor.Off; Until("off again", () => r.Shows(Color.White)); r.S.Color = new ScreenColor(100, 84, 61, 12); r.S.Save(); var again = Settings.Load(r.Data, r.Dir).Color; Check("remembered", again.Same(new ScreenColor(100, 84, 61, 12)));
+        Func<string, ScreenColor> From = json => { File.WriteAllText(r.Data + "\\settings.json", json); return Settings.Load(r.Data, r.Dir).Color; };
+        Check("the number from 1.5 still counts", From("{\"ScreenColor\":4}").Same(ScreenColor.FromNumber(4)) && ScreenColor.FromNumber(4).Blue == 59); Check("nonsense is ignored", From("{\"ScreenColor\":99}").IsOff && From("{}").IsOff && From("{\"ColorRed\":900,\"ColorGreen\":-4,\"ColorBlue\":50}").IsOff); Check("turned off stays off", From("{\"ScreenColor\":4,\"ColorRed\":100,\"ColorGreen\":100,\"ColorBlue\":100}").IsOff);
+        var c = new ScreenColor(100, 60, 30, -60).Correct(new byte[] { 1, 1, 1, 0, 0, 0, 255, 255, 255 }); Check("dark dots stay on, black stays black", c[2] == 1 && c[5] == 0 && c[6] == 255 && c[8] == 76); Check("dark parts get lighter", new ScreenColor(100, 100, 100, 40).Correct(new byte[] { 40, 40, 40 })[0] > 60);
     } }
     static void FolderSwitchAndLetGo() { using (var r = new Rig()) {
         Png(r.F("red.png"), Color.Red); r.Script("s", "{\"script\":\"run.ps1\"}", Paint + "Paint Blue\nwhile($true){Start-Sleep 1}"); r.Go(); r.Ready("s"); r.C.ShowNow("s"); Until("script", () => r.Shows(Color.Blue)); int pid = r.C.ScriptProcessId; Check("runs", Alive(pid));
@@ -189,7 +197,7 @@ static class EngineTests {
     }
     static int Main(string[] a) {
         ScriptRunner.UnitMs = 200; FaceStore.RescanMs = 1000; Controller.NightTickMs = 200;
-        var all = new Dictionary<string, Action> { { "folder changes", FolderChanges }, { "broken faces", BrokenFaces }, { "switching faces and quitting", Switching }, { "crash and restart", Crashes }, { "every and default", Every }, { "Pixoo offline and back", OffAndOn }, { "screen color", ScreenColors }, { "busy faces", Busy }, { "blocked files", Blocked }, { "GIFs", Gifs }, { "finding the Pixoo", Finding }, { "picture sizes", Pictures }, { "folder switch and removing", FolderSwitchAndLetGo }, { "screen off at night", Night }, { "background and alerts", Background }, { "private keys", PrivateKeys }, { "face settings", FaceSettings }, { "clean start", CleanStart } };
+        var all = new Dictionary<string, Action> { { "folder changes", FolderChanges }, { "broken faces", BrokenFaces }, { "switching faces and quitting", Switching }, { "crash and restart", Crashes }, { "every and default", Every }, { "Pixoo offline and back", OffAndOn }, { "screen color", ScreenColors }, { "busy faces", Busy }, { "quick switching", Quick2 }, { "blocked files", Blocked }, { "GIFs", Gifs }, { "finding the Pixoo", Finding }, { "picture sizes", Pictures }, { "folder switch and removing", FolderSwitchAndLetGo }, { "screen off at night", Night }, { "background and alerts", Background }, { "private keys", PrivateKeys }, { "face settings", FaceSettings }, { "clean start", CleanStart } };
         int bad = 0; var ts = all.Where(x => a.Length == 0 || a.Contains(x.Key)).Select(x => { var t = new Thread(() => { var s = Stopwatch.StartNew(); try { x.Value(); Console.WriteLine("PASS " + x.Key + " (" + s.ElapsedMilliseconds + " ms)"); } catch (Exception e) { Interlocked.Increment(ref bad); Console.WriteLine("FAIL " + x.Key + ": " + e.Message + (e is NullReferenceException ? e.StackTrace : "")); } }); t.Start(); return t; }).ToList(); ts.ForEach(t => t.Join());
         Console.WriteLine(bad == 0 ? "ALL PASSED" : bad + " FAILED"); return bad;
     }

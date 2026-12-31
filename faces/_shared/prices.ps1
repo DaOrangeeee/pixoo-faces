@@ -37,5 +37,5 @@ function Show-Prices($items) {
     # turns the page and returns the seconds until the next one
     $per = switch ($Style) { 'big' { 1 } 'tiles' { 4 } default { 3 } }; $pages = [Math]::Max(1, [Math]::Ceiling($items.Count / $per)); $script:PricePage = ($script:PricePage + 1) % $pages
     switch ($Style) { 'big' { Show-PriceBig $items[$script:PricePage] $script:PricePage $pages } 'tiles' { Show-PriceTiles $items $script:PricePage } default { Show-PriceList $items $script:PricePage } }
-    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($pages -gt 1) { return 8 }; return 30
+    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($pages -gt 1) { return 5 }; return 30
 }
