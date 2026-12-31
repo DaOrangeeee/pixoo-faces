@@ -1,0 +1,60 @@
+{
+    "name":  "Drink water",
+    "description":  "A glass that fills through the day, with a pop-up for every glass. Two styles.",
+    "category":  "Other",
+    "script":  "drink-water.ps1",
+    "preview":  "preview.gif",
+    "alertSeconds":  12,
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "glass",
+                         "options":  [
+                                         {
+                                             "value":  "glass",
+                                             "label":  "Glass",
+                                             "picture":  "styles/glass.png"
+                                         },
+                                         {
+                                             "value":  "drops",
+                                             "label":  "Drops",
+                                             "picture":  "styles/drops.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "GLASSES",
+                         "label":  "Glasses a day",
+                         "type":  "number",
+                         "default":  "8"
+                     },
+                     {
+                         "name":  "FROM",
+                         "label":  "From",
+                         "type":  "number",
+                         "default":  "8",
+                         "help":  "The hour, from 0 to 22."
+                     },
+                     {
+                         "name":  "TO",
+                         "label":  "Until",
+                         "type":  "number",
+                         "default":  "21",
+                         "help":  "The hour, up to 24. 21 is 9 in the evening."
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "Pop up when it is time to drink",
+                         "type":  "switch",
+                         "default":  "1",
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

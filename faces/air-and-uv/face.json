@@ -1,0 +1,40 @@
+{
+  "name": "Air and sun",
+  "description": "Air quality and the strength of the sun in your city. Three styles.",
+  "category": "Time and weather",
+  "script": "air-and-uv.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "CITY",
+      "label": "City",
+      "type": "text",
+      "default": "",
+      "help": "Add the state or country if there are several, like Portland, Maine.",
+      "required": true
+    },
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "dials",
+      "options": [
+        {
+          "value": "dials",
+          "label": "Dials",
+          "picture": "styles/dials.png"
+        },
+        {
+          "value": "day",
+          "label": "Sun through the day",
+          "picture": "styles/day.png"
+        },
+        {
+          "value": "face",
+          "label": "Face",
+          "picture": "styles/face.png"
+        }
+      ]
+    }
+  ]
+}

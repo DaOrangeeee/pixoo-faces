@@ -1,0 +1,43 @@
+{
+  "name": "GitHub stats",
+  "description": "Stars, downloads, forks and issues of a GitHub project, with a pop-up for every new star. Two styles.",
+  "category": "Other",
+  "script": "github-stats.ps1",
+  "preview": "preview.gif",
+  "alertSeconds": 12,
+  "settings": [
+    {
+      "name": "PROJECT",
+      "label": "Project",
+      "type": "text",
+      "default": "",
+      "help": "Like owner/name, or its link.",
+      "required": true
+    },
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "star",
+      "options": [
+        {
+          "value": "star",
+          "label": "Star",
+          "picture": "styles/star.png"
+        },
+        {
+          "value": "board",
+          "label": "Board",
+          "picture": "styles/board.png"
+        }
+      ]
+    },
+    {
+      "name": "POPUPS",
+      "label": "Pop up for a new star",
+      "type": "switch",
+      "default": "1",
+      "help": "Pop-ups also need Run in background, in the menu of this face."
+    }
+  ]
+}

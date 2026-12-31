@@ -1,0 +1,11 @@
+{
+    "name":  "Campfire",
+    "description":  "A crackling campfire beside a tent, under the pines and the stars.",
+    "category":  "Art",
+    "picture":  "campfire.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

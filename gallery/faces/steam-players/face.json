@@ -1,0 +1,40 @@
+{
+    "name":  "Steam players",
+    "description":  "How many people play a Steam game right now. Two styles.",
+    "category":  "Games",
+    "script":  "steam-players.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "GAME",
+                         "label":  "Game",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "The name, or the link from the Steam store.",
+                         "required":  true
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "cover",
+                         "options":  [
+                                         {
+                                             "value":  "cover",
+                                             "label":  "Picture",
+                                             "picture":  "styles/cover.png"
+                                         },
+                                         {
+                                             "value":  "chart",
+                                             "label":  "Chart",
+                                             "picture":  "styles/chart.png"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

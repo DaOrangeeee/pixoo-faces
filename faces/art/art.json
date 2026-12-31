@@ -11,6 +11,10 @@
     "name": "Northern lights",
     "description": "Green and violet lights dance over snowy mountains and a frozen lake."
   },
+  "campfire": {
+    "name": "Campfire",
+    "description": "A crackling campfire beside a tent, under the pines and the stars."
+  },
   "deep-space": {
     "name": "Deep space",
     "description": "A ringed planet, its moon and a passing comet."
@@ -19,6 +23,10 @@
     "name": "Earth",
     "description": "Our planet turning in the sunlight, with clouds and city lights at night."
   },
+  "firefly-forest": {
+    "name": "Firefly forest",
+    "description": "Fireflies dance between glowing mushrooms in a moonlit forest."
+  },
   "fireplace": {
     "name": "Fireplace",
     "description": "A crackling fire under a mantel."
@@ -26,6 +34,10 @@
   "gas-giant": {
     "name": "Gas giant",
     "description": "Storms race around a huge striped planet with a red spot."
+  },
+  "lighthouse": {
+    "name": "Lighthouse",
+    "description": "A lighthouse sweeps its beam over a dark, stormy sea."
   },
   "mars-base": {
     "name": "Mars base",
@@ -39,6 +51,18 @@
     "name": "Moon over the sea",
     "description": "A huge moon behind drifting clouds, with its light on the waves."
   },
+  "night-drive": {
+    "name": "Night drive",
+    "description": "A sports car heads for the neon lights of the city."
+  },
+  "night-train": {
+    "name": "Night train",
+    "description": "A train with bright windows crosses an old bridge under the moon."
+  },
+  "noodle-bar": {
+    "name": "Noodle bar",
+    "description": "Steam and neon at a tiny street kitchen on a rainy night."
+  },
   "rainy-city": {
     "name": "Rainy city",
     "description": "Neon and headlights on a wet street at night."
@@ -51,6 +75,10 @@
     "name": "Saturn",
     "description": "The ringed planet with its shadow falling across thousands of icy rings."
   },
+  "snowy-cabin": {
+    "name": "Snowy cabin",
+    "description": "A cabin with warm windows while the snow falls."
+  },
   "solar-system": {
     "name": "Solar system",
     "description": "The planets on their way around the sun."
@@ -58,5 +86,9 @@
   "warp-speed": {
     "name": "Warp speed",
     "description": "Stars rush past at the speed of light."
+  },
+  "window-cat": {
+    "name": "Cat at the window",
+    "description": "A cat watches the snow fall over the city from a warm room."
   }
 }

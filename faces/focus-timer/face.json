@@ -1,0 +1,64 @@
+{
+  "name": "Focus timer",
+  "description": "Work, take a break, repeat. It starts when you show it, and pops up when it is time to switch. Three styles.",
+  "category": "Other",
+  "script": "focus-timer.ps1",
+  "preview": "preview.gif",
+  "alertSeconds": 10,
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "ring",
+      "options": [
+        {
+          "value": "ring",
+          "label": "Ring",
+          "picture": "styles/ring.png"
+        },
+        {
+          "value": "tomato",
+          "label": "Tomato",
+          "picture": "styles/tomato.png"
+        },
+        {
+          "value": "cup",
+          "label": "Coffee cup",
+          "picture": "styles/cup.png"
+        }
+      ]
+    },
+    {
+      "name": "WORK",
+      "label": "Minutes of work",
+      "type": "number",
+      "default": "25"
+    },
+    {
+      "name": "BREAK",
+      "label": "Minutes of break",
+      "type": "number",
+      "default": "5"
+    },
+    {
+      "name": "ROUNDS",
+      "label": "Rounds before a long break",
+      "type": "number",
+      "default": "4"
+    },
+    {
+      "name": "LONG",
+      "label": "Minutes of the long break",
+      "type": "number",
+      "default": "15"
+    },
+    {
+      "name": "POPUPS",
+      "label": "Pop up when it is time to switch",
+      "type": "switch",
+      "default": "1",
+      "help": "Pop-ups also need Run in background, in the menu of this face."
+    }
+  ]
+}

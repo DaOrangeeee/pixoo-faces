@@ -59,16 +59,18 @@ Open **Get faces**, pick a category and choose **Add**. The face is then under *
 
 ![Some of the useful faces](docs/useful.png)
 
+![Night scenes and more useful faces](docs/useful-2.png)
+
 ![The gallery with categories](docs/gallery.png)
 
 | Category | Faces |
 |---|---|
 | **Sports** | NFL, NBA, MLB, NHL, college football, men's and women's college basketball, standings, game day countdown |
-| **Chat and social** | Discord, Twitch chat, YouTube live chat, who's live on Twitch, YouTube subscribers |
-| **Time and weather** | Clock, world clock, calendar, countdown, reminders, weather, weather warnings, moon and sun |
-| **Games** | Minecraft server, free games of the week |
-| **Other** | Now playing, PC monitor, headlines, crypto and stock prices, next rocket launch, space station |
-| **Art** | Planets, a rocket, an astronaut, the Milky Way, northern lights, a moonlit sea, a fireplace, an aquarium and more |
+| **Chat and social** | Discord, Twitch chat, YouTube live chat, who's live on Twitch, YouTube subscribers, Discord members |
+| **Time and weather** | Clock, world clock, calendar, countdown, reminders, day counter, time flies, weather, weather warnings, air and sun, moon and sun |
+| **Games** | Minecraft server, Steam players, free games of the week |
+| **Other** | Focus timer, drink water, now playing, PC monitor, internet check, planes above, earthquakes, on this day, headlines, crypto and stock prices, exchange rates, GitHub stats, next rocket launch, space station |
+| **Art** | Campfire, night train, lighthouse, cat at the window, snowy cabin, night drive, northern lights, planets, a fireplace, an aquarium and more |
 
 Faces from the community appear here too, with their maker's name. A person looks at each one before it is added. Something wrong with one? Open its **⋯** menu and choose **Report this face**.
 
@@ -80,9 +82,10 @@ Some faces need to know something first, like your city. Their card shows **Set 
 |---|---|
 | Clock | Nothing. You can pick colors and 12 or 24 hours |
 | Sports | Nothing. It shows all of today's games, or pick one team |
-| Weather, weather warnings, moon and sun, world clock | Your city |
-| Countdown, reminders | The date, or what to remember |
-| Now playing, PC monitor, headlines, crypto prices, free games, rocket launch, space station | Nothing |
+| Weather, weather warnings, air and sun, moon and sun, planes above, world clock | Your city |
+| Countdown, day counter, reminders | The date, or what to remember |
+| Focus timer, drink water, time flies, now playing, PC monitor, internet check, headlines, crypto prices, exchange rates, on this day, earthquakes, free games, rocket launch, space station | Nothing |
+| Steam players, GitHub stats, Discord members | The game, the project or an invite link |
 | Standings, game day | Your league or team |
 | Who's live | The names of the streamers. No Twitch account needed |
 | Calendar | The private link of your Google, Outlook or Apple calendar. About 2 minutes |

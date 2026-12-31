@@ -7,7 +7,9 @@ $Faces = Join-Path (Split-Path $PSScriptRoot) 'faces'; $Plain = New-Object Text.
 $All = 'discord', 'twitch', 'youtube', 'nfl', 'college-football', 'college-basketball', 'womens-college-basketball', 'nba', 'mlb', 'nhl', 'clock', 'weather', 'minecraft-server',
     'countdown', 'now-playing', 'pc-monitor', 'world-clock', 'reminders', 'calendar', 'moon-and-sun', 'weather-alerts',
     'crypto-prices', 'stock-prices', 'headlines', 'free-games', 'rocket-launch', 'space-station',
-    'whos-live', 'subscribers', 'standings', 'game-day'
+    'whos-live', 'subscribers', 'standings', 'game-day',
+    'focus-timer', 'time-flies', 'day-counter', 'drink-water', 'internet-check', 'exchange-rates',
+    'air-and-uv', 'earthquakes', 'on-this-day', 'planes-above', 'steam-players', 'github-stats', 'server-members'
 
 if ($UpdateTeams) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12

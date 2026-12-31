@@ -1,0 +1,37 @@
+{
+    "name":  "On this day",
+    "description":  "What happened on this day in history, from Wikipedia. Three styles.",
+    "category":  "Other",
+    "script":  "on-this-day.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "book",
+                         "options":  [
+                                         {
+                                             "value":  "book",
+                                             "label":  "Old book",
+                                             "picture":  "styles/book.png"
+                                         },
+                                         {
+                                             "value":  "film",
+                                             "label":  "Old film",
+                                             "picture":  "styles/film.png"
+                                         },
+                                         {
+                                             "value":  "stone",
+                                             "label":  "Carved in stone",
+                                             "picture":  "styles/stone.png"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

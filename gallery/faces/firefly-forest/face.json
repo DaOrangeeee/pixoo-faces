@@ -1,0 +1,11 @@
+{
+    "name":  "Firefly forest",
+    "description":  "Fireflies dance between glowing mushrooms in a moonlit forest.",
+    "category":  "Art",
+    "picture":  "firefly-forest.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

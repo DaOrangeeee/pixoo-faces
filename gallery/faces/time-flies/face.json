@@ -1,0 +1,53 @@
+{
+    "name":  "Time flies",
+    "description":  "How much of the day, week, month and year is over. Three styles.",
+    "category":  "Time and weather",
+    "script":  "time-flies.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "bars",
+                         "options":  [
+                                         {
+                                             "value":  "bars",
+                                             "label":  "Bars",
+                                             "picture":  "styles/bars.png"
+                                         },
+                                         {
+                                             "value":  "dots",
+                                             "label":  "A dot for every day",
+                                             "picture":  "styles/dots.png"
+                                         },
+                                         {
+                                             "value":  "battery",
+                                             "label":  "Day battery",
+                                             "picture":  "styles/battery.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "WEEK",
+                         "label":  "The week starts on",
+                         "type":  "choice",
+                         "default":  "monday",
+                         "options":  [
+                                         {
+                                             "value":  "monday",
+                                             "label":  "Monday"
+                                         },
+                                         {
+                                             "value":  "sunday",
+                                             "label":  "Sunday"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

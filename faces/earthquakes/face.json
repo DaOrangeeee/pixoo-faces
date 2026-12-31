@@ -1,0 +1,85 @@
+{
+  "name": "Earthquakes",
+  "description": "The newest earthquakes in the world or near your city, with a pop-up for strong ones. Three styles.",
+  "category": "Other",
+  "script": "earthquakes.ps1",
+  "preview": "preview.gif",
+  "alertSeconds": 12,
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "map",
+      "options": [
+        {
+          "value": "map",
+          "label": "World map",
+          "picture": "styles/map.png"
+        },
+        {
+          "value": "list",
+          "label": "List",
+          "picture": "styles/list.png"
+        },
+        {
+          "value": "wave",
+          "label": "One at a time",
+          "picture": "styles/wave.png"
+        }
+      ]
+    },
+    {
+      "name": "CITY",
+      "label": "Only near this city",
+      "type": "text",
+      "default": "",
+      "help": "Empty means strong earthquakes in the whole world."
+    },
+    {
+      "name": "POPUPS",
+      "label": "What pops up over other faces",
+      "type": "choice",
+      "default": "6",
+      "options": [
+        {
+          "value": "4",
+          "label": "From strength 4"
+        },
+        {
+          "value": "5",
+          "label": "From strength 5"
+        },
+        {
+          "value": "6",
+          "label": "From strength 6"
+        },
+        {
+          "value": "7",
+          "label": "From strength 7"
+        },
+        {
+          "value": "none",
+          "label": "Nothing"
+        }
+      ],
+      "help": "Pop-ups also need Run in background, in the menu of this face."
+    },
+    {
+      "name": "UNITS",
+      "label": "Distance in",
+      "type": "choice",
+      "default": "mi",
+      "options": [
+        {
+          "value": "mi",
+          "label": "Miles"
+        },
+        {
+          "value": "km",
+          "label": "Kilometers"
+        }
+      ]
+    }
+  ]
+}

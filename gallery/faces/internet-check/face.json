@@ -1,0 +1,40 @@
+{
+    "name":  "Internet check",
+    "description":  "How quickly the internet answers, with a pop-up when it is gone and when it is back. Two styles.",
+    "category":  "Other",
+    "script":  "internet-check.ps1",
+    "preview":  "preview.gif",
+    "alertSeconds":  12,
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "graph",
+                         "options":  [
+                                         {
+                                             "value":  "graph",
+                                             "label":  "Graph",
+                                             "picture":  "styles/graph.png"
+                                         },
+                                         {
+                                             "value":  "gauge",
+                                             "label":  "Gauge",
+                                             "picture":  "styles/gauge.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "Pop up when the internet goes or comes back",
+                         "type":  "switch",
+                         "default":  "1",
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

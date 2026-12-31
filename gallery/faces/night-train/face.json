@@ -1,0 +1,11 @@
+{
+    "name":  "Night train",
+    "description":  "A train with bright windows crosses an old bridge under the moon.",
+    "category":  "Art",
+    "picture":  "night-train.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

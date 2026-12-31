@@ -1,0 +1,52 @@
+{
+    "name":  "Planes above",
+    "description":  "The planes around your city right now: flight, airline and height. Three styles.",
+    "category":  "Other",
+    "script":  "planes-above.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "CITY",
+                         "label":  "City",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Add the state or country if there are several, like Portland, Maine.",
+                         "required":  true
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "radar",
+                         "options":  [
+                                         {
+                                             "value":  "radar",
+                                             "label":  "Radar",
+                                             "picture":  "styles/radar.png"
+                                         },
+                                         {
+                                             "value":  "plane",
+                                             "label":  "Nearest plane",
+                                             "picture":  "styles/plane.png"
+                                         },
+                                         {
+                                             "value":  "board",
+                                             "label":  "Airport board",
+                                             "picture":  "styles/board.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "REACH",
+                         "label":  "How far to look",
+                         "type":  "number",
+                         "default":  "25",
+                         "help":  "Nautical miles, from 5 to 100. 25 is about 29 miles."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

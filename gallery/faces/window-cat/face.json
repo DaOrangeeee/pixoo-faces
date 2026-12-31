@@ -1,0 +1,11 @@
+{
+    "name":  "Cat at the window",
+    "description":  "A cat watches the snow fall over the city from a warm room.",
+    "category":  "Art",
+    "picture":  "window-cat.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

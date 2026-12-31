@@ -1,0 +1,43 @@
+{
+  "name": "Discord members",
+  "description": "The members of a Discord server and how many are online, with a pop-up for new ones. No bot needed. Two styles.",
+  "category": "Chat and social",
+  "script": "server-members.ps1",
+  "preview": "preview.gif",
+  "alertSeconds": 12,
+  "settings": [
+    {
+      "name": "INVITE",
+      "label": "Invite link",
+      "type": "text",
+      "default": "",
+      "help": "Make one that never expires, so it keeps working.",
+      "required": true
+    },
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "card",
+      "options": [
+        {
+          "value": "card",
+          "label": "Card",
+          "picture": "styles/card.png"
+        },
+        {
+          "value": "wall",
+          "label": "Little people",
+          "picture": "styles/wall.png"
+        }
+      ]
+    },
+    {
+      "name": "POPUPS",
+      "label": "Pop up when somebody joins",
+      "type": "switch",
+      "default": "1",
+      "help": "Pop-ups also need Run in background, in the menu of this face."
+    }
+  ]
+}

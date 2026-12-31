@@ -1,0 +1,11 @@
+{
+    "name":  "Night drive",
+    "description":  "A sports car heads for the neon lights of the city.",
+    "category":  "Art",
+    "picture":  "night-drive.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

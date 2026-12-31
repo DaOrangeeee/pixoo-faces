@@ -2,6 +2,50 @@
   "version": 1,
   "faces": [
     {
+      "id": "air-and-uv",
+      "name": "Air and sun",
+      "description": "Air quality and the strength of the sun in your city. Three styles.",
+      "category": "Time and weather",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "air-and-uv.ps1",
+          "size": 36662,
+          "sha256": "bd5dc4a4dd6ef74400b5d1a1114f16540145ca6b4df767b14c0d0cae185075bb"
+        },
+        {
+          "path": "face.json",
+          "size": 1995,
+          "sha256": "4c55048ed78a7a689548ac3e2172a1e63aa25d4b2f6c0a4098f8fdc71a9134ef"
+        },
+        {
+          "path": "preview.gif",
+          "size": 5862,
+          "sha256": "678426af3d99acd34af0774fc727baa2523aee9f711119de4ae1ea97bef73bcc"
+        },
+        {
+          "path": "styles/day.png",
+          "size": 1339,
+          "sha256": "c8724852a2d4db70d146afb2d21265f688a040a682078e24c5a7597def404e29"
+        },
+        {
+          "path": "styles/dials.png",
+          "size": 1918,
+          "sha256": "f3e6916f1c3b23bc16be2c110b5e9b3823744842e8d916d56231d7d98e686d5b"
+        },
+        {
+          "path": "styles/face.png",
+          "size": 1816,
+          "sha256": "daf3a155b28359d3676a15b76df5dc17708826488115cbbfac9bbbed22cc83e7"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "aquarium",
       "name": "Aquarium",
       "description": "Fish, bubbles and swaying plants.",
@@ -123,6 +167,30 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "campfire",
+      "name": "Campfire",
+      "description": "A crackling campfire beside a tent, under the pines and the stars.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "campfire.gif",
+          "size": 128808,
+          "sha256": "11b72d1872c9ea098ea5c9244210f0b701d6148119ef4d8701eb7dbda16da930"
+        },
+        {
+          "path": "face.json",
+          "size": 329,
+          "sha256": "9473df433165529b85e50de56590bfb82e6b5e7370542dc9e973b43cae6e54af"
+        }
+      ],
+      "preview": "campfire.gif"
     },
     {
       "id": "clock",
@@ -400,6 +468,50 @@
       "preview": "preview.gif"
     },
     {
+      "id": "day-counter",
+      "name": "Day counter",
+      "description": "Counts the days since something: a streak, a wedding, a new home. Three moving styles.",
+      "category": "Time and weather",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "day-counter.ps1",
+          "size": 37248,
+          "sha256": "528088c6ccf37b4abddd717b35bf98d3266a643823e7bdbf1d01c1c0b1c6a1c0"
+        },
+        {
+          "path": "face.json",
+          "size": 2664,
+          "sha256": "ec79b3462c47827a2bb8332653cd05ba87d35c5878dad3a857d1a5568fd86f64"
+        },
+        {
+          "path": "preview.gif",
+          "size": 6051,
+          "sha256": "1412cdf734a60b0118385c59a04d4a04923b6a73cbfc8764989007edd73db23c"
+        },
+        {
+          "path": "styles/hearts.png",
+          "size": 2031,
+          "sha256": "6ccd97bd8d936779c7c464d513f815545325e5611f27f712f7a4a528189d616e"
+        },
+        {
+          "path": "styles/plant.png",
+          "size": 1732,
+          "sha256": "8b950957bfc5f7ae28d866cca55acd5cb6d71f134ad13b1e13cc7b2019c55a14"
+        },
+        {
+          "path": "styles/streak.png",
+          "size": 1287,
+          "sha256": "49dd3a5673b75d8fdb441f5280c0700e20e4f0162192a7a443283fb631b2a0db"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "deep-space",
       "name": "Deep space",
       "description": "A ringed planet, its moon and a passing comet.",
@@ -480,6 +592,45 @@
       "preview": "preview.gif"
     },
     {
+      "id": "drink-water",
+      "name": "Drink water",
+      "description": "A glass that fills through the day, with a pop-up for every glass. Two styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "drink-water.ps1",
+          "size": 35513,
+          "sha256": "dfbc6540be8f6eb54b31c9b7439ae05d5e6738433c075b78e5fbf44c91fee3e5"
+        },
+        {
+          "path": "face.json",
+          "size": 2525,
+          "sha256": "c116725359c944abdc45b4bc884ca6adac061d2437266148d30e711b0e80df99"
+        },
+        {
+          "path": "preview.gif",
+          "size": 2779,
+          "sha256": "2f4b78d56b5580fa46c87f88925135fb1bcfc343b25bb4a6439c8284139d2b6b"
+        },
+        {
+          "path": "styles/drops.png",
+          "size": 885,
+          "sha256": "fcf5a898ad1994be7665ad81601b0e913dd507263617f08a802e4a9dbf5a1f28"
+        },
+        {
+          "path": "styles/glass.png",
+          "size": 1580,
+          "sha256": "13d9b9be1032a979f0b3cfbe8067b156c3c41efdeb561edd6a3147c67f0b7088"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "earth",
       "name": "Earth",
       "description": "Our planet turning in the sunlight, with clouds and city lights at night.",
@@ -504,6 +655,118 @@
       "preview": "earth.gif"
     },
     {
+      "id": "earthquakes",
+      "name": "Earthquakes",
+      "description": "The newest earthquakes in the world or near your city, with a pop-up for strong ones. Three styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "earthquakes.ps1",
+          "size": 47495,
+          "sha256": "e54af2a46a2c06fa0832f8584978201b031b0d9d2741859fe4bdb75bc13011f9"
+        },
+        {
+          "path": "face.json",
+          "size": 4282,
+          "sha256": "f3c981c0ba6ac47839e43066ed9429251fb7d63e82af90ad0c54b764b4468087"
+        },
+        {
+          "path": "preview.gif",
+          "size": 4091,
+          "sha256": "12fb1349b31b97961e0bb8e17d0fab871b18f7b982f7aecd02b38595d11eb1a9"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 1024,
+          "sha256": "91224d4c7e4b8d3c46dc7451acbc54254d72a3a24a7499e30b3c12f7df5ca9cc"
+        },
+        {
+          "path": "styles/map.png",
+          "size": 1208,
+          "sha256": "58ca0619348df0fd4a22acf0475ae406fe372b927c9f05a8304a1c148b00658e"
+        },
+        {
+          "path": "styles/wave.png",
+          "size": 2275,
+          "sha256": "f754b97a8668cd886ebe2c4e85f407f4c4212cc9b351dd9270b9bc001d00f2a5"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "exchange-rates",
+      "name": "Exchange rates",
+      "description": "What your money is worth in up to four other currencies, with the last month as a chart. Three styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "exchange-rates.ps1",
+          "size": 39037,
+          "sha256": "b7daa7121fc58a373bd00a56a6fb3051664a8db892139c86946f0b65ace14282"
+        },
+        {
+          "path": "face.json",
+          "size": 26274,
+          "sha256": "8e43c8629f69d5ad11b20598b596a5d7905611ae3967829cd86e456f73c76a7c"
+        },
+        {
+          "path": "preview.gif",
+          "size": 6809,
+          "sha256": "eeb17cc28fa225f7f2d14b2741c1e48e4482f03a4c5384cae0185998d967e017"
+        },
+        {
+          "path": "styles/big.png",
+          "size": 2148,
+          "sha256": "a68b071f4767231a0defc0fc753d95d3f27474ea00c6cabb490292d526b83b1f"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 2735,
+          "sha256": "97c5bbefd4ff001034ee7e889494a1d9c69355c167f195bf25e6652b5b1faea7"
+        },
+        {
+          "path": "styles/tiles.png",
+          "size": 1258,
+          "sha256": "02f18fa183c02af76ab957827d7444cbe17a5e8ae545ed7ac116089760de33aa"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "firefly-forest",
+      "name": "Firefly forest",
+      "description": "Fireflies dance between glowing mushrooms in a moonlit forest.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 337,
+          "sha256": "d551e6a278564eb79c25db059281f0ec8dde194ab672e00085d4e434c477fc01"
+        },
+        {
+          "path": "firefly-forest.gif",
+          "size": 152813,
+          "sha256": "1ec0b6b4e42e4004c460297b015737daec74af44dde4ea2e37acabfff67e1978"
+        }
+      ],
+      "preview": "firefly-forest.gif"
+    },
+    {
       "id": "fireplace",
       "name": "Fireplace",
       "description": "A crackling fire under a mantel.",
@@ -526,6 +789,50 @@
         }
       ],
       "preview": "fireplace.gif"
+    },
+    {
+      "id": "focus-timer",
+      "name": "Focus timer",
+      "description": "Work, take a break, repeat. It starts when you show it, and pops up when it is time to switch. Three styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 2990,
+          "sha256": "d1236840785e0c342659db3ac9d9ea2a8d28351538d3a0ea7b8c22271ce250d8"
+        },
+        {
+          "path": "focus-timer.ps1",
+          "size": 37091,
+          "sha256": "97155dcc3f0101fd95ffc3175443228b2dfa65c6114c94a3b06d25f86dc18eb4"
+        },
+        {
+          "path": "preview.gif",
+          "size": 6587,
+          "sha256": "25d5af3121b51f66d1205be156a482f6c29b94970a5a610cf3e061287e430a34"
+        },
+        {
+          "path": "styles/cup.png",
+          "size": 1147,
+          "sha256": "388e88b6b5d78b9699b0797fdd897a2c08505ea6c3b14ee7a49d69ee1dfeadae"
+        },
+        {
+          "path": "styles/ring.png",
+          "size": 2527,
+          "sha256": "26a887bf1a8b3e14f445a85cc7021378924f1f07b8a57d3e70d2b247c0680261"
+        },
+        {
+          "path": "styles/tomato.png",
+          "size": 2516,
+          "sha256": "3e58f5691ba5e6cb09722a55e634921b3a6fd1782cc23a188c61602954fd65ef"
+        }
+      ],
+      "preview": "preview.gif"
     },
     {
       "id": "free-games",
@@ -640,6 +947,45 @@
       "preview": "gas-giant.gif"
     },
     {
+      "id": "github-stats",
+      "name": "GitHub stats",
+      "description": "Stars, downloads, forks and issues of a GitHub project, with a pop-up for every new star. Two styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 2050,
+          "sha256": "ef064d771006eb456539ff61b5e1b7c9fccbfc208e933eb16850dff0962309ac"
+        },
+        {
+          "path": "github-stats.ps1",
+          "size": 35427,
+          "sha256": "752d6674f91c9edc063641041f5272347feba8c2c8a823468cdf37a5cac0f178"
+        },
+        {
+          "path": "preview.gif",
+          "size": 2052,
+          "sha256": "57e096da465b18a68f7042003180c9c4add2d45fea618714998f0e23a620bf98"
+        },
+        {
+          "path": "styles/board.png",
+          "size": 796,
+          "sha256": "ccd8a241a92a949dd88cda2093978ceb973459325aaa51c478aa34af0fb43db1"
+        },
+        {
+          "path": "styles/star.png",
+          "size": 1352,
+          "sha256": "5d81fe77e3c9ad0e365910b78c4cae83538265fb7da8241dd21acd7fc0bb2cd5"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "headlines",
       "name": "Headlines",
       "description": "The newest headlines of a news site, one after another. BBC, NPR, New York Times, ESPN or any feed. Three styles.",
@@ -682,6 +1028,69 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "internet-check",
+      "name": "Internet check",
+      "description": "How quickly the internet answers, with a pop-up when it is gone and when it is back. Two styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 1736,
+          "sha256": "e715f802818f53aa5feddceabc34357e4f46cb86f78c291d12ace9ed427db085"
+        },
+        {
+          "path": "internet-check.ps1",
+          "size": 36423,
+          "sha256": "9a95fc9d43ab385f34c721bb21c3e8c5d5067ac69ed5bc1862bafdcfce21709b"
+        },
+        {
+          "path": "preview.gif",
+          "size": 3723,
+          "sha256": "a642207b8882a6e9bd775834fd36b273da8dc4ead23c6a22d909bc01df3ea0d1"
+        },
+        {
+          "path": "styles/gauge.png",
+          "size": 1910,
+          "sha256": "a1536a02ccc9b19168685ba7e4d5edaa495950bd277c02c997b91865f3197618"
+        },
+        {
+          "path": "styles/graph.png",
+          "size": 1728,
+          "sha256": "f0d8677ed6aef5f55db69cb9367418b988913a353b20f422cbeab66eddeb9837"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "description": "A lighthouse sweeps its beam over a dark, stormy sea.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 320,
+          "sha256": "96987484bf0847c43978f865751c896252cc710d3c842f58f1230160ac68f2d8"
+        },
+        {
+          "path": "lighthouse.gif",
+          "size": 130669,
+          "sha256": "fa0d2b1b3be41c56c298da545816beedb8987a7af8ed5371f5e04e03b029b3a2"
+        }
+      ],
+      "preview": "lighthouse.gif"
     },
     {
       "id": "mars-base",
@@ -1080,6 +1489,78 @@
       "preview": "preview.gif"
     },
     {
+      "id": "night-drive",
+      "name": "Night drive",
+      "description": "A sports car heads for the neon lights of the city.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 320,
+          "sha256": "fca7ffcba33e196ded90e6955ae2109b5ad92a933880eada5d06c48d16eefd00"
+        },
+        {
+          "path": "night-drive.gif",
+          "size": 113714,
+          "sha256": "f2aff50da778f4c0d1550b3bbe059b6efe5c91cba999f2db87ef1445be932272"
+        }
+      ],
+      "preview": "night-drive.gif"
+    },
+    {
+      "id": "night-train",
+      "name": "Night train",
+      "description": "A train with bright windows crosses an old bridge under the moon.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 334,
+          "sha256": "423351dd07d35113bc72f2a38493a0b8d702ee3efe6d52b311e5a13584c34964"
+        },
+        {
+          "path": "night-train.gif",
+          "size": 120348,
+          "sha256": "add17cab50be75e96a6d39fc03ddf344c782e9aa9b5d2330792a2e0757f5837d"
+        }
+      ],
+      "preview": "night-train.gif"
+    },
+    {
+      "id": "noodle-bar",
+      "name": "Noodle bar",
+      "description": "Steam and neon at a tiny street kitchen on a rainy night.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 324,
+          "sha256": "d98965eaf5327bea8374cd17dc92ab15f1bb21b8cb503e64361d7f462dc2a660"
+        },
+        {
+          "path": "noodle-bar.gif",
+          "size": 111422,
+          "sha256": "e8d5a7f8c3e3983fa96a7e5303aef35c0a734e04234158022da34ce3ad357f38"
+        }
+      ],
+      "preview": "noodle-bar.gif"
+    },
+    {
       "id": "now-playing",
       "name": "Now playing",
       "description": "The song or video that plays on this PC, with its cover. Works with Spotify, YouTube and most players, without an account. Three styles.",
@@ -1124,6 +1605,50 @@
       "preview": "preview.gif"
     },
     {
+      "id": "on-this-day",
+      "name": "On this day",
+      "description": "What happened on this day in history, from Wikipedia. Three styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 1617,
+          "sha256": "f1c3a35e855b4dee6bcc7dae156885a9adcc7c97c99885ec8a834180283c40db"
+        },
+        {
+          "path": "on-this-day.ps1",
+          "size": 34976,
+          "sha256": "5b9f58e528f536941e1f42244bcfe97935318b800def11968970df38a93e203c"
+        },
+        {
+          "path": "preview.gif",
+          "size": 4276,
+          "sha256": "76fcdc39c9393b10ee89592eef7c2f3c640f4e8174f9d21b6de719f098417867"
+        },
+        {
+          "path": "styles/book.png",
+          "size": 731,
+          "sha256": "2972e605971a1521c073318294288049c03fa777b07706888506fd237551f583"
+        },
+        {
+          "path": "styles/film.png",
+          "size": 1788,
+          "sha256": "9df38b194e7319bd06cbe2c646221e3fcdffbd6d0f67c3135e8c9213ff551f32"
+        },
+        {
+          "path": "styles/stone.png",
+          "size": 2725,
+          "sha256": "6f222b8b722fa39c9f21af0c9b2c20ff6a892ffb2c1db60f9576d1b6b7a01487"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "pc-monitor",
       "name": "PC monitor",
       "description": "How busy this PC is: processor, memory, graphics card and network. Three styles.",
@@ -1163,6 +1688,50 @@
           "path": "styles/graphs.png",
           "size": 935,
           "sha256": "e304e34ebc3adbf87fe4728a39b9d0b3d37f4a112afcbe2d80783968e299d18d"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "planes-above",
+      "name": "Planes above",
+      "description": "The planes around your city right now: flight, airline and height. Three styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 2336,
+          "sha256": "9fdef5b88251dc2dca9796e49bf6333056b899b11c6b6e6b2d72927ca2afd005"
+        },
+        {
+          "path": "planes-above.ps1",
+          "size": 39021,
+          "sha256": "231280aface9b9572e93a8b62c3fd073a841bbab3b042f5ff2c79ba5fb9725de"
+        },
+        {
+          "path": "preview.gif",
+          "size": 4139,
+          "sha256": "1594dd1681b6c2f9917995a956536e2a102f51b3b91f0bfb77c2a781d7aedacc"
+        },
+        {
+          "path": "styles/board.png",
+          "size": 879,
+          "sha256": "6c612ac07d42eb47eca42840e518b4fb99e269e2370af92628e46863d98f63dc"
+        },
+        {
+          "path": "styles/plane.png",
+          "size": 1967,
+          "sha256": "05658f394f229322a67f0898af29c45dd90174005be6172b260cf3bb7d724769"
+        },
+        {
+          "path": "styles/radar.png",
+          "size": 1916,
+          "sha256": "9bc950f3d980ef5061fd1503aa9983d531693d55d4659d7fe109f9b40a75aa24"
         }
       ],
       "preview": "preview.gif"
@@ -1328,6 +1897,69 @@
       "preview": "saturn.gif"
     },
     {
+      "id": "server-members",
+      "name": "Discord members",
+      "description": "The members of a Discord server and how many are online, with a pop-up for new ones. No bot needed. Two styles.",
+      "category": "Chat and social",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 2109,
+          "sha256": "d4cb524c2eda6fd7748c57ccee0ca2f893a7ecd044fb3c0bf5ad44dc930d3724"
+        },
+        {
+          "path": "preview.gif",
+          "size": 2707,
+          "sha256": "14aa7ed0414041ffbedb5605913343d29e3e67d1d286fbf780e3665267771c53"
+        },
+        {
+          "path": "server-members.ps1",
+          "size": 36624,
+          "sha256": "20f22ff74c843175aae5efec0b59585fb3ddbd9501b8a8d3a16d6ceb053791b6"
+        },
+        {
+          "path": "styles/card.png",
+          "size": 1533,
+          "sha256": "7b1f498f3ba20e9d022576d93a2be417dbeecd4f1a8e135f54f6b27d05a1d617"
+        },
+        {
+          "path": "styles/wall.png",
+          "size": 688,
+          "sha256": "d96b2e5a54357b5ffaacef07948697a2e74660e30b00e064e8ecae43e12218d2"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "snowy-cabin",
+      "name": "Snowy cabin",
+      "description": "A cabin with warm windows while the snow falls.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 316,
+          "sha256": "4a3c068bdedee2ba37f03eb30b05992e55b58e2658860a16e367ef18478913c8"
+        },
+        {
+          "path": "snowy-cabin.gif",
+          "size": 129636,
+          "sha256": "cf81a15b54cbc1c56e58d23aecc2f87aac69cadf68f3a47c7398b06ac6ae5470"
+        }
+      ],
+      "preview": "snowy-cabin.gif"
+    },
+    {
       "id": "solar-system",
       "name": "Solar system",
       "description": "The planets on their way around the sun.",
@@ -1440,6 +2072,45 @@
       "preview": "preview.gif"
     },
     {
+      "id": "steam-players",
+      "name": "Steam players",
+      "description": "How many people play a Steam game right now. Two styles.",
+      "category": "Games",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 1652,
+          "sha256": "72be368741218d5c24ea99dcdf53038b8b780d780edc8e25a60cb51fde97f227"
+        },
+        {
+          "path": "preview.gif",
+          "size": 5283,
+          "sha256": "e127d9aba6dff28aa4f457b6421d10d8ff2b0d9e88a914561ce4a3a7cf0274fd"
+        },
+        {
+          "path": "steam-players.ps1",
+          "size": 41796,
+          "sha256": "2e3e78489e4f7085028a9d1ebc40195db2d6813ca467cac5a3cc9dec1d4643ae"
+        },
+        {
+          "path": "styles/chart.png",
+          "size": 2724,
+          "sha256": "94408f5d402aab9d0fdc5e297b711cd0a0512f030128fe6f2b316dbed553f9fb"
+        },
+        {
+          "path": "styles/cover.png",
+          "size": 1838,
+          "sha256": "37c92f748c2bdc773f482ec0209d7f2f7a8e9ceed3b94cd904fb835175655e9d"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "stock-prices",
       "name": "Stock prices",
       "description": "Prices of up to eight US stocks and funds. Needs a free key; the guide shows how to get one. Three styles.",
@@ -1537,6 +2208,50 @@
           "path": "subscribers.ps1",
           "size": 38291,
           "sha256": "233b3b43d45cbece42ca40a134029efc0937ec8ccc3d2f2ab6a75b93467d0b03"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "time-flies",
+      "name": "Time flies",
+      "description": "How much of the day, week, month and year is over. Three styles.",
+      "category": "Time and weather",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 2392,
+          "sha256": "6e10a862a8784522c573085da585fd22be70a0991e4b9e07ead4154e9627f435"
+        },
+        {
+          "path": "preview.gif",
+          "size": 3233,
+          "sha256": "201100b31f7617fc308976bcf0f8c28082684227841e525125f9191bb0719e4e"
+        },
+        {
+          "path": "styles/bars.png",
+          "size": 988,
+          "sha256": "c95cd58f4f49e6930f5ab72dcd189a098a36d2cd36c380fd18036992b7a475e1"
+        },
+        {
+          "path": "styles/battery.png",
+          "size": 906,
+          "sha256": "b8944af36de975b322ea05d926a6280e26fa2b332180a9bd51b8cad725b18aa7"
+        },
+        {
+          "path": "styles/dots.png",
+          "size": 724,
+          "sha256": "982f51c910b256ddfff46b7e48f6fb8b39175fc153109893d83cd6792259f8b8"
+        },
+        {
+          "path": "time-flies.ps1",
+          "size": 34300,
+          "sha256": "9db131774ebd298ad7ecca0d1ee88512cf72e47cd6417b0cdc7e6d1888da24d4"
         }
       ],
       "preview": "preview.gif"
@@ -1730,6 +2445,30 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "window-cat",
+      "name": "Cat at the window",
+      "description": "A cat watches the snow fall over the city from a warm room.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2026-12-31",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 333,
+          "sha256": "f92646bb3f9208a684f9b1fabd32a0e4634310243b9ae1a946d2c43f804d051d"
+        },
+        {
+          "path": "window-cat.gif",
+          "size": 110992,
+          "sha256": "b7115484d052bd27cf3fd9f31885fbd340a22da8cd27ebdf9d89a8bcfac5f5a8"
+        }
+      ],
+      "preview": "window-cat.gif"
     },
     {
       "id": "womens-college-basketball",

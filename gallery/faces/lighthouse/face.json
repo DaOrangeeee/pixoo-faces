@@ -1,0 +1,11 @@
+{
+    "name":  "Lighthouse",
+    "description":  "A lighthouse sweeps its beam over a dark, stormy sea.",
+    "category":  "Art",
+    "picture":  "lighthouse.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

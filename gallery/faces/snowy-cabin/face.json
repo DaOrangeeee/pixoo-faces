@@ -1,0 +1,11 @@
+{
+    "name":  "Snowy cabin",
+    "description":  "A cabin with warm windows while the snow falls.",
+    "category":  "Art",
+    "picture":  "snowy-cabin.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}

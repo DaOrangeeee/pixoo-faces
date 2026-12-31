@@ -1,0 +1,11 @@
+{
+    "name":  "Noodle bar",
+    "description":  "Steam and neon at a tiny street kitchen on a rainy night.",
+    "category":  "Art",
+    "picture":  "noodle-bar.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-31",
+                    "revision":  1
+                }
+}
