@@ -46,6 +46,13 @@ namespace PixooFaces
         bool lookNow;
         FaceImage wanted;
         int wantedVersion;
+        bool calm;                                  // the wanted picture may wait its turn
+
+        // A Pixoo can freeze when it gets a new picture every second for a long time. So there is a store of pictures that may
+        // go out at once, which fills up again slowly. Quiet faces never notice; a very busy chat settles at one picture every few seconds.
+        public int MostAtOnce = 70, OneMoreEveryMs = 5000;
+        double store = double.MaxValue; DateTime storeAt = DateTime.UtcNow;      // used on the Pixoo thread only
+        double Store() { var now = DateTime.UtcNow; store = Math.Min(MostAtOnce, store + Math.Max(0, (now - storeAt).TotalMilliseconds) / OneMoreEveryMs); storeAt = now; return store; }
 
         int screenColor = 1;
 
@@ -127,9 +134,12 @@ namespace PixooFaces
             }
         }
 
-        public void Show(FaceImage img)
+        public void Show(FaceImage img) { Show(img, false); }
+
+        /// <summary>With mayWait it goes out when it is its turn, for a face that changes by itself. Only the newest one is sent then.</summary>
+        public void Show(FaceImage img, bool mayWait)
         {
-            lock (gate) { wanted = img; wantedVersion++; refused = ""; }
+            lock (gate) { calm = mayWait && (calm || wanted == null || sentVersion == wantedVersion); wanted = img; wantedVersion++; refused = ""; }
             wake.Set();
         }
 
@@ -247,7 +257,7 @@ namespace PixooFaces
                         Set(LinkState.Missing, plain != null ? plain.Message : Plain(typedNow), "");
                     }
                 }
-                if (!stop) wake.WaitOne(wait);
+                if (!stop) wake.WaitOne(Math.Min(wait, turnInMs)); turnInMs = int.MaxValue;
             }
         }
 
@@ -328,13 +338,17 @@ namespace PixooFaces
             return pixoos.Count > 0 ? pixoos : all;
         }
 
+        int turnInMs = int.MaxValue;
+
         void SendWanted(string url)
         {
             while (!stop)
             {
-                FaceImage img; int version, config, color;
-                lock (gate) { img = wanted; version = wantedVersion; config = configVersion; color = img != null && img.AsIs ? 1 : screenColor; }
+                FaceImage img; int version, config, color; bool may;
+                lock (gate) { img = wanted; version = wantedVersion; config = configVersion; color = img != null && img.AsIs ? 1 : screenColor; may = calm; }
                 if (img == null || sentVersion == version) return;
+                if (may && Store() < 1) { turnInMs = Math.Max(20, (int)((1 - store) * OneMoreEveryMs)); return; }
+                store = Math.Max(0, Store() - 1);
                 if (!Send(url, img, color, delegate { lock (gate) return stop || wantedVersion != version || configVersion != config; }))
                 {
                     lock (gate) if (configVersion != config) return;

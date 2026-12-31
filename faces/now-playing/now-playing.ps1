@@ -61,5 +61,5 @@ $script:Beat = 0
 Start-Face {
     $p = $null; try { $p = Get-Playing } catch { $script:Manager = $null; throw }; $script:Beat++
     if (-not $p) { Clear-Face $null; Fill-Down 0 0 64 64 (30, 16, 44) (10, 8, 20); Draw-Art $Note 20 8 @{ w = (255, 90, 140) } 3; Write-Middle 'NOTHING' 39 $Mid $White; Write-Middle 'IS PLAYING' 50 $Small $Gray; Save-Face $env:FACE_OUTPUT; return 3 }
-    Show-Playing $p $script:Beat; Save-Face $env:FACE_OUTPUT; if ($p.On -and $Style -ne 'cover') { return 1.5 }; return 3
+    Show-Playing $p $script:Beat; Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1.5 }; if ($p.On -and $Style -ne 'cover') { return 6 }; return 3
 } 'MUSIC' (190, 40, 110) "Windows doesn't say what is playing. Windows 10 or newer is needed." 5

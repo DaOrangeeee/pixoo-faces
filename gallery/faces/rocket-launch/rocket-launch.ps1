@@ -494,5 +494,5 @@ Start-Face {
     } else {
         Draw-Pad $(if ($up) { [Math]::Min(48, 6 + (-$left) / 6) } else { 0 }) ($up -or $left -lt 6 -and $l.Exact) $script:Beat; Write-Clear $clock 2 3 $(if ((Get-Width $clock $Mid) -le 44) { $Mid } else { $Small }) $(if ($soon) { 255, 150, 90 } else { $Yellow }); $y = 14; foreach ($t in (Split-Lines $l.Rocket $Small 44 2)) { Write-Clear $t 2 $y $Small $White; $y += 7 }; $y += 2; foreach ($t in (Split-Lines $l.Mission $Small 42 $(if ($y -gt 25) { 2 } else { 3 }))) { Write-Clear $t 2 $y $Small (150, 200, 255); $y += 7 }; Write-Clear (Limit-Name $l.Place $Small 60) 2 58 $Small (200, 196, 224)
     }
-    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($up) { return 2 }; if ($l.Exact -and $left -lt 3600) { return 1 }; return [Math]::Max(5, 60 - $now.Second)
+    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($up) { return 5 }; if ($l.Exact -and $left -lt 60) { return 1 }; if ($l.Exact -and $left -lt 3600) { return [Math]::Min(15, $left - 59) }; return [Math]::Max(5, 60 - $now.Second)
 } 'LAUNCHES' (70, 60, 170) "Can't get the launches right now. Trying again by itself."

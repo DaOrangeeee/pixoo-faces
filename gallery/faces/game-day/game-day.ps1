@@ -838,7 +838,7 @@ Start-Face {
     $on = @($script:Games | Where-Object { $_.State -eq 'in' })[0]; $ahead = @($script:Games | Where-Object { $_.State -eq 'pre' -and $Dead -notcontains $_.Status -and ($_.Utc -gt $now.AddHours(-6)) })[0]; $done = @($script:Games | Where-Object { $_.Done })[-1]; $wait = 60
     $pick = if ($on) { $on } elseif ($done -and $done.Utc -gt $now.AddHours(-9)) { $done } else { $null }
     if ($pick) { if ($Look -eq 'board') { Show-Stadium $pick 0 1 } else { Show-Colors $pick 0 1 }; $wait = if ($on) { $LiveTeam } else { 120 } }
-    elseif ($ahead) { Show-Next $ahead; $left = ($ahead.Utc - $now).TotalSeconds; $wait = if ($left -lt 3600 -and $ahead.Known) { if ($left -le 0) { $LiveTeam } else { 1 } } else { 60 - [datetime]::Now.Second } }
+    elseif ($ahead) { Show-Next $ahead; $left = ($ahead.Utc - $now).TotalSeconds; $wait = if ($left -lt 3600 -and $ahead.Known) { if ($left -le 0) { $LiveTeam } elseif ($left -lt 60) { 1 } else { [Math]::Min(15, $left - 59) } } else { 60 - [datetime]::Now.Second } }
     elseif ($done) { if ($Look -eq 'board') { Show-Stadium $done 0 1 } else { Show-Colors $done 0 1 }; $wait = 600 }
     else { Show-Notice $Title $BarColors[$Kind] ('NO GAMES', 'SET YET'); $wait = 600 }
     Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; return [Math]::Max(1, $wait)

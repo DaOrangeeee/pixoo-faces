@@ -1,14 +1,11 @@
-18 new useful faces, and a login that lasts.
+Easier on your Pixoo, in time for New Year.
 
-- **Every day:** calendar, countdown, reminders, world clock, moon and sun, weather warnings
-- **From your PC:** the song that is playing, and how busy the PC is
-- **News and money:** headlines, crypto prices, stock prices
-- **Sports:** standings of any league or conference, and a countdown to your team's next game that turns into the live score
-- **Games and streaming:** free games, who's live on Twitch, YouTube subscribers
-- **Space:** the next rocket launch, and where the space station is
-- **Login:** you stay logged in when the login server or your internet has a bad moment
+- **Fixed:** a face that changes nonstop, like a very busy Twitch chat, could send so many pictures that the Pixoo seemed to freeze. Such faces now settle at one picture every few seconds, always with the newest content. What you pick yourself still shows at once
+- **Countdown:** counts the seconds in the last minute and updates less often before that
 
-The new faces are under Get faces. Most come in two or more styles.
+If your Pixoo doesn't answer, unplug it for 10 seconds. The app finds it again by itself.
+
+**Have the new faces already?** Open Get faces and choose Update on Countdown, Now playing, PC monitor, Rocket launch and Game day.
 
 **New here?** Download `PixooFaces.zip` below, right-click it, choose Extract All, then double-click Pixoo Faces. If Windows says it protected your PC, choose More info, then Run anyway.
 

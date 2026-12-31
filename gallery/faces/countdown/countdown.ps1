@@ -526,7 +526,7 @@ Start-Face {
         elseif ($Look -eq 'birthday') { Write-Best 'HAPPY' 6 $Yellow; Write-Best 'BIRTHDAY' 16 $White; if ($Name) { Write-Best $Name 28 $White } }
         elseif ($Look -eq 'holiday' -and -not $Name) { Write-Best 'MERRY' 10 $Yellow; Write-Best 'CHRISTMAS' 21 $White }
         else { Write-Best $What 10 $White; Write-Best 'IS HERE' 22 $Yellow }
-        Save-Face $env:FACE_OUTPUT; return 1.5
+        Save-Face $env:FACE_OUTPUT; return 6
     }
     Write-Best $What 2 $White
     if ($left.TotalHours -ge 24) {
@@ -535,5 +535,7 @@ Start-Face {
     }
     if ($left.TotalHours -ge 1) { $t = '{0}:{1:00}' -f [Math]::Floor($left.TotalHours), $left.Minutes; Write-Number $t 14 2; $w = 'HOURS LEFT'; Write-Clear $w (Get-Middle $w $Small) 31 $Small $Yellow; Save-Face $env:FACE_OUTPUT; return [Math]::Max(1, 60 - $now.Second) }
     $s = [int][Math]::Ceiling($left.TotalSeconds); if ($s -le 60) { $k = if ($Look -eq 'birthday') { 3 } else { 4 }; Write-Number ([string]$s) 12 $k; if ($k -eq 3) { Write-Clear 'SECONDS' (Get-Middle 'SECONDS' $Small) 36 $Small $Yellow } } else { Write-Number ('{0}:{1:00}' -f [Math]::Floor($s / 60), ($s % 60)) 14 2; Write-Clear 'MINUTES' (Get-Middle 'MINUTES' $Small) 31 $Small $Yellow }
-    Save-Face $env:FACE_OUTPUT; return 1 - (Get-Now).Millisecond / 1000 + 0.02
+    # every second only in the last minute; a Pixoo can freeze when that goes on for long
+    $most = if ($s -gt 60) { [Math]::Min(15.0, $left.TotalSeconds - 60) } else { 1.0 }; $wait = $left.TotalSeconds % 15; if ($s -gt 60) { if ($wait -lt 0.3) { $wait += 15 } } else { $wait = 1 - (Get-Now).Millisecond / 1000 }
+    Save-Face $env:FACE_OUTPUT; return [Math]::Max(0.2, [Math]::Min($most, $wait) + 0.02)
 } 'COUNTDOWN' (120, 60, 200) "Can't draw the countdown right now."

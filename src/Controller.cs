@@ -264,7 +264,7 @@ namespace PixooFaces
         }
 
         /// <summary>Puts a face's own picture on, unless an alert covers it; then it follows right after.</summary>
-        void Put(FaceImage i) { image = i; if (alert == null && tryOut == null && i != null) Link.Show(i); }
+        void Put(FaceImage i, bool mayWait) { image = i; if (alert == null && tryOut == null && i != null) Link.Show(i, mayWait); }
 
         /// <summary>What is wrong with the face that is on, in plain words, or null.</summary>
         public string FaceProblem
@@ -367,7 +367,7 @@ namespace PixooFaces
                 running = f;
                 if (f == null) return;                  // the last picture stays on; it comes back by itself
                 Log.Write("Face: " + f.Id);
-                Put(f.IsScript ? live[f.Id].Image : f.Picture);
+                Put(f.IsScript ? live[f.Id].Image : f.Picture, false);
             }
         }
 
@@ -388,7 +388,7 @@ namespace PixooFaces
                 {
                     if (!mine() || i.SameAs(l.Image)) return;
                     l.Image = i;
-                    if (ReferenceEquals(running, f)) Put(i);
+                    if (ReferenceEquals(running, f)) Put(i, image != null);       // a face's first picture never waits
                 }
                 try { i.SavePng(LastPicture(f.Id)); } catch (Exception e) { Log.Write("Preview not kept: " + e.Message); }
                 Raise();

@@ -511,5 +511,5 @@ function Show-Bars($now) {
 if (-not $TestWeb) { [void](Get-Busy); Start-Sleep -Milliseconds 700 }
 Start-Face {
     $now = Get-Busy; for ($i = 0; $i -lt 4; $i++) { $script:Seen[$i] = @(@($script:Seen[$i]) + $(if ($null -eq $now[$i]) { 0.0 } else { [double]$now[$i] }) | Select-Object -Last 64) }
-    if ($Style -eq 'dials') { Show-Dials $now } elseif ($Style -eq 'bars') { Show-Bars $now } else { Show-Graphs $now }; Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 0.2 }; return 3
+    if ($Style -eq 'dials') { Show-Dials $now } elseif ($Style -eq 'bars') { Show-Bars $now } else { Show-Graphs $now }; Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 0.2 }; return 6
 } 'PC MONITOR' (40, 90, 190) "Windows doesn't say how busy this PC is." 10
