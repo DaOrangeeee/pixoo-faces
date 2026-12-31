@@ -1,0 +1,58 @@
+{
+  "name": "World clock",
+  "description": "The time in up to four cities, in three styles.",
+  "category": "Time and weather",
+  "script": "world-clock.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "sky",
+      "options": [
+        {
+          "value": "sky",
+          "label": "Sky colors",
+          "picture": "styles/sky.png"
+        },
+        {
+          "value": "dials",
+          "label": "Round clocks",
+          "picture": "styles/dials.png"
+        },
+        {
+          "value": "board",
+          "label": "Airport board",
+          "picture": "styles/board.png"
+        }
+      ]
+    },
+    {
+      "name": "CITY1",
+      "label": "City",
+      "type": "text",
+      "default": "",
+      "help": "Add the state or country if there are several, like Portland, Maine.",
+      "required": true
+    },
+    {
+      "name": "CITY2",
+      "label": "Second city",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "name": "CITY3",
+      "label": "Third city",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "name": "CITY4",
+      "label": "Fourth city",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+SUBSCRIBERS FACE FOR PIXOO FACES
+
+Shows the subscribers of a YouTube channel. Google wants every app to use
+a key for this. The key is free and needs no payment card. If you already
+made one for the YouTube live chat face, you can use the same one.
+
+1. MAKE A GOOGLE PROJECT
+   Go to https://console.cloud.google.com and sign in with any Google account.
+   At the top, open the project list, choose New project, name it Pixoo and
+   choose Create. Then make sure Pixoo is the project shown at the top.
+
+2. TURN ON YOUTUBE
+   Search at the top for "YouTube Data API v3", open it and choose Enable.
+
+3. GET THE KEY
+   Open the menu, APIs & Services, Credentials. Choose Create credentials,
+   API key, and copy the key.
+   Better safe: edit the key and, under API restrictions, allow only
+   YouTube Data API v3. If Google asks for a restriction, choose that one.
+
+4. GIVE IT TO THE APP
+   In Pixoo Faces, choose Set up on this face. Type the channel, like @name,
+   paste the key and choose Save. Don't share the key.
+
+GOOD TO KNOW
+- YouTube rounds the number for everyone: a channel with 12,345 subscribers
+  shows 12,300.

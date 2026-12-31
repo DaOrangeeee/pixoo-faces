@@ -1,0 +1,43 @@
+{
+  "name": "Space station",
+  "description": "Where the International Space Station is right now, over a world map with day and night. Two styles.",
+  "category": "Other",
+  "script": "space-station.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "map",
+      "options": [
+        {
+          "value": "map",
+          "label": "World map",
+          "picture": "styles/map.png"
+        },
+        {
+          "value": "globe",
+          "label": "Globe",
+          "picture": "styles/globe.png"
+        }
+      ]
+    },
+    {
+      "name": "UNITS",
+      "label": "Height in",
+      "type": "choice",
+      "default": "mi",
+      "options": [
+        {
+          "value": "mi",
+          "label": "Miles"
+        },
+        {
+          "value": "km",
+          "label": "Kilometers"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+    "name":  "Moon and sun",
+    "description":  "Tonight\u0027s real moon, days to the next full moon, sunrise and sunset. Three styles.",
+    "category":  "Time and weather",
+    "script":  "moon-and-sun.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "CITY",
+                         "label":  "City",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Add the state or country if there are several, like Portland, Maine.",
+                         "required":  true
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "both",
+                         "options":  [
+                                         {
+                                             "value":  "both",
+                                             "label":  "Moon and sun",
+                                             "picture":  "styles/both.png"
+                                         },
+                                         {
+                                             "value":  "moon",
+                                             "label":  "Big moon",
+                                             "picture":  "styles/moon.png"
+                                         },
+                                         {
+                                             "value":  "sun",
+                                             "label":  "Sun path",
+                                             "picture":  "styles/sun.png"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

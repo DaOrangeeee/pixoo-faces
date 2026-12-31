@@ -1,0 +1,40 @@
+{
+    "name":  "Game day",
+    "description":  "A countdown to your team\u0027s next game that turns into the live score. All seven leagues. Two styles.",
+    "category":  "Sports",
+    "script":  "game-day.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "TEAM",
+                         "label":  "Team",
+                         "type":  "choice",
+                         "default":  "",
+                         "options":  "teams.json",
+                         "required":  true
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "banner",
+                         "options":  [
+                                         {
+                                             "value":  "banner",
+                                             "label":  "Team colors",
+                                             "picture":  "styles/banner.png"
+                                         },
+                                         {
+                                             "value":  "board",
+                                             "label":  "Stadium board",
+                                             "picture":  "styles/board.png"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

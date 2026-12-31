@@ -1,0 +1,252 @@
+{
+    "name":  "Reminders",
+    "description":  "Trash day, plants, pills or bills. Shows the next one and pops up when it is time. Three styles.",
+    "category":  "Time and weather",
+    "script":  "reminders.ps1",
+    "preview":  "preview.gif",
+    "alertSeconds":  20,
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "card",
+                         "options":  [
+                                         {
+                                             "value":  "card",
+                                             "label":  "Card",
+                                             "picture":  "styles/card.png"
+                                         },
+                                         {
+                                             "value":  "note",
+                                             "label":  "Sticky note",
+                                             "picture":  "styles/note.png"
+                                         },
+                                         {
+                                             "value":  "list",
+                                             "label":  "All of them",
+                                             "picture":  "styles/list.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "TEXT1",
+                         "label":  "First reminder",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Like Take out the trash. Words like trash, plants, pills, dog, rent, call and gym get their own picture.",
+                         "required":  true
+                     },
+                     {
+                         "name":  "DAYS1",
+                         "label":  "When",
+                         "type":  "choice",
+                         "default":  "every",
+                         "options":  [
+                                         {
+                                             "value":  "every",
+                                             "label":  "Every day"
+                                         },
+                                         {
+                                             "value":  "weekdays",
+                                             "label":  "Monday to Friday"
+                                         },
+                                         {
+                                             "value":  "weekends",
+                                             "label":  "Weekends"
+                                         },
+                                         {
+                                             "value":  "0",
+                                             "label":  "Sunday"
+                                         },
+                                         {
+                                             "value":  "1",
+                                             "label":  "Monday"
+                                         },
+                                         {
+                                             "value":  "2",
+                                             "label":  "Tuesday"
+                                         },
+                                         {
+                                             "value":  "3",
+                                             "label":  "Wednesday"
+                                         },
+                                         {
+                                             "value":  "4",
+                                             "label":  "Thursday"
+                                         },
+                                         {
+                                             "value":  "5",
+                                             "label":  "Friday"
+                                         },
+                                         {
+                                             "value":  "6",
+                                             "label":  "Saturday"
+                                         },
+                                         {
+                                             "value":  "first",
+                                             "label":  "The 1st of the month"
+                                         },
+                                         {
+                                             "value":  "fifteenth",
+                                             "label":  "The 15th of the month"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "TIME1",
+                         "label":  "Time",
+                         "type":  "text",
+                         "default":  "7:00 PM",
+                         "help":  "Like 7:00 PM."
+                     },
+                     {
+                         "name":  "TEXT2",
+                         "label":  "Second reminder",
+                         "type":  "text",
+                         "default":  ""
+                     },
+                     {
+                         "name":  "DAYS2",
+                         "label":  "When",
+                         "type":  "choice",
+                         "default":  "every",
+                         "options":  [
+                                         {
+                                             "value":  "every",
+                                             "label":  "Every day"
+                                         },
+                                         {
+                                             "value":  "weekdays",
+                                             "label":  "Monday to Friday"
+                                         },
+                                         {
+                                             "value":  "weekends",
+                                             "label":  "Weekends"
+                                         },
+                                         {
+                                             "value":  "0",
+                                             "label":  "Sunday"
+                                         },
+                                         {
+                                             "value":  "1",
+                                             "label":  "Monday"
+                                         },
+                                         {
+                                             "value":  "2",
+                                             "label":  "Tuesday"
+                                         },
+                                         {
+                                             "value":  "3",
+                                             "label":  "Wednesday"
+                                         },
+                                         {
+                                             "value":  "4",
+                                             "label":  "Thursday"
+                                         },
+                                         {
+                                             "value":  "5",
+                                             "label":  "Friday"
+                                         },
+                                         {
+                                             "value":  "6",
+                                             "label":  "Saturday"
+                                         },
+                                         {
+                                             "value":  "first",
+                                             "label":  "The 1st of the month"
+                                         },
+                                         {
+                                             "value":  "fifteenth",
+                                             "label":  "The 15th of the month"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "TIME2",
+                         "label":  "Time",
+                         "type":  "text",
+                         "default":  "7:00 PM"
+                     },
+                     {
+                         "name":  "TEXT3",
+                         "label":  "Third reminder",
+                         "type":  "text",
+                         "default":  ""
+                     },
+                     {
+                         "name":  "DAYS3",
+                         "label":  "When",
+                         "type":  "choice",
+                         "default":  "every",
+                         "options":  [
+                                         {
+                                             "value":  "every",
+                                             "label":  "Every day"
+                                         },
+                                         {
+                                             "value":  "weekdays",
+                                             "label":  "Monday to Friday"
+                                         },
+                                         {
+                                             "value":  "weekends",
+                                             "label":  "Weekends"
+                                         },
+                                         {
+                                             "value":  "0",
+                                             "label":  "Sunday"
+                                         },
+                                         {
+                                             "value":  "1",
+                                             "label":  "Monday"
+                                         },
+                                         {
+                                             "value":  "2",
+                                             "label":  "Tuesday"
+                                         },
+                                         {
+                                             "value":  "3",
+                                             "label":  "Wednesday"
+                                         },
+                                         {
+                                             "value":  "4",
+                                             "label":  "Thursday"
+                                         },
+                                         {
+                                             "value":  "5",
+                                             "label":  "Friday"
+                                         },
+                                         {
+                                             "value":  "6",
+                                             "label":  "Saturday"
+                                         },
+                                         {
+                                             "value":  "first",
+                                             "label":  "The 1st of the month"
+                                         },
+                                         {
+                                             "value":  "fifteenth",
+                                             "label":  "The 15th of the month"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "TIME3",
+                         "label":  "Time",
+                         "type":  "text",
+                         "default":  "7:00 PM"
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "Pop up when it is time",
+                         "type":  "switch",
+                         "default":  "1",
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

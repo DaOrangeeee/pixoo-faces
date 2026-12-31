@@ -1,0 +1,12 @@
+STOCK PRICES FOR PIXOO FACES
+
+The prices come from finnhub.io. You need your own key, which is free.
+
+1. Open finnhub.io and choose Get free API key.
+2. Sign up with your e-mail. The free plan is enough, and you don't need a card.
+3. Copy the API key from your dashboard.
+4. In Pixoo Faces open the ... menu of the face, choose Set up, paste the key and type your symbols, like AAPL, MSFT, SPY.
+
+GOOD TO KNOW
+The app encrypts the key on this PC and only this face gets it.
+The free plan covers United States stocks and funds. Prices can be a little late. This is no advice to buy or sell anything.

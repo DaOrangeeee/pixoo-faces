@@ -1,0 +1,48 @@
+{
+  "name": "Stock prices",
+  "description": "Prices of up to eight US stocks and funds. Needs a free key; the guide shows how to get one. Three styles.",
+  "category": "Other",
+  "script": "stock-prices.ps1",
+  "preview": "preview.gif",
+  "guide": "READ ME.txt",
+  "keys": [
+    {
+      "name": "FINNHUB_KEY",
+      "label": "Finnhub API key",
+      "help": "Free from finnhub.io. Open the guide for the steps."
+    }
+  ],
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "list",
+      "options": [
+        {
+          "value": "list",
+          "label": "List",
+          "picture": "styles/list.png"
+        },
+        {
+          "value": "big",
+          "label": "One at a time",
+          "picture": "styles/big.png"
+        },
+        {
+          "value": "tiles",
+          "label": "Colored tiles",
+          "picture": "styles/tiles.png"
+        }
+      ]
+    },
+    {
+      "name": "SYMBOLS",
+      "label": "Symbols",
+      "type": "text",
+      "default": "",
+      "help": "Up to eight, like AAPL, MSFT, SPY.",
+      "required": true
+    }
+  ]
+}

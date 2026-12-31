@@ -1,0 +1,40 @@
+{
+  "name": "Rocket launch",
+  "description": "A countdown to the next rocket launch in the world, with a pop-up before it lifts off. Three styles.",
+  "category": "Other",
+  "script": "rocket-launch.ps1",
+  "preview": "preview.gif",
+  "alertSeconds": 12,
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "pad",
+      "options": [
+        {
+          "value": "pad",
+          "label": "Launch pad",
+          "picture": "styles/pad.png"
+        },
+        {
+          "value": "clock",
+          "label": "Big countdown",
+          "picture": "styles/clock.png"
+        },
+        {
+          "value": "list",
+          "label": "Next three",
+          "picture": "styles/list.png"
+        }
+      ]
+    },
+    {
+      "name": "POPUPS",
+      "label": "Pop up 10 minutes before and at liftoff",
+      "type": "switch",
+      "default": "1",
+      "help": "Pop-ups also need Run in background, in the menu of this face."
+    }
+  ]
+}

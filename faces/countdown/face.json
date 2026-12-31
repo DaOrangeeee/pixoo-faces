@@ -1,0 +1,56 @@
+{
+  "name": "Countdown",
+  "description": "Days, hours and minutes to a day you choose. New Year with fireworks, birthdays, trips and more. Five looks.",
+  "category": "Time and weather",
+  "script": "countdown.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "LOOK",
+      "label": "What for",
+      "type": "choice",
+      "default": "newyear",
+      "options": [
+        {
+          "value": "newyear",
+          "label": "New Year",
+          "picture": "styles/newyear.png"
+        },
+        {
+          "value": "birthday",
+          "label": "Birthday",
+          "picture": "styles/birthday.png"
+        },
+        {
+          "value": "trip",
+          "label": "Trip",
+          "picture": "styles/trip.png"
+        },
+        {
+          "value": "holiday",
+          "label": "Christmas",
+          "picture": "styles/holiday.png"
+        },
+        {
+          "value": "plain",
+          "label": "Something else",
+          "picture": "styles/plain.png"
+        }
+      ]
+    },
+    {
+      "name": "DATE",
+      "label": "Date",
+      "type": "text",
+      "default": "",
+      "help": "Like June 14, or 6/14/2027 7:00 PM. Without a year it comes back every year. New Year and Christmas know their own."
+    },
+    {
+      "name": "NAME",
+      "label": "Name to show",
+      "type": "text",
+      "default": "",
+      "help": "Like Mia, or Beach week. Short names are easiest to read."
+    }
+  ]
+}

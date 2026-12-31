@@ -26,26 +26,6 @@ def earth():
         halo = np.exp(-np.clip(far, 0, 99) / 1.7) * (far > 0) * step(-.75, .5, x * sun[0] + y * sun[1] + .1); add(img, '3c8cff', halo * .75); out = down(img, s); stars.draw(out, t, hide=down(edge(far - 1, s), s)[..., 0]); return out
     return frame
 
-@scene('black-hole', 'Black hole', 'Glowing gas races around a black hole that bends the light behind it.', 40, 7)
-def black_hole():
-    s = 4; X, Y = grid(s); shp = X.shape; a = .16; px = (X.ravel() - 32) / 64 * 17.2; py = (32 - Y.ravel()) / 64 * 17.2; tilt = -.3; px, py = px * np.cos(tilt) - py * np.sin(tilt), px * np.sin(tilt) + py * np.cos(tilt); D = 26.
-    # light is followed backwards from the eye, the way gravity bends it
-    e = np.array([0, np.sin(a), -np.cos(a)]); up = np.array([0, np.cos(a), np.sin(a)]); rt = np.array([1., 0, 0]); P = e * D + px[:, None] * rt + py[:, None] * up; V = np.tile(-e, (P.shape[0], 1)); h2 = (np.cross(P, V) ** 2).sum(1); hits = []; gone = np.zeros(P.shape[0], bool); ids = np.arange(P.shape[0])
-    for _ in range(420):
-        r2 = (P * P).sum(1); r = np.sqrt(r2); fell = r < 1.02; gone[ids[fell]] = True; keep = ~fell & ~((r > 28) & ((P * V).sum(1) > 0)); P, V, r, h2, ids = P[keep], V[keep], r[keep], h2[keep], ids[keep]
-        if not len(ids): break
-        dt = np.clip(r * .07, .03, .7)[:, None]; V = V - 1.5 * h2[:, None] * P / r[:, None] ** 5 * dt; Q = P + V * dt; f = P[:, 1] / (P[:, 1] - Q[:, 1] + 1e-12); H = P + (Q - P) * f[:, None]; hr = np.hypot(H[:, 0], H[:, 2]); ok = (P[:, 1] * Q[:, 1] < 0) & (hr > 2.7) & (hr < 10.5)
-        if ok.any(): hits.append((ids[ok], hr[ok], np.arctan2(H[ok, 2], H[ok, 0]), V[ok, 0] * H[ok, 2] - V[ok, 2] * H[ok, 0]))
-        P = Q
-    hole = gone.reshape(shp).astype(float); stars = Field(21, 150, 3); clear = 1 - down(hole, s)[..., 0]
-    def frame(t):
-        col = np.zeros((X.size, 3)); left = np.ones(X.size)
-        for i, r, ph, turn in hits:
-            fast = noise(np.mod(ph / TAU - 2 * t, 1) * 14, r * 1.9, 0, 4, px=14) * .5 + noise(np.mod(ph / TAU - 2 * t, 1) * 26, r * 7, 0, 5, px=26) * .5; slow = noise(np.mod(ph / TAU - t, 1) * 12, r * 1.6, 0, 6, px=12) * .5 + noise(np.mod(ph / TAU - t, 1) * 24, r * 6, 0, 7, px=24) * .5; w = step(4, 7, r); n = fast * (1 - w) + slow * w
-            v = (step(2.7, 3.3, r) * (1 - step(6.5, 10.5, r))) * (.12 + 2.1 * step(.25, .8, n) ** 1.3) * (3.6 / np.maximum(r, 2)) ** .9; dop = 1 + .36 * np.clip(turn / 3.2, -1, 1); v = v * dop ** 1.6; c = ramp(np.clip(v, 0, 1.6), (0, '1a0402'), (.25, '8a2206'), (.55, 'f07818'), (.95, 'ffd27a'), (1.4, 'fffaf0')); al = np.clip(v * 1.9, 0, 1); col[i] += c * (al * left[i])[:, None]; left[i] *= 1 - al * .85
-        img = col.reshape(shp + (3,)); glow(img, X, Y, 32, 32, 24, 'c2410c', .05); img[hole > 0] = np.where((left.reshape(shp)[hole > 0] < .98)[:, None], img[hole > 0], 0); o = expose(img * 1.9, s, 1.4, .4, 1.1) * (1 - .9 * (1 - clear) * (1 - np.clip(down(img, s).max(-1) * 4, 0, 1)))[..., None]; return stars.draw(o, t, hide=np.clip(1 - clear + o.max(-1) * 2, 0, 1))
-    return frame
-
 @scene('rocket', 'Rocket', 'A rocket on its way up, out of the clouds and into the stars.', 36, 7)
 def rocket():
     s = 4; X, Y = grid(s); rnd = np.random.default_rng(5); st = [(rnd.uniform(0, 64), rnd.uniform(0, 64), int(rnd.choice([1, 1, 2, 3])), rnd.uniform(.4, 1)) for _ in range(46)]

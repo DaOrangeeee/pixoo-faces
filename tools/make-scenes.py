@@ -19,7 +19,7 @@ def write(path, frames, cs):
         d = lzw.lzw(f.tolist(), 8); o += b'\x21\xF9\x04\x04' + struct.pack('<H', cs) + b'\0\0\x2C' + struct.pack('<HHHHB', 0, 0, 64, 64, 0) + b'\x08' + b''.join(bytes([len(d[i:i + 255])]) + d[i:i + 255] for i in range(0, len(d), 255)) + b'\0'
     open(path, 'wb').write(o + b'\x3B'); return len(o)
 # how strongly the last step brings out small and large detail
-HOW = {'earth': (.9, .3, 1.15), 'aurora': (.7, .4, 1.2), 'gas-giant': (.8, .25, 1.2), 'black-hole': (.6, .2, 1.1), 'rocket': (.35, .12, 1.12), 'astronaut': (.35, .12, 1.12), 'mars-base': (.35, .15, 1.1), 'warp-speed': (.3, .1, 1.2), 'solar-system': (.45, .15, 1.15), 'moonrise': (.6, .2, 1.1), 'galaxy-collision': (.6, .2, 1.35)}
+HOW = {'earth': (.9, .3, 1.15), 'aurora': (.7, .4, 1.2), 'gas-giant': (.8, .25, 1.2), 'rocket': (.35, .12, 1.12), 'astronaut': (.35, .12, 1.12), 'mars-base': (.35, .15, 1.1), 'warp-speed': (.3, .1, 1.2), 'solar-system': (.45, .15, 1.15), 'moonrise': (.6, .2, 1.1)}
 def some(job):
     """Draws a few frames of one scene."""
     name, which, n = job; draw = next(a for a in kit.ALL if a[0] == name)[5](); return [kit.crisp(np.clip(draw(f / n), 0, 1), *HOW.get(name, (.55, .25))).astype(np.float32) for f in which]

@@ -1,0 +1,35 @@
+# The next rocket launch in the world, for the Pixoo Faces app. Free from thespacedevs.com (Launch Library), no account or key. With "Run in background" on, it pops up before a launch.
+. "$PSScriptRoot\..\_shared\base.ps1"
+. "$PSScriptRoot\..\_shared\more.ps1"
+$Style = Get-Setting 'STYLE' 'pad'; $PopUps = (Get-Setting 'POPUPS' '1') -eq '1'         # pad, clock or list
+$Feed = 'https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=6&mode=list&hide_recent_previous=false'; if ($TestWeb) { $Feed = "$TestWeb/launch" }
+$script:List = $null; $script:AskAt = [datetime]::MinValue; $script:Told = @{}
+function Update-Launches {
+    $script:List = @(@(foreach ($l in (Get-Feed $Feed).results) { $p = ([string]$l.name).Split('|'); $at = Read-Utc ([string]$l.net); $exact = $true; if ($l.net_precision -and [string]$l.net_precision.name -notin 'Second', 'Minute', 'Hour') { $exact = $false }; @{ Rocket = (Get-Plain ($p[0].Trim() -replace ' Block 5| \d+[A-Z]?/[A-Z].*$', '')); Mission = (Get-Plain $(if ($p.Count -gt 1) { $p[1].Trim() } else { 'Unknown' })); At = $at; Exact = $exact; Place = (Get-Plain (([string]$l.location).Split(',')[0])); State = [string]$l.status.abbrev } }) | Sort-Object { $_.At })
+}
+$Rocket = '...w...', '..www..', '..wwg..', '.wwwgg.', '.wwwgg.', '.wbbgg.', '.wbbgg.', '.wwwgg.', '.wwwgg.', '.wwwgg.', '.rrrqq.', '.wwwgg.', '.wwwgg.', '.wwwgg.', '.wwwgg.', '.wwwgg.', '.rrrqq.', 'rwwwggq', 'rwwwggq', 'rrdddqq'
+$RocketColors = @{ w = (244, 246, 252); g = (164, 172, 196); b = (70, 170, 240); r = (226, 60, 56); q = (150, 30, 44); d = (60, 64, 84) }
+function Draw-Fire($x, $y, [int]$beat) { for ($j = 0; $j -lt 14; $j++) { $w = 3.4 * (1 - $j / 15.0) + 0.8 * [Math]::Sin($j * 1.7 + $beat); for ($k = -4; $k -le 4; $k++) { $a = $w + 0.6 - [Math]::Abs($k); if ($a -gt 0) { Set-Dot ($x + $k) ($y + $j) $(if ([Math]::Abs($k) -lt $w * 0.4) { 255, 250, 210 } elseif ($j -lt 7) { 255, 190, 60 } else { 255, 110, 30 }) $a } } } }
+function Draw-Pad([double]$rise, [bool]$fire, [int]$beat) {
+    Fill-Down 0 0 64 64 (8, 10, 40) (90, 50, 120); foreach ($p in (4, 5), (20, 3), (33, 9), (44, 2), (58, 12), (12, 18), (28, 22), (6, 33)) { Set-Dot $p[0] $p[1] (255, 255, 255) 0.75 }
+    Fill-Box 0 57 64 7 (28, 26, 50); Fill-Box 44 54 17 3 (84, 88, 112); if ($rise -lt 4) { for ($y = 27; $y -lt 54; $y += 3) { Fill-Box 57 $y 4 1 (130, 70, 70) }; Fill-Box 57 25 1 29 (190, 90, 80); Fill-Box 60 25 1 29 (190, 90, 80); Fill-Box 55 35 2 1 (190, 90, 80) }
+    $y = 34 - [int]$rise; if ($fire) { Draw-Fire 51 ($y + 20) $beat; foreach ($k in 0..7) { Fill-Disc (39 + $k * 3.5) (57 + ($k * 5 + $beat) % 3) 3.6 (214, 206, 226) 0.75 } }; Draw-Art $Rocket 48 $y $RocketColors
+}
+function Get-Clock($l, [datetime]$now) { $t = $l.At - $now; if (-not $l.Exact) { return Format-Day $l.At.ToLocalTime() }; if ($t.TotalSeconds -le 0) { return 'LIFTOFF' }; if ($t.TotalMinutes -lt 60) { return 'T-{0}:{1:00}' -f [Math]::Floor($t.TotalMinutes), $t.Seconds }; if ($t.TotalHours -lt 48) { return 'T-{0}H {1}M' -f [Math]::Floor($t.TotalHours), $t.Minutes }; return "T-$([Math]::Floor($t.TotalDays)) DAYS" }
+$script:Beat = 0
+Start-Face {
+    if (-not $script:List -or [datetime]::UtcNow -ge $script:AskAt) { try { Update-Launches; $script:AskAt = [datetime]::UtcNow.AddSeconds($(if ($TestWeb) { 1 } else { 1200 })) } catch { if ($null -eq $script:List) { throw }; $script:AskAt = [datetime]::UtcNow.AddSeconds(600) } }
+    $now = Get-UtcNow; $script:Beat++; $next = @($script:List | Where-Object { $_.At -gt $now.AddMinutes(-10) -and ($_.At -gt $now -or ($_.Exact -and $_.State -notin 'TBD', 'TBC', 'Hold'))}); if (-not $next.Count) { Show-Notice 'LAUNCHES' (70, 60, 170) ('NONE', 'PLANNED'); if ($TestWeb) { return 1 }; return 600 }
+    $l = $next[0]; $left = ($l.At - $now).TotalSeconds; $up = $left -le 0; $soon = $l.Exact -and $left -lt 600; $clock = Get-Clock $l $now
+    if ($PopUps -and $l.Exact -and $l.State -in 'Go', 'TBC', 'In Flight', 'Success') { foreach ($m in @('soon', 600), @('now', 0)) { $k = "$($l.Rocket)|$($l.At.Date)|$($m[0])"; if ($left -le $m[1] -and $left -gt $(if ($m[1]) { 60 } else { -120 }) -and -not $script:Told[$k]) { $script:Told[$k] = $true; Clear-Face $null; Draw-Pad $(if ($m[1]) { 0 } else { 9 }) (-not $m[1]) 1; Write-Text 'LAUNCH' 2 4 $Mid $White; Write-Text $(if ($m[1]) { "IN $([Math]::Ceiling($left / 60)) MIN" } else { 'NOW' }) 2 14 $Small $Yellow; $y = 26; foreach ($t in (Split-Lines $l.Rocket $Small 42 3)) { Write-Clear $t 2 $y $Small $White; $y += 7 }; Send-Alert } } }
+    Clear-Face $null
+    if ($Style -eq 'list') {
+        Clear-Face (10, 10, 30); Show-Bar 'LAUNCHES' '' (70, 60, 170); $y = 10; foreach ($x in @($next | Select-Object -First 3)) { $c = if ($x -eq $l) { $Yellow } else { 150, 180, 255 }; Fill-Box 0 $y 2 16 $c; Write-Text (Limit-Text (Get-Clock $x $now) $Small 59) 4 ($y + 1) $Small $c; Write-Text (Limit-Name $x.Rocket $Small 59) 4 ($y + 9) $Small $White; $y += 18 }
+    } elseif ($Style -eq 'clock') {
+        Fill-Down 0 0 64 64 (10, 8, 30) (50, 20, 80); for ($n = 0; $n -lt 18; $n++) { Set-Dot (($n * 29 + 7) % 64) (($n * 17 + 3) % 64) (255, 255, 255) 0.4 }; $t = $l.At - $now; $a, $b = if ($up) { 'LIFT', 'OFF' } elseif (-not $l.Exact) { $l.At.ToLocalTime().ToString('MMM', $Inv).ToUpperInvariant(), $l.At.ToLocalTime().ToString('%d', $Inv) } elseif ($t.TotalHours -ge 48) { [string][int][Math]::Floor($t.TotalDays), 'DAYS' } elseif ($t.TotalMinutes -ge 60) { ('{0}:{1:00}' -f [Math]::Floor($t.TotalHours), $t.Minutes), 'HOURS' } else { ('{0}:{1:00}' -f [Math]::Floor($t.TotalMinutes), $t.Seconds), 'MINUTES' }
+        Write-Middle 'NEXT LAUNCH' 3 $Small (170, 180, 230); $s = if ((Get-Width $a $Big) * 3 -le 56) { 3 } else { 2 }; Write-Clear $a (Get-Middle $a $Big $s) $(if ($s -eq 3) { 11 } else { 14 }) $Big $(if ($soon) { 255, 150, 90 } else { $White }) $s; Write-Clear $b (Get-Middle $b $Small) 34 $Small $Yellow; $r = Limit-Name $l.Rocket $Small 62; Write-Clear $r (Get-Middle $r $Small) 43 $Small $White; $r = Limit-Name $l.Mission $Small 62; Write-Clear $r (Get-Middle $r $Small) 50 $Small (150, 200, 255); $r = Limit-Name $l.Place $Small 62; Write-Clear $r (Get-Middle $r $Small) 57 $Small $Gray
+    } else {
+        Draw-Pad $(if ($up) { [Math]::Min(48, 6 + (-$left) / 6) } else { 0 }) ($up -or $left -lt 6 -and $l.Exact) $script:Beat; Write-Clear $clock 2 3 $(if ((Get-Width $clock $Mid) -le 44) { $Mid } else { $Small }) $(if ($soon) { 255, 150, 90 } else { $Yellow }); $y = 14; foreach ($t in (Split-Lines $l.Rocket $Small 44 2)) { Write-Clear $t 2 $y $Small $White; $y += 7 }; $y += 2; foreach ($t in (Split-Lines $l.Mission $Small 42 $(if ($y -gt 25) { 2 } else { 3 }))) { Write-Clear $t 2 $y $Small (150, 200, 255); $y += 7 }; Write-Clear (Limit-Name $l.Place $Small 60) 2 58 $Small (200, 196, 224)
+    }
+    Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; if ($up) { return 2 }; if ($l.Exact -and $left -lt 3600) { return 1 }; return [Math]::Max(5, 60 - $now.Second)
+} 'LAUNCHES' (70, 60, 170) "Can't get the launches right now. Trying again by itself."

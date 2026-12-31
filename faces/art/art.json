@@ -1,8 +1,4 @@
 {
-  "andromeda": {
-    "name": "Andromeda",
-    "description": "Our big neighbor galaxy, seen from the side, with golden light and dark dust."
-  },
   "aquarium": {
     "name": "Aquarium",
     "description": "Fish, bubbles and swaying plants."
@@ -15,22 +11,6 @@
     "name": "Northern lights",
     "description": "Green and violet lights dance over snowy mountains and a frozen lake."
   },
-  "black-hole": {
-    "name": "Black hole",
-    "description": "Glowing gas races around a black hole that bends the light behind it."
-  },
-  "black-hole-close-up": {
-    "name": "Black hole close-up",
-    "description": "Fiery gas streams around a huge black hole. Made from a ChatGPT picture."
-  },
-  "blue-spiral-galaxy": {
-    "name": "Blue spiral galaxy",
-    "description": "A turning spiral galaxy with bright blue arms and pink clouds. Made from a ChatGPT picture."
-  },
-  "cosmic-cliffs": {
-    "name": "Cosmic cliffs",
-    "description": "Glowing mountains of gas under a deep blue sky full of stars."
-  },
   "deep-space": {
     "name": "Deep space",
     "description": "A ringed planet, its moon and a passing comet."
@@ -39,29 +19,13 @@
     "name": "Earth",
     "description": "Our planet turning in the sunlight, with clouds and city lights at night."
   },
-  "eye-nebula": {
-    "name": "Eye of the sky",
-    "description": "The glowing shells an old star left behind, like a giant eye."
-  },
   "fireplace": {
     "name": "Fireplace",
     "description": "A crackling fire under a mantel."
   },
-  "galaxy-collision": {
-    "name": "Colliding galaxies",
-    "description": "Two galaxies dance around each other and pull out long tails of stars."
-  },
-  "galaxy-dance": {
-    "name": "Galaxy dance",
-    "description": "Two spiral galaxies whirl around each other in blue and pink. Made from a ChatGPT picture."
-  },
   "gas-giant": {
     "name": "Gas giant",
     "description": "Storms race around a huge striped planet with a red spot."
-  },
-  "golden-edge-galaxy": {
-    "name": "Golden galaxy",
-    "description": "A golden galaxy from the edge, cut by a dark lane of dust. Made from a ChatGPT picture."
   },
   "mars-base": {
     "name": "Mars base",
@@ -74,22 +38,6 @@
   "moonrise": {
     "name": "Moon over the sea",
     "description": "A huge moon behind drifting clouds, with its light on the waves."
-  },
-  "nebula-flight": {
-    "name": "Nebula flight",
-    "description": "Fly on and on through colorful clouds and past the stars."
-  },
-  "pillars-of-fire": {
-    "name": "Pillars of fire",
-    "description": "Burning towers of gas in front of a drifting teal glow. Made from a ChatGPT picture."
-  },
-  "purple-galaxy": {
-    "name": "Violet galaxy",
-    "description": "A galaxy in violet and teal, close enough to fill the sky."
-  },
-  "rainbow-nebula": {
-    "name": "Rainbow nebula",
-    "description": "A round nebula in rainbow colors that slowly spreads. Made from a ChatGPT picture."
   },
   "rainy-city": {
     "name": "Rainy city",
@@ -106,18 +54,6 @@
   "solar-system": {
     "name": "Solar system",
     "description": "The planets on their way around the sun."
-  },
-  "sombrero-galaxy": {
-    "name": "Sombrero galaxy",
-    "description": "A glowing galaxy from the edge, cut by a dark ring of dust."
-  },
-  "spiral-galaxy": {
-    "name": "Whirlpool galaxy",
-    "description": "A great spiral galaxy turning, with blue arms and pink star nurseries."
-  },
-  "star-nursery": {
-    "name": "Star nursery",
-    "description": "Tall towers of gas and dust where new stars are born."
   },
   "warp-speed": {
     "name": "Warp speed",

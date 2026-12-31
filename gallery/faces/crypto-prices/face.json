@@ -1,0 +1,373 @@
+{
+    "name":  "Crypto prices",
+    "description":  "Prices of up to four coins with the last 24 hours as a chart. No account needed. Three styles.",
+    "category":  "Other",
+    "script":  "crypto-prices.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "list",
+                         "options":  [
+                                         {
+                                             "value":  "list",
+                                             "label":  "List",
+                                             "picture":  "styles/list.png"
+                                         },
+                                         {
+                                             "value":  "big",
+                                             "label":  "One at a time",
+                                             "picture":  "styles/big.png"
+                                         },
+                                         {
+                                             "value":  "tiles",
+                                             "label":  "Colored tiles",
+                                             "picture":  "styles/tiles.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "COIN1",
+                         "label":  "First coin",
+                         "type":  "choice",
+                         "default":  "BTC",
+                         "options":  [
+                                         {
+                                             "value":  "BTC",
+                                             "label":  "Bitcoin"
+                                         },
+                                         {
+                                             "value":  "ETH",
+                                             "label":  "Ethereum"
+                                         },
+                                         {
+                                             "value":  "SOL",
+                                             "label":  "Solana"
+                                         },
+                                         {
+                                             "value":  "XRP",
+                                             "label":  "XRP"
+                                         },
+                                         {
+                                             "value":  "DOGE",
+                                             "label":  "Dogecoin"
+                                         },
+                                         {
+                                             "value":  "ADA",
+                                             "label":  "Cardano"
+                                         },
+                                         {
+                                             "value":  "AVAX",
+                                             "label":  "Avalanche"
+                                         },
+                                         {
+                                             "value":  "LINK",
+                                             "label":  "Chainlink"
+                                         },
+                                         {
+                                             "value":  "LTC",
+                                             "label":  "Litecoin"
+                                         },
+                                         {
+                                             "value":  "BCH",
+                                             "label":  "Bitcoin Cash"
+                                         },
+                                         {
+                                             "value":  "DOT",
+                                             "label":  "Polkadot"
+                                         },
+                                         {
+                                             "value":  "XLM",
+                                             "label":  "Stellar"
+                                         },
+                                         {
+                                             "value":  "SHIB",
+                                             "label":  "Shiba Inu"
+                                         },
+                                         {
+                                             "value":  "UNI",
+                                             "label":  "Uniswap"
+                                         },
+                                         {
+                                             "value":  "ATOM",
+                                             "label":  "Cosmos"
+                                         },
+                                         {
+                                             "value":  "SUI",
+                                             "label":  "Sui"
+                                         },
+                                         {
+                                             "value":  "PEPE",
+                                             "label":  "Pepe"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "COIN2",
+                         "label":  "Second coin",
+                         "type":  "choice",
+                         "default":  "ETH",
+                         "options":  [
+                                         {
+                                             "value":  "BTC",
+                                             "label":  "Bitcoin"
+                                         },
+                                         {
+                                             "value":  "ETH",
+                                             "label":  "Ethereum"
+                                         },
+                                         {
+                                             "value":  "SOL",
+                                             "label":  "Solana"
+                                         },
+                                         {
+                                             "value":  "XRP",
+                                             "label":  "XRP"
+                                         },
+                                         {
+                                             "value":  "DOGE",
+                                             "label":  "Dogecoin"
+                                         },
+                                         {
+                                             "value":  "ADA",
+                                             "label":  "Cardano"
+                                         },
+                                         {
+                                             "value":  "AVAX",
+                                             "label":  "Avalanche"
+                                         },
+                                         {
+                                             "value":  "LINK",
+                                             "label":  "Chainlink"
+                                         },
+                                         {
+                                             "value":  "LTC",
+                                             "label":  "Litecoin"
+                                         },
+                                         {
+                                             "value":  "BCH",
+                                             "label":  "Bitcoin Cash"
+                                         },
+                                         {
+                                             "value":  "DOT",
+                                             "label":  "Polkadot"
+                                         },
+                                         {
+                                             "value":  "XLM",
+                                             "label":  "Stellar"
+                                         },
+                                         {
+                                             "value":  "SHIB",
+                                             "label":  "Shiba Inu"
+                                         },
+                                         {
+                                             "value":  "UNI",
+                                             "label":  "Uniswap"
+                                         },
+                                         {
+                                             "value":  "ATOM",
+                                             "label":  "Cosmos"
+                                         },
+                                         {
+                                             "value":  "SUI",
+                                             "label":  "Sui"
+                                         },
+                                         {
+                                             "value":  "PEPE",
+                                             "label":  "Pepe"
+                                         },
+                                         {
+                                             "value":  "none",
+                                             "label":  "None"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "COIN3",
+                         "label":  "Third coin",
+                         "type":  "choice",
+                         "default":  "SOL",
+                         "options":  [
+                                         {
+                                             "value":  "BTC",
+                                             "label":  "Bitcoin"
+                                         },
+                                         {
+                                             "value":  "ETH",
+                                             "label":  "Ethereum"
+                                         },
+                                         {
+                                             "value":  "SOL",
+                                             "label":  "Solana"
+                                         },
+                                         {
+                                             "value":  "XRP",
+                                             "label":  "XRP"
+                                         },
+                                         {
+                                             "value":  "DOGE",
+                                             "label":  "Dogecoin"
+                                         },
+                                         {
+                                             "value":  "ADA",
+                                             "label":  "Cardano"
+                                         },
+                                         {
+                                             "value":  "AVAX",
+                                             "label":  "Avalanche"
+                                         },
+                                         {
+                                             "value":  "LINK",
+                                             "label":  "Chainlink"
+                                         },
+                                         {
+                                             "value":  "LTC",
+                                             "label":  "Litecoin"
+                                         },
+                                         {
+                                             "value":  "BCH",
+                                             "label":  "Bitcoin Cash"
+                                         },
+                                         {
+                                             "value":  "DOT",
+                                             "label":  "Polkadot"
+                                         },
+                                         {
+                                             "value":  "XLM",
+                                             "label":  "Stellar"
+                                         },
+                                         {
+                                             "value":  "SHIB",
+                                             "label":  "Shiba Inu"
+                                         },
+                                         {
+                                             "value":  "UNI",
+                                             "label":  "Uniswap"
+                                         },
+                                         {
+                                             "value":  "ATOM",
+                                             "label":  "Cosmos"
+                                         },
+                                         {
+                                             "value":  "SUI",
+                                             "label":  "Sui"
+                                         },
+                                         {
+                                             "value":  "PEPE",
+                                             "label":  "Pepe"
+                                         },
+                                         {
+                                             "value":  "none",
+                                             "label":  "None"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "COIN4",
+                         "label":  "Fourth coin",
+                         "type":  "choice",
+                         "default":  "none",
+                         "options":  [
+                                         {
+                                             "value":  "BTC",
+                                             "label":  "Bitcoin"
+                                         },
+                                         {
+                                             "value":  "ETH",
+                                             "label":  "Ethereum"
+                                         },
+                                         {
+                                             "value":  "SOL",
+                                             "label":  "Solana"
+                                         },
+                                         {
+                                             "value":  "XRP",
+                                             "label":  "XRP"
+                                         },
+                                         {
+                                             "value":  "DOGE",
+                                             "label":  "Dogecoin"
+                                         },
+                                         {
+                                             "value":  "ADA",
+                                             "label":  "Cardano"
+                                         },
+                                         {
+                                             "value":  "AVAX",
+                                             "label":  "Avalanche"
+                                         },
+                                         {
+                                             "value":  "LINK",
+                                             "label":  "Chainlink"
+                                         },
+                                         {
+                                             "value":  "LTC",
+                                             "label":  "Litecoin"
+                                         },
+                                         {
+                                             "value":  "BCH",
+                                             "label":  "Bitcoin Cash"
+                                         },
+                                         {
+                                             "value":  "DOT",
+                                             "label":  "Polkadot"
+                                         },
+                                         {
+                                             "value":  "XLM",
+                                             "label":  "Stellar"
+                                         },
+                                         {
+                                             "value":  "SHIB",
+                                             "label":  "Shiba Inu"
+                                         },
+                                         {
+                                             "value":  "UNI",
+                                             "label":  "Uniswap"
+                                         },
+                                         {
+                                             "value":  "ATOM",
+                                             "label":  "Cosmos"
+                                         },
+                                         {
+                                             "value":  "SUI",
+                                             "label":  "Sui"
+                                         },
+                                         {
+                                             "value":  "PEPE",
+                                             "label":  "Pepe"
+                                         },
+                                         {
+                                             "value":  "none",
+                                             "label":  "None"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "MONEY",
+                         "label":  "Currency",
+                         "type":  "choice",
+                         "default":  "USD",
+                         "options":  [
+                                         {
+                                             "value":  "USD",
+                                             "label":  "US dollar"
+                                         },
+                                         {
+                                             "value":  "EUR",
+                                             "label":  "Euro"
+                                         },
+                                         {
+                                             "value":  "GBP",
+                                             "label":  "British pound"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

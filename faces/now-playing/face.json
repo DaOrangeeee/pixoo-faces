@@ -1,0 +1,32 @@
+{
+  "name": "Now playing",
+  "description": "The song or video that plays on this PC, with its cover. Works with Spotify, YouTube and most players, without an account. Three styles.",
+  "category": "Other",
+  "script": "now-playing.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover",
+          "picture": "styles/cover.png"
+        },
+        {
+          "value": "record",
+          "label": "Record",
+          "picture": "styles/record.png"
+        },
+        {
+          "value": "words",
+          "label": "Big title",
+          "picture": "styles/words.png"
+        }
+      ]
+    }
+  ]
+}

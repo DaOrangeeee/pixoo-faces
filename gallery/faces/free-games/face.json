@@ -1,0 +1,40 @@
+{
+    "name":  "Free games",
+    "description":  "The games the Epic Games Store gives away right now and next, with a pop-up for new ones. Two styles.",
+    "category":  "Games",
+    "script":  "free-games.ps1",
+    "preview":  "preview.gif",
+    "alertSeconds":  12,
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "cover",
+                         "options":  [
+                                         {
+                                             "value":  "cover",
+                                             "label":  "Cover",
+                                             "picture":  "styles/cover.png"
+                                         },
+                                         {
+                                             "value":  "ticket",
+                                             "label":  "Ticket",
+                                             "picture":  "styles/ticket.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "Pop up when there is a new free game",
+                         "type":  "switch",
+                         "default":  "1",
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

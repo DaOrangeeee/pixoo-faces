@@ -1,0 +1,44 @@
+{
+    "name":  "Weather warnings",
+    "description":  "Official storm, flood, snow and heat warnings for your city, with a pop-up for new ones. United States only.",
+    "category":  "Time and weather",
+    "script":  "weather-alerts.ps1",
+    "preview":  "preview.gif",
+    "alertSeconds":  20,
+    "settings":  [
+                     {
+                         "name":  "CITY",
+                         "label":  "City in the United States",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "With the state, like Portland, Maine.",
+                         "required":  true
+                     },
+                     {
+                         "name":  "POPUPS",
+                         "label":  "What pops up over other faces",
+                         "type":  "choice",
+                         "default":  "warnings",
+                         "options":  [
+                                         {
+                                             "value":  "warnings",
+                                             "label":  "Warnings, the serious ones"
+                                         },
+                                         {
+                                             "value":  "all",
+                                             "label":  "Also watches and advisories"
+                                         },
+                                         {
+                                             "value":  "none",
+                                             "label":  "Nothing"
+                                         }
+                                     ],
+                         "help":  "Pop-ups also need Run in background, in the menu of this face."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

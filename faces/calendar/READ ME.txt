@@ -1,0 +1,25 @@
+CALENDAR FOR PIXOO FACES
+
+This face reads the private link of your calendar. You only need to copy it once.
+
+GOOGLE CALENDAR
+1. Open calendar.google.com on your PC.
+2. Point at your calendar on the left, click the three dots, then Settings and sharing.
+3. Scroll down to "Secret address in iCal format" and copy it.
+
+OUTLOOK.COM
+1. Open outlook.com, then the calendar, then Settings (the gear).
+2. Choose Shared calendars. Under Publish a calendar pick your calendar and "Can view all details", then Publish.
+3. Copy the ICS link.
+
+APPLE ICLOUD
+1. Open icloud.com/calendar.
+2. Click the person symbol next to the calendar and turn on Public Calendar.
+3. Copy the link. It starts with webcal, which is fine.
+
+THEN
+Open the ... menu of the face in Pixoo Faces, choose Set up, paste the link and save.
+
+GOOD TO KNOW
+Anyone who has this link can read your calendar, so don't share it. The app encrypts it on this PC, and the face
+asks only your calendar's own server. Google and Outlook can take a few hours to show changes in this link.

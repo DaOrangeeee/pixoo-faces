@@ -1,0 +1,427 @@
+{
+  "name": "Standings",
+  "description": "The table of any division or conference: NFL, NBA, MLB, NHL and college. Three styles.",
+  "category": "Sports",
+  "script": "standings.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "LEAGUE",
+      "label": "Table",
+      "type": "choice",
+      "default": "football/nfl:4",
+      "options": [
+        {
+          "value": "football/nfl:4",
+          "label": "NFL: AFC East"
+        },
+        {
+          "value": "football/nfl:12",
+          "label": "NFL: AFC North"
+        },
+        {
+          "value": "football/nfl:13",
+          "label": "NFL: AFC South"
+        },
+        {
+          "value": "football/nfl:6",
+          "label": "NFL: AFC West"
+        },
+        {
+          "value": "football/nfl:1",
+          "label": "NFL: NFC East"
+        },
+        {
+          "value": "football/nfl:10",
+          "label": "NFL: NFC North"
+        },
+        {
+          "value": "football/nfl:11",
+          "label": "NFL: NFC South"
+        },
+        {
+          "value": "football/nfl:3",
+          "label": "NFL: NFC West"
+        },
+        {
+          "value": "basketball/nba:5",
+          "label": "NBA: Eastern Conference"
+        },
+        {
+          "value": "basketball/nba:6",
+          "label": "NBA: Western Conference"
+        },
+        {
+          "value": "baseball/mlb:1",
+          "label": "MLB: AL East"
+        },
+        {
+          "value": "baseball/mlb:2",
+          "label": "MLB: AL Central"
+        },
+        {
+          "value": "baseball/mlb:3",
+          "label": "MLB: AL West"
+        },
+        {
+          "value": "baseball/mlb:4",
+          "label": "MLB: NL East"
+        },
+        {
+          "value": "baseball/mlb:5",
+          "label": "MLB: NL Central"
+        },
+        {
+          "value": "baseball/mlb:6",
+          "label": "MLB: NL West"
+        },
+        {
+          "value": "hockey/nhl:32",
+          "label": "NHL: Atlantic"
+        },
+        {
+          "value": "hockey/nhl:33",
+          "label": "NHL: Metropolitan"
+        },
+        {
+          "value": "hockey/nhl:31",
+          "label": "NHL: Central"
+        },
+        {
+          "value": "hockey/nhl:30",
+          "label": "NHL: Pacific"
+        },
+        {
+          "value": "football/college-football:151",
+          "label": "College football: American"
+        },
+        {
+          "value": "football/college-football:1",
+          "label": "College football: ACC"
+        },
+        {
+          "value": "football/college-football:4",
+          "label": "College football: Big 12"
+        },
+        {
+          "value": "football/college-football:5",
+          "label": "College football: Big Ten"
+        },
+        {
+          "value": "football/college-football:12",
+          "label": "College football: Conference USA"
+        },
+        {
+          "value": "football/college-football:18",
+          "label": "College football: Independents"
+        },
+        {
+          "value": "football/college-football:15",
+          "label": "College football: MAC"
+        },
+        {
+          "value": "football/college-football:17",
+          "label": "College football: Mountain West"
+        },
+        {
+          "value": "football/college-football:9",
+          "label": "College football: Pac-12"
+        },
+        {
+          "value": "football/college-football:8",
+          "label": "College football: SEC"
+        },
+        {
+          "value": "football/college-football:37",
+          "label": "College football: Sun Belt"
+        },
+        {
+          "value": "basketball/mens-college-basketball:1",
+          "label": "Men's basketball: America East"
+        },
+        {
+          "value": "basketball/mens-college-basketball:62",
+          "label": "Men's basketball: American"
+        },
+        {
+          "value": "basketball/mens-college-basketball:3",
+          "label": "Men's basketball: Atlantic 10"
+        },
+        {
+          "value": "basketball/mens-college-basketball:2",
+          "label": "Men's basketball: ACC"
+        },
+        {
+          "value": "basketball/mens-college-basketball:46",
+          "label": "Men's basketball: ASUN"
+        },
+        {
+          "value": "basketball/mens-college-basketball:8",
+          "label": "Men's basketball: Big 12"
+        },
+        {
+          "value": "basketball/mens-college-basketball:4",
+          "label": "Men's basketball: Big East"
+        },
+        {
+          "value": "basketball/mens-college-basketball:5",
+          "label": "Men's basketball: Big Sky"
+        },
+        {
+          "value": "basketball/mens-college-basketball:6",
+          "label": "Men's basketball: Big South"
+        },
+        {
+          "value": "basketball/mens-college-basketball:7",
+          "label": "Men's basketball: Big Ten"
+        },
+        {
+          "value": "basketball/mens-college-basketball:9",
+          "label": "Men's basketball: Big West"
+        },
+        {
+          "value": "basketball/mens-college-basketball:10",
+          "label": "Men's basketball: Coastal"
+        },
+        {
+          "value": "basketball/mens-college-basketball:11",
+          "label": "Men's basketball: Conference USA"
+        },
+        {
+          "value": "basketball/mens-college-basketball:45",
+          "label": "Men's basketball: Horizon"
+        },
+        {
+          "value": "basketball/mens-college-basketball:12",
+          "label": "Men's basketball: Ivy League"
+        },
+        {
+          "value": "basketball/mens-college-basketball:13",
+          "label": "Men's basketball: Metro"
+        },
+        {
+          "value": "basketball/mens-college-basketball:14",
+          "label": "Men's basketball: MAC"
+        },
+        {
+          "value": "basketball/mens-college-basketball:16",
+          "label": "Men's basketball: MEAC"
+        },
+        {
+          "value": "basketball/mens-college-basketball:18",
+          "label": "Men's basketball: Missouri Valley"
+        },
+        {
+          "value": "basketball/mens-college-basketball:44",
+          "label": "Men's basketball: Mountain West"
+        },
+        {
+          "value": "basketball/mens-college-basketball:19",
+          "label": "Men's basketball: Northeast"
+        },
+        {
+          "value": "basketball/mens-college-basketball:20",
+          "label": "Men's basketball: Ohio Valley"
+        },
+        {
+          "value": "basketball/mens-college-basketball:21",
+          "label": "Men's basketball: Pac-12"
+        },
+        {
+          "value": "basketball/mens-college-basketball:22",
+          "label": "Men's basketball: Patriot League"
+        },
+        {
+          "value": "basketball/mens-college-basketball:23",
+          "label": "Men's basketball: SEC"
+        },
+        {
+          "value": "basketball/mens-college-basketball:24",
+          "label": "Men's basketball: Southern"
+        },
+        {
+          "value": "basketball/mens-college-basketball:25",
+          "label": "Men's basketball: Southland"
+        },
+        {
+          "value": "basketball/mens-college-basketball:26",
+          "label": "Men's basketball: SWAC"
+        },
+        {
+          "value": "basketball/mens-college-basketball:49",
+          "label": "Men's basketball: Summit League"
+        },
+        {
+          "value": "basketball/mens-college-basketball:27",
+          "label": "Men's basketball: Sun Belt"
+        },
+        {
+          "value": "basketball/mens-college-basketball:30",
+          "label": "Men's basketball: United Athletic"
+        },
+        {
+          "value": "basketball/mens-college-basketball:29",
+          "label": "Men's basketball: West Coast"
+        },
+        {
+          "value": "basketball/womens-college-basketball:1",
+          "label": "Women's basketball: America East"
+        },
+        {
+          "value": "basketball/womens-college-basketball:62",
+          "label": "Women's basketball: American"
+        },
+        {
+          "value": "basketball/womens-college-basketball:3",
+          "label": "Women's basketball: Atlantic 10"
+        },
+        {
+          "value": "basketball/womens-college-basketball:2",
+          "label": "Women's basketball: ACC"
+        },
+        {
+          "value": "basketball/womens-college-basketball:46",
+          "label": "Women's basketball: ASUN"
+        },
+        {
+          "value": "basketball/womens-college-basketball:8",
+          "label": "Women's basketball: Big 12"
+        },
+        {
+          "value": "basketball/womens-college-basketball:4",
+          "label": "Women's basketball: Big East"
+        },
+        {
+          "value": "basketball/womens-college-basketball:5",
+          "label": "Women's basketball: Big Sky"
+        },
+        {
+          "value": "basketball/womens-college-basketball:6",
+          "label": "Women's basketball: Big South"
+        },
+        {
+          "value": "basketball/womens-college-basketball:7",
+          "label": "Women's basketball: Big Ten"
+        },
+        {
+          "value": "basketball/womens-college-basketball:9",
+          "label": "Women's basketball: Big West"
+        },
+        {
+          "value": "basketball/womens-college-basketball:10",
+          "label": "Women's basketball: Coastal"
+        },
+        {
+          "value": "basketball/womens-college-basketball:11",
+          "label": "Women's basketball: Conference USA"
+        },
+        {
+          "value": "basketball/womens-college-basketball:45",
+          "label": "Women's basketball: Horizon"
+        },
+        {
+          "value": "basketball/womens-college-basketball:12",
+          "label": "Women's basketball: Ivy League"
+        },
+        {
+          "value": "basketball/womens-college-basketball:13",
+          "label": "Women's basketball: Metro"
+        },
+        {
+          "value": "basketball/womens-college-basketball:14",
+          "label": "Women's basketball: MAC"
+        },
+        {
+          "value": "basketball/womens-college-basketball:16",
+          "label": "Women's basketball: MEAC"
+        },
+        {
+          "value": "basketball/womens-college-basketball:18",
+          "label": "Women's basketball: Missouri Valley"
+        },
+        {
+          "value": "basketball/womens-college-basketball:44",
+          "label": "Women's basketball: Mountain West"
+        },
+        {
+          "value": "basketball/womens-college-basketball:19",
+          "label": "Women's basketball: Northeast"
+        },
+        {
+          "value": "basketball/womens-college-basketball:20",
+          "label": "Women's basketball: Ohio Valley"
+        },
+        {
+          "value": "basketball/womens-college-basketball:21",
+          "label": "Women's basketball: Pac-12"
+        },
+        {
+          "value": "basketball/womens-college-basketball:22",
+          "label": "Women's basketball: Patriot League"
+        },
+        {
+          "value": "basketball/womens-college-basketball:23",
+          "label": "Women's basketball: SEC"
+        },
+        {
+          "value": "basketball/womens-college-basketball:24",
+          "label": "Women's basketball: Southern"
+        },
+        {
+          "value": "basketball/womens-college-basketball:25",
+          "label": "Women's basketball: Southland"
+        },
+        {
+          "value": "basketball/womens-college-basketball:26",
+          "label": "Women's basketball: SWAC"
+        },
+        {
+          "value": "basketball/womens-college-basketball:49",
+          "label": "Women's basketball: Summit League"
+        },
+        {
+          "value": "basketball/womens-college-basketball:27",
+          "label": "Women's basketball: Sun Belt"
+        },
+        {
+          "value": "basketball/womens-college-basketball:30",
+          "label": "Women's basketball: United Athletic"
+        },
+        {
+          "value": "basketball/womens-college-basketball:29",
+          "label": "Women's basketball: West Coast"
+        }
+      ]
+    },
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "table",
+      "options": [
+        {
+          "value": "table",
+          "label": "Table",
+          "picture": "styles/table.png"
+        },
+        {
+          "value": "colors",
+          "label": "Team colors",
+          "picture": "styles/colors.png"
+        },
+        {
+          "value": "podium",
+          "label": "Top three",
+          "picture": "styles/podium.png"
+        }
+      ]
+    },
+    {
+      "name": "TEAM",
+      "label": "Mark my team",
+      "type": "text",
+      "default": "",
+      "help": "Its short name, like KC or DUKE."
+    }
+  ]
+}

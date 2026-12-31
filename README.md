@@ -57,15 +57,18 @@ That's all. To have your face back every time you turn on the PC, choose **Make 
 
 Open **Get faces**, pick a category and choose **Add**. The face is then under **My faces**, where **Show now** puts it on the Pixoo.
 
+![Some of the useful faces](docs/useful.png)
+
 ![The gallery with categories](docs/gallery.png)
 
 | Category | Faces |
 |---|---|
-| **Sports** | NFL, NBA, MLB, NHL, college football, men's and women's college basketball |
-| **Chat and social** | Discord, Twitch chat, YouTube live chat |
-| **Time and weather** | Clock, weather |
-| **Games** | Minecraft server: who's online, and a warning if it goes down |
-| **Art** | Galaxies, nebulae, a black hole, planets, the Milky Way, northern lights, a moonlit sea, a fireplace, an aquarium and more |
+| **Sports** | NFL, NBA, MLB, NHL, college football, men's and women's college basketball, standings, game day countdown |
+| **Chat and social** | Discord, Twitch chat, YouTube live chat, who's live on Twitch, YouTube subscribers |
+| **Time and weather** | Clock, world clock, calendar, countdown, reminders, weather, weather warnings, moon and sun |
+| **Games** | Minecraft server, free games of the week |
+| **Other** | Now playing, PC monitor, headlines, crypto and stock prices, next rocket launch, space station |
+| **Art** | Planets, a rocket, an astronaut, the Milky Way, northern lights, a moonlit sea, a fireplace, an aquarium and more |
 
 Faces from the community appear here too, with their maker's name. A person looks at each one before it is added. Something wrong with one? Open its **⋯** menu and choose **Report this face**.
 
@@ -77,17 +80,23 @@ Some faces need to know something first, like your city. Their card shows **Set 
 |---|---|
 | Clock | Nothing. You can pick colors and 12 or 24 hours |
 | Sports | Nothing. It shows all of today's games, or pick one team |
-| Weather | Your city |
+| Weather, weather warnings, moon and sun, world clock | Your city |
+| Countdown, reminders | The date, or what to remember |
+| Now playing, PC monitor, headlines, crypto prices, free games, rocket launch, space station | Nothing |
+| Standings, game day | Your league or team |
+| Who's live | The names of the streamers. No Twitch account needed |
+| Calendar | The private link of your Google, Outlook or Apple calendar. About 2 minutes |
+| Stock prices | Your symbols and a free Finnhub key. About 3 minutes |
 | Twitch chat | The channel's name. No Twitch account needed |
 | Minecraft server | The server's address (Java Edition) |
-| YouTube live chat | The channel and a free Google key. About 10 minutes |
+| YouTube live chat, YouTube subscribers | The channel and a free Google key. About 10 minutes |
 | Discord | A free bot on a server you manage. About 10 minutes |
 
-For YouTube and Discord, **Open the guide** in the Set up window takes you through every step.
+For the faces that need a link, key or bot, **Open the guide** in the Set up window takes you through every step.
 
 ### Pick a style
 
-Every live face comes in several looks.
+Most live faces come in several looks.
 
 ![Styles of the live faces](docs/styles.png)
 
@@ -173,7 +182,7 @@ Windows warns about apps without a paid certificate, and this one is free. The c
 
 ## Privacy
 
-No tracking and no ads. The app talks to your Pixoo, to Divoom's server to find it, to GitHub for updates and the gallery, and to the sharing server for faces from the community. Like any website, those servers see your internet address. You can turn the update check off in Settings.
+No tracking and no ads. The app talks to your Pixoo, to Divoom's server to find it, to GitHub for updates and the gallery, and to the sharing server for faces from the community. A live face also asks the service it shows, like a weather, news or sports site, and only while you use it. Like any website, those servers see your internet address. You can turn the update check off in Settings.
 
 Live faces ask the service they show: ESPN for scores, Open-Meteo for weather, and Twitch, YouTube, Discord or your Minecraft server if you add those. Keys you type are encrypted by Windows and stay on your PC. They are never part of a face you share.
 

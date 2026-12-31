@@ -1,0 +1,43 @@
+{
+  "name": "Who's live",
+  "description": "Which of your favorite Twitch streamers are live, with a pop-up when one starts. No account needed. Two styles.",
+  "category": "Chat and social",
+  "script": "whos-live.ps1",
+  "preview": "preview.gif",
+  "alertSeconds": 12,
+  "settings": [
+    {
+      "name": "STREAMERS",
+      "label": "Streamers",
+      "type": "text",
+      "default": "",
+      "help": "Up to nine Twitch names with commas between them.",
+      "required": true
+    },
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "list",
+      "options": [
+        {
+          "value": "list",
+          "label": "List",
+          "picture": "styles/list.png"
+        },
+        {
+          "value": "spotlight",
+          "label": "One at a time",
+          "picture": "styles/spotlight.png"
+        }
+      ]
+    },
+    {
+      "name": "POPUPS",
+      "label": "Pop up when somebody goes live",
+      "type": "switch",
+      "default": "1",
+      "help": "Pop-ups also need Run in background, in the menu of this face."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+    "name":  "PC monitor",
+    "description":  "How busy this PC is: processor, memory, graphics card and network. Three styles.",
+    "category":  "Other",
+    "script":  "pc-monitor.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "graphs",
+                         "options":  [
+                                         {
+                                             "value":  "graphs",
+                                             "label":  "Graphs",
+                                             "picture":  "styles/graphs.png"
+                                         },
+                                         {
+                                             "value":  "dials",
+                                             "label":  "Dials",
+                                             "picture":  "styles/dials.png"
+                                         },
+                                         {
+                                             "value":  "bars",
+                                             "label":  "Light towers",
+                                             "picture":  "styles/bars.png"
+                                         }
+                                     ]
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

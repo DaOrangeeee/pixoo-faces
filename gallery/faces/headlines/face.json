@@ -1,0 +1,84 @@
+{
+    "name":  "Headlines",
+    "description":  "The newest headlines of a news site, one after another. BBC, NPR, New York Times, ESPN or any feed. Three styles.",
+    "category":  "Other",
+    "script":  "headlines.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "tv",
+                         "options":  [
+                                         {
+                                             "value":  "tv",
+                                             "label":  "News room",
+                                             "picture":  "styles/tv.png"
+                                         },
+                                         {
+                                             "value":  "paper",
+                                             "label":  "Newspaper",
+                                             "picture":  "styles/paper.png"
+                                         },
+                                         {
+                                             "value":  "plain",
+                                             "label":  "Plain",
+                                             "picture":  "styles/plain.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "SOURCE",
+                         "label":  "News from",
+                         "type":  "choice",
+                         "default":  "bbc",
+                         "options":  [
+                                         {
+                                             "value":  "bbc",
+                                             "label":  "BBC News"
+                                         },
+                                         {
+                                             "value":  "world",
+                                             "label":  "BBC World"
+                                         },
+                                         {
+                                             "value":  "tech",
+                                             "label":  "BBC Technology"
+                                         },
+                                         {
+                                             "value":  "npr",
+                                             "label":  "NPR"
+                                         },
+                                         {
+                                             "value":  "science",
+                                             "label":  "NPR Science"
+                                         },
+                                         {
+                                             "value":  "nyt",
+                                             "label":  "New York Times"
+                                         },
+                                         {
+                                             "value":  "espn",
+                                             "label":  "ESPN"
+                                         },
+                                         {
+                                             "value":  "own",
+                                             "label":  "Another site, with the link below"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "LINK",
+                         "label":  "Link of another feed",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "The RSS link of any news site. Only used with Another site."
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2026-12-30",
+                    "revision":  1
+                }
+}

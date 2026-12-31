@@ -59,7 +59,8 @@ namespace PixooFaces
             try
             {
                 if (off || !File.Exists(file)) return;
-                var j = GalleryRules.Json(File.ReadAllBytes(file)) as Dictionary<string, object>;
+                byte[] b = null; SafeFile.Patiently(delegate { b = File.ReadAllBytes(file); });      // a virus scanner may hold it right after an update
+                var j = GalleryRules.Json(b) as Dictionary<string, object>;
                 string kept = Str(j, "login");
                 if (kept == "") return;
                 refresh = Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(kept), Salt, DataProtectionScope.CurrentUser));
@@ -164,6 +165,9 @@ namespace PixooFaces
             Forget();
         }
 
+        /// <summary>True only when the server says that this very login is over. Any other trouble passes, and the person stays logged in.</summary>
+        static bool Ended(Refused e) { return (e.Status == 400 || e.Status == 401 || e.Status == 403) && Regex.IsMatch(e.Code + " " + e.Text, @"refresh.?token|session.?(not.?found|expired)|user.?(not.?found|banned)|user from sub claim", RegexOptions.IgnoreCase); }
+
         string Token(string notThis)
         {
             lock (gate)
@@ -171,7 +175,7 @@ namespace PixooFaces
                 if (refresh == null) throw new GalleryException("You are not logged in.");
                 if (token != null && token != notThis && until > DateTime.UtcNow.AddMinutes(1)) return token;
                 try { Keep(Obj(Call("POST", "/auth/v1/token?grant_type=refresh_token", new Dictionary<string, object> { { "refresh_token", refresh } }, false))); }
-                catch (Refused e) { if (e.Status != 400 && e.Status != 401 && e.Status != 403) throw Plainly(e); Forget(); throw new GalleryException("Your login has ended. Log in again.", e); }
+                catch (Refused e) { if (!Ended(e)) throw Plainly(e); Log.Write("Login ended: " + GalleryRules.Plain(e.Message)); Forget(); throw new GalleryException("Your login has ended. Log in again.", e); }
                 return token;
             }
         }
