@@ -484,6 +484,32 @@ function Start-Face([scriptblock]$draw, [string]$title, $c, [string]$sorry, [dou
         $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait)); while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(1000, [Math]::Max(1, $ms))) }
     }
 }
+# The buttons under the preview in the app. Needs base.ps1 and more.ps1. Older versions of the app have none; the face then works as always.
+$script:LiveSets = $null; $script:LiveSeen = 0; $script:LiveStamp = 0L
+function Get-Setting([string]$name, [string]$default) {
+    # like the one in base.ps1, but it also knows what changed since the script started
+    $v = if ($script:LiveSets -and $script:LiveSets.ContainsKey($name)) { [string]$script:LiveSets[$name] } else { [Environment]::GetEnvironmentVariable("FACE_SET_$name") }; if ($null -eq $v -or -not $v.Trim()) { return $default }; return $v.Trim()
+}
+function Read-Live {
+    # null when nothing happened, else the names of the buttons pressed since the last time
+    if (-not $env:FACE_LIVE -or -not [IO.File]::Exists($env:FACE_LIVE)) { return $null }
+    try { $at = [IO.File]::GetLastWriteTimeUtc($env:FACE_LIVE).Ticks; if ($at -eq $script:LiveStamp) { return $null }; $j = $Json.DeserializeObject([IO.File]::ReadAllText($env:FACE_LIVE)); $script:LiveStamp = $at } catch { return $null }      # being written right now
+    $script:LiveSets = $j.settings; $new = @(foreach ($p in $j.presses) { if ($p.n -gt $script:LiveSeen) { $script:LiveSeen = $p.n; [string]$p.name } }); return , $new
+}
+function Start-Live([scriptblock]$draw, [scriptblock]$onPress, [string]$title, $c, [string]$sorry, [double]$retry = 60) {
+    # like Start-Face, and $onPress gets the name of every button. It draws again right after
+    if ($TestWeb) { $retry = 1 }; $drawn = $false; $null = Read-Live
+    while ($true) {
+        $wait = $retry
+        try { $wait = [double]@(& $draw)[-1]; $drawn = $true; Write-Output 'ok' }
+        catch {
+            $m = "$_"; $say = $sorry; if ($m -like 'HELP|*') { $p = $m.Split('|'); Show-Notice $title $c @($p[1], $p[2] | Where-Object { $_ }); $say = $p[3]; $wait = 86400 }
+            elseif (-not $drawn) { Show-Notice $title $c ('NO ANSWER', 'TRYING AGAIN') }; $drawn = $true; if ($env:PIXOO_FACE_TEST) { Write-Output "problem: $say ($m, line $($_.InvocationInfo.ScriptLineNumber))" } else { Write-Output "problem: $say" }
+        }
+        $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait))
+        while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(120, [Math]::Max(1, $ms))); $new = Read-Live; if ($null -ne $new) { foreach ($b in $new) { try { & $onPress $b } catch { Write-Output "problem: $sorry" } }; break } }
+    }
+}
 $Feed2 = Get-Setting 'FEED' 'promoted'; $Word = (Get-Setting 'WORD' '').TrimStart('#', '@'); $Every = Get-Number 'MINUTES' 15 1 1440; $Credit = (Get-Setting 'CREDIT' '1') -eq '1'; $Pink = 200, 60, 130
 if (-not $env:MAKAPIX_ACCESS) { Show-SetUp 'PIXEL ART' $Pink 'A FREE KEY'; Wait-ForHelp 'Paste your player key from makapix.club under Set up.' }; if ($Feed2 -in 'hashtag', 'by_user' -and -not $Word) { Show-SetUp 'PIXEL ART' $Pink 'A NAME'; Wait-ForHelp 'Type the hashtag or the artist under Set up.' }
 $Ask = 'https://makapix.club/api/player/rpc'; $Vault = 'https://vault.makapix.club'; if ($TestWeb) { $Ask = "$TestWeb/rpc"; $Vault = $TestWeb }; $script:Queue = New-Object Collections.ArrayList
@@ -493,10 +519,10 @@ function Get-More {
     try { $r = $q.GetResponse(); $s = New-Object IO.StreamReader $r.GetResponseStream(), ([Text.Encoding]::UTF8); try { $j = $Json.DeserializeObject($s.ReadToEnd()) } finally { $s.Close(); $r.Close() } } catch [Net.WebException] { $a = $_.Exception.Response; if ($a) { $n = [int]$a.StatusCode; $a.Close(); if ($n -in 401, 403) { throw 'HELP|KEY NOT|ACCEPTED|Makapix Club did not accept the key. Make a new player key and paste it under Set up.' } }; throw }
     foreach ($p in $j.posts) { if ($p.width -eq 64 -and $p.height -eq 64 -and "$($p.storage_shard)" -match '^[\w/-]+$' -and "$($p.storage_key)" -match '^[\w-]+$') { [void]$script:Queue.Add(@{ Url = "$Vault/$($p.storage_shard)/$($p.storage_key).gif"; By = (Get-Plain ([string]$p.owner_handle)) }) } }
 }
-Start-Face {
+Start-Live {
     if (-not $script:Queue.Count) { Get-More }; if (-not $script:Queue.Count) { Show-Notice 'PIXEL ART' $Pink ('NOTHING', 'FOUND'); return 1800 }
     $p = $script:Queue[0]; $script:Queue.RemoveAt(0); $q = [Net.WebRequest]::Create($p.Url); $q.Timeout = 20000; $q.AllowAutoRedirect = $false; $q.UserAgent = 'PixooFaces/1.8'; $r = $q.GetResponse(); $ms = New-Object IO.MemoryStream; try { $r.GetResponseStream().CopyTo($ms) } finally { $r.Close() }; $b = $ms.ToArray(); if ($b.Length -lt 20 -or [Text.Encoding]::ASCII.GetString($b, 0, 3) -ne 'GIF') { throw 'not a picture' }
-    if ($Credit -and $p.By) { $i = [Drawing.Image]::FromStream($ms); Clear-Face $null; Draw-Picture $i 0 0 64 64; $i.Dispose(); $t = Limit-Text "BY $($p.By)" $Small 60; Fill-Shade 0 55 64 9 (0, 0, 0) 0.7; Write-Text $t 2 57 $Small $White; Save-Face $env:FACE_OUTPUT; Start-Sleep -Seconds 4 }
+    if ($Credit -and $p.By) { $i = [Drawing.Image]::FromStream($ms); Clear-Face $null; Draw-Picture $i 0 0 64 64; $i.Dispose(); $t = Limit-Text "BY $($p.By)" $Small 60; Fill-Shade 0 55 64 9 (0, 0, 0) 0.7; Write-Text $t 2 57 $Small $White; Save-Face $env:FACE_OUTPUT; Start-Sleep -Seconds 3 }
     $new = "$($env:FACE_OUTPUT).new"; [IO.File]::WriteAllBytes($new, $b); for ($n = 0; $n -lt 20; $n++) { try { if ([IO.File]::Exists($env:FACE_OUTPUT)) { [IO.File]::Replace($new, $env:FACE_OUTPUT, [NullString]::Value) } else { [IO.File]::Move($new, $env:FACE_OUTPUT) }; break } catch { Start-Sleep -Milliseconds 50 } }
     return 60 * $Every
-} 'PIXEL ART' $Pink "Can't get new art right now. Trying again by itself." 120
+} { } 'PIXEL ART' $Pink "Can't get new art right now. Trying again by itself." 120

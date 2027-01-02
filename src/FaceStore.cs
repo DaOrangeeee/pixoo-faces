@@ -22,6 +22,8 @@ namespace PixooFaces
         public double? Every;
         public string Category = "Other", Author = "";
         public List<FaceSetting> Settings = new List<FaceSetting>();
+        public List<FaceButton> Buttons = new List<FaceButton>();
+        public bool Live;               // its script reads presses and new settings itself, without a restart
         public Dictionary<string, string> KeyLabels = new Dictionary<string, string>(), KeyHelp = new Dictionary<string, string>();
         public string PictureFile { get { return IsScript ? null : pictureFile; } }
         public string Guide;            // a text file with setup steps, or null
@@ -270,6 +272,14 @@ namespace PixooFaces
                 foreach (var o in list.SelectMany(s => s.Options)) o.Picture = PictureOf(dir, o.Picture);
                 f.Settings = list;
             }
+            object buttons, alive;
+            if (j.TryGetValue("buttons", out buttons) && buttons != null)
+            {
+                string wrong; var list = FaceButton.Read(buttons, f.Settings, out wrong);
+                if (wrong != null) { f.Problem = wrong; return; }
+                f.Buttons = list;
+            }
+            f.Live = j.TryGetValue("live", out alive) && alive is bool && (bool)alive;
             if (j.TryGetValue("alertSeconds", out seconds) && seconds != null)
             {
                 double s;

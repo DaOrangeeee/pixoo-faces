@@ -1,6 +1,7 @@
 # A pet that lives on your Pixoo. It sleeps, eats, plays and grows up over the weeks. For the Pixoo Faces app. Nothing leaves this PC.
 . "$PSScriptRoot\..\_shared\base.ps1"
 . "$PSScriptRoot\..\_shared\more.ps1"
+. "$PSScriptRoot\..\_shared\buttons.ps1"
 $Style = Get-Setting 'STYLE' 'cat'; $Name = Get-Plain (Get-Setting 'NAME' ''); $Wake = Get-Number 'WAKE' 7 4 12; $Bed = Get-Number 'BED' 22 18 24; $Typed = Get-Setting 'BORN' ''; $Memory = Join-Path (Split-Path $env:FACE_OUTPUT) 'pet.txt'      # cat, dog or dragon
 $script:Born = (Get-Now).Date; $d = [datetime]::MinValue
 if ($Typed) { if (-not [datetime]::TryParse($Typed, [Globalization.CultureInfo]::CurrentCulture, 'None', [ref]$d) -and -not [datetime]::TryParse($Typed, $Inv, 'None', [ref]$d)) { Show-Notice 'PIXEL PET' (200, 90, 130) ('DATE NOT', 'UNDERSTOOD'); Wait-ForHelp "The birthday '$Typed' was not understood. Try 1/2/2027, or leave it empty." }; $script:Born = $d.Date }
@@ -21,13 +22,14 @@ function Draw-Pet([double]$x, [double]$y, [double]$s, [string]$do, [int]$k, [int
 function Get-Doing([datetime]$n) {
     $h = $n.TimeOfDay.TotalHours; $off = if ($Bed -ge 24) { $h -lt $Wake } else { $h -ge $Bed -or $h -lt $Wake }; if ($off) { return 'sleep' }; foreach ($m in ($Wake + 1), 13, 19) { if ($h -ge $m -and $h -lt $m + 0.5) { return 'eat' }; if ($h -ge $m - 0.75 -and $h -lt $m) { return 'hungry' } }; return @('play', 'happy', 'walk', 'sit')[[int][Math]::Floor($n.TimeOfDay.TotalMinutes / 5) % 4]
 }
+$script:Treat = ''; $script:TreatEnds = [datetime]::MinValue
 $FoodArt = '.ww....', 'wwww...', '.wwrr..', '..rrrr.', '..rrrr.', '...rrww', '....www'; $script:Was = ''
-Start-Face {
-    $now = Get-Now; $days = [Math]::Max(0, ($now.Date - $script:Born).Days); $do = Get-Doing $now; $s = [Math]::Min(1.35, 0.7 + 0.65 * [Math]::Sqrt($days / 60.0)); $h = $now.TimeOfDay.TotalHours; $dark = $h -lt 6.5 -or $h -ge 19.5; $all = @(); Clear-Face $null
+Start-Live {
+    $now = Get-Now; $days = [Math]::Max(0, ($now.Date - $script:Born).Days); $do = if ($script:Treat -and $now -lt $script:TreatEnds) { $script:Treat } else { Get-Doing $now }; $s = [Math]::Min(1.35, 0.7 + 0.65 * [Math]::Sqrt($days / 60.0)); $h = $now.TimeOfDay.TotalHours; $dark = $h -lt 6.5 -or $h -ge 19.5; $all = @(); Clear-Face $null
     # the room
     $wall = if ($do -eq 'sleep') { 38, 36, 78 } elseif ($dark) { 104, 78, 108 } else { 158, 196, 214 }; $ground = if ($do -eq 'sleep') { 44, 32, 58 } elseif ($dark) { 122, 80, 62 } else { 196, 146, 98 }; Fill-Box 0 0 64 44 $wall; for ($x = 3; $x -lt 64; $x += 8) { Fill-Shade $x 0 2 44 (255, 255, 255) 0.06 }; Fill-Box 0 44 64 20 $ground; Fill-Box 0 43 64 1 (Mix-Color $wall (255, 255, 255) 0.4); for ($y = 48; $y -lt 64; $y += 5) { Fill-Shade 0 $y 64 1 (0, 0, 0) 0.14 }
     Fill-Box 43 8 17 17 (Mix-Color $wall (255, 255, 255) 0.55); if ($dark) { Fill-Down 44 9 15 15 (10, 14, 50) (40, 46, 104); foreach ($p in (46, 12), (51, 19), (57, 21), (48, 17)) { Set-Dot $p[0] $p[1] (255, 255, 230) }; Fill-Disc 55 13 2.4 (244, 240, 210) } else { Fill-Down 44 9 15 15 (80, 164, 240) (190, 230, 250); Fill-Disc 48 14 2.2 (255, 255, 255); Fill-Disc 51 15 2.6 (255, 255, 255) }; Fill-Box 51 8 1 17 (Mix-Color $wall (255, 255, 255) 0.55); Fill-Box 43 16 17 1 (Mix-Color $wall (255, 255, 255) 0.55)
-    Fill-Box 5 10 11 9 (110, 70, 50); Fill-Box 6 11 9 7 (244, 226, 180); Draw-Art @('.r.r.', 'rrrrr', '.rrr.', '..r..') 8 13 @{ r = (232, 84, 110) }; if ($do -eq 'sleep') { Fill-Disc 24 55 9 (110, 70, 140); Fill-Disc 40 55 9 (110, 70, 140); Fill-Box 24 50 17 13 (110, 70, 140); Fill-Disc 32 53 10 (160, 110, 190) } else { Fill-Disc 32 56 15 (Mix-Color $ground (210, 90, 110) 0.55) 0.8 }; $still = $script:Px.Clone(); $line = if ($do -eq 'hungry') { 'HUNGRY' } elseif ($do -eq 'eat') { 'YUM' } elseif ($do -eq 'sleep') { 'ASLEEP' } elseif ($days -eq 0) { 'NEW HERE' } else { "$days DAY$(if ($days -gt 1) { 'S' })" }
+    Fill-Box 5 10 11 9 (110, 70, 50); Fill-Box 6 11 9 7 (244, 226, 180); Draw-Art @('.r.r.', 'rrrrr', '.rrr.', '..r..') 8 13 @{ r = (232, 84, 110) }; if ($do -eq 'sleep') { Fill-Disc 24 55 9 (110, 70, 140); Fill-Disc 40 55 9 (110, 70, 140); Fill-Box 24 50 17 13 (110, 70, 140); Fill-Disc 32 53 10 (160, 110, 190) } else { Fill-Disc 32 56 15 (Mix-Color $ground (210, 90, 110) 0.55) 0.8 }; $still = $script:Px.Clone(); $line = if ($do -eq 'hungry') { 'HUNGRY' } elseif ($do -eq 'eat') { 'YUM' } elseif ($script:Treat -and $now -lt $script:TreatEnds) { $(if ($do -eq 'happy') { 'LOVES YOU' } else { 'YAY' }) } elseif ($do -eq 'sleep') { 'ASLEEP' } elseif ($days -eq 0) { 'NEW HERE' } else { "$days DAY$(if ($days -gt 1) { 'S' })" }
     foreach ($k in 0..11) {
         $script:Px = $still.Clone(); $v = [Math]::Sin($k * [Math]::PI / 6)
         switch ($do) {
@@ -41,5 +43,8 @@ Start-Face {
         }
         if ($Name) { Write-Clear (Limit-Name $Name $Small (57 - (Get-Width $line $Small))) 2 2 $Small $White; Write-Clear $line (62 - (Get-Width $line $Small)) 2 $Small $Yellow } else { Write-Clear $line (Get-Middle $line $Small) 2 $Small $Yellow }; if ($k -eq 0 -and -not $script:Was) { $script:Was = 'x'; Save-Face $env:FACE_OUTPUT }; $all += , $script:Px.Clone()
     }
-    Save-Loop $all $(if ($do -in 'play', 'walk', 'eat') { 130 } else { 220 }); if ($TestWeb) { return 1 }; $to = 300 - ($now.TimeOfDay.TotalSeconds % 300); return [Math]::Max(5, $to + 0.5)
+    Save-Loop $all $(if ($do -in 'play', 'walk', 'eat') { 130 } else { 220 }); if ($TestWeb) { return 1 }; $to = 300 - ($now.TimeOfDay.TotalSeconds % 300); if ($now -lt $script:TreatEnds) { $to = ($script:TreatEnds - $now).TotalSeconds }; return [Math]::Max(5, $to + 0.5)
+} {
+    # what you do with it goes on for a minute, also at night
+    param($b) $script:Treat = @{ FEED = 'eat'; PLAY = 'play'; CUDDLE = 'happy' }[$b]; $script:TreatEnds = (Get-Now).AddSeconds(60); $script:Was = ''
 } 'PIXEL PET' (200, 90, 130) "Can't draw the pet right now."

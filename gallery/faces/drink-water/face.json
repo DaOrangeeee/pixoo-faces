@@ -1,10 +1,21 @@
 {
     "name":  "Drink water",
-    "description":  "A glass that fills through the day, with a pop-up for every glass. Two styles.",
+    "description":  "A glass that fills through the day, with a pop-up for every glass. Count your own with a button. Two styles.",
     "category":  "Other",
     "script":  "drink-water.ps1",
     "preview":  "preview.gif",
     "alertSeconds":  12,
+    "live":  true,
+    "buttons":  [
+                    {
+                        "label":  "Drank a glass",
+                        "press":  "DRANK"
+                    },
+                    {
+                        "label":  "One less",
+                        "press":  "LESS"
+                    }
+                ],
     "settings":  [
                      {
                          "name":  "STYLE",
@@ -55,6 +66,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2026-12-31",
-                    "revision":  1
+                    "revision":  2
                 }
 }

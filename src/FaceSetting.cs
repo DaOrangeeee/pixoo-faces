@@ -70,11 +70,56 @@ namespace PixooFaces
             return all;
         }
 
-        static string Str(Dictionary<string, object> d, string k)
+        internal static string Str(Dictionary<string, object> d, string k)
         {
             object v;
             if (!d.TryGetValue(k, out v) || v == null || v is Dictionary<string, object> || v is object[]) return null;
             return Convert.ToString(v, CultureInfo.InvariantCulture).Trim();
+        }
+    }
+
+    /// <summary>A button under the preview: it counts a number up and down, switches something, sets values, or only tells the script that it was pressed.</summary>
+    public sealed class FaceButton
+    {
+        public const int Most = 8;
+        public string Label, Add, Flip, Press; public double By = 1; public Dictionary<string, string> Set;
+
+        /// <summary>The words on it, with the value of a setting for its name in braces. Null when one is empty; then the button is hidden.</summary>
+        public string Text(Dictionary<string, string> values)
+        {
+            bool empty = false;
+            string t = Regex.Replace(Label, @"\{([A-Z][A-Z0-9_]*)\}", delegate(Match m) { string v; values.TryGetValue(m.Groups[1].Value, out v); if (string.IsNullOrEmpty(v)) empty = true; return v ?? ""; }).Trim();
+            return empty || t == "" ? null : t.Length > 40 ? t.Substring(0, 39).TrimEnd() + "\u2026" : t;
+        }
+
+        /// <summary>Changes the values the way this button does. times is -1 for the minus of a counter.</summary>
+        public void Do(Dictionary<string, string> values, int times)
+        {
+            if (Add != null) { double n; string v; values.TryGetValue(Add, out v); double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out n); values[Add] = Math.Max(-999999, Math.Min(999999, n + By * times)).ToString("0.######", CultureInfo.InvariantCulture); }
+            if (Flip != null) { string v; values.TryGetValue(Flip, out v); values[Flip] = v == "1" ? "0" : "1"; }
+            if (Set != null) foreach (var s in Set) values[s.Key] = s.Value;
+        }
+
+        /// <summary>Reads the list. Returns null and says why when something is wrong.</summary>
+        public static List<FaceButton> Read(object raw, List<FaceSetting> settings, out string problem)
+        {
+            problem = null; var list = raw as object[]; var all = new List<FaceButton>();
+            if (list == null || list.Length > Most) { problem = "\"buttons\" in face.json should be a list of at most " + Most + " buttons."; return null; }
+            foreach (var x in list)
+            {
+                var d = x as Dictionary<string, object>; var b = new FaceButton(); object o;
+                b.Label = d == null ? null : FaceSetting.Str(d, "label");
+                if (string.IsNullOrEmpty(b.Label) || b.Label.Length > 60) { problem = "A button in face.json needs a \"label\" of at most 60 letters."; return null; }
+                b.Add = FaceSetting.Str(d, "add"); b.Flip = FaceSetting.Str(d, "flip"); b.Press = FaceSetting.Str(d, "press"); var set = d.TryGetValue("set", out o) ? o as Dictionary<string, object> : null;
+                if (set != null) b.Set = set.Keys.ToDictionary(k => k, k => FaceSetting.Str(set, k) ?? "");
+                if (new[] { b.Add, b.Flip, b.Press, set == null ? null : "" }.Count(v => v != null) != 1) { problem = "The button \"" + b.Label + "\" in face.json needs exactly one of add, flip, set or press."; return null; }
+                if (b.Press != null && !KeyStore.GoodName(b.Press)) { problem = "\"press\" of the button \"" + b.Label + "\" should be a name in capitals."; return null; }
+                if (d.TryGetValue("by", out o) && !(double.TryParse(Convert.ToString(o, CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out b.By) && Math.Abs(b.By) > 0 && Math.Abs(b.By) <= 100000)) { problem = "\"by\" of the button \"" + b.Label + "\" should be a number."; return null; }
+                Func<string, string, bool> has = delegate(string n, string type) { return settings.Any(s => s.Name == n && (type == null || s.Type == type)); };
+                if (b.Add != null && !has(b.Add, "number") || b.Flip != null && !has(b.Flip, "switch") || b.Set != null && (b.Set.Count == 0 || !b.Set.Keys.All(k => has(k, null)))) { problem = "The button \"" + b.Label + "\" in face.json changes a setting the face doesn't have, or one of the wrong type."; return null; }
+                all.Add(b);
+            }
+            return all;
         }
     }
 

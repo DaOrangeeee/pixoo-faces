@@ -484,6 +484,32 @@ function Start-Face([scriptblock]$draw, [string]$title, $c, [string]$sorry, [dou
         $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait)); while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(1000, [Math]::Max(1, $ms))) }
     }
 }
+# The buttons under the preview in the app. Needs base.ps1 and more.ps1. Older versions of the app have none; the face then works as always.
+$script:LiveSets = $null; $script:LiveSeen = 0; $script:LiveStamp = 0L
+function Get-Setting([string]$name, [string]$default) {
+    # like the one in base.ps1, but it also knows what changed since the script started
+    $v = if ($script:LiveSets -and $script:LiveSets.ContainsKey($name)) { [string]$script:LiveSets[$name] } else { [Environment]::GetEnvironmentVariable("FACE_SET_$name") }; if ($null -eq $v -or -not $v.Trim()) { return $default }; return $v.Trim()
+}
+function Read-Live {
+    # null when nothing happened, else the names of the buttons pressed since the last time
+    if (-not $env:FACE_LIVE -or -not [IO.File]::Exists($env:FACE_LIVE)) { return $null }
+    try { $at = [IO.File]::GetLastWriteTimeUtc($env:FACE_LIVE).Ticks; if ($at -eq $script:LiveStamp) { return $null }; $j = $Json.DeserializeObject([IO.File]::ReadAllText($env:FACE_LIVE)); $script:LiveStamp = $at } catch { return $null }      # being written right now
+    $script:LiveSets = $j.settings; $new = @(foreach ($p in $j.presses) { if ($p.n -gt $script:LiveSeen) { $script:LiveSeen = $p.n; [string]$p.name } }); return , $new
+}
+function Start-Live([scriptblock]$draw, [scriptblock]$onPress, [string]$title, $c, [string]$sorry, [double]$retry = 60) {
+    # like Start-Face, and $onPress gets the name of every button. It draws again right after
+    if ($TestWeb) { $retry = 1 }; $drawn = $false; $null = Read-Live
+    while ($true) {
+        $wait = $retry
+        try { $wait = [double]@(& $draw)[-1]; $drawn = $true; Write-Output 'ok' }
+        catch {
+            $m = "$_"; $say = $sorry; if ($m -like 'HELP|*') { $p = $m.Split('|'); Show-Notice $title $c @($p[1], $p[2] | Where-Object { $_ }); $say = $p[3]; $wait = 86400 }
+            elseif (-not $drawn) { Show-Notice $title $c ('NO ANSWER', 'TRYING AGAIN') }; $drawn = $true; if ($env:PIXOO_FACE_TEST) { Write-Output "problem: $say ($m, line $($_.InvocationInfo.ScriptLineNumber))" } else { Write-Output "problem: $say" }
+        }
+        $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait))
+        while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(120, [Math]::Max(1, $ms))); $new = Read-Live; if ($null -ne $new) { foreach ($b in $new) { try { & $onPress $b } catch { Write-Output "problem: $sorry" } }; break } }
+    }
+}
 $Style = Get-Setting 'STYLE' 'mood'; $Mood = Get-Setting 'MOOD' 'none'; $Which = Get-Setting 'DAY' ''; $City = Get-Setting 'CITY' ''; $Memory = Join-Path (Split-Path $env:FACE_OUTPUT) 'year.txt'      # mood or warmth
 $Moods = [ordered]@{ great = @('GREAT', (255, 210, 60)); good = @('GOOD', (90, 220, 120)); okay = @('OKAY', (80, 180, 240)); low = @('LOW', (130, 110, 230)); bad = @('BAD', (240, 80, 90)) }; $script:Days = @{}; $script:Warm = $null; $script:Place = $null; $script:AskAt = [datetime]::MinValue
 if ($Style -eq 'warmth' -and -not $City) { Show-SetUp 'YEAR' (200, 110, 50) 'YOUR CITY'; Wait-ForHelp 'Type your city under Set up.' }
@@ -496,7 +522,7 @@ if ($Style -ne 'warmth') {
     }
 }
 function Get-Heat([double]$c) { $s = @(-20, (150, 110, 255)), @(-5, (70, 120, 255)), @(5, (60, 200, 240)), @(14, (80, 214, 120)), @(22, (255, 214, 70)), @(29, (255, 130, 50)), @(38, (230, 40, 60)); if ($c -le $s[0][0]) { return , $s[0][1] }; for ($i = 1; $i -lt $s.Count; $i++) { if ($c -le $s[$i][0]) { return , (Mix-Color $s[$i - 1][1] $s[$i][1] (($c - $s[$i - 1][0]) / ($s[$i][0] - $s[$i - 1][0]))) } }; return , $s[-1][1] }
-Start-Face {
+Start-Live {
     $now = (Get-Now).Date; $first = New-Object datetime $now.Year, 1, 1; Clear-Face (10, 11, 20)
     if ($Style -eq 'warmth') {
         if (-not $script:Place) { $script:Place = Find-Place $City; if (-not $script:Place) { throw "HELP|CITY|NOT FOUND|No city named '$City' was found. Try only the city, or add the state or country, like Portland, Maine." } }; $first = (New-Object datetime $now.Year, $now.Month, 1).AddMonths(-11)
@@ -506,4 +532,7 @@ Start-Face {
     if ($Style -eq 'warmth') { Write-Text (Limit-Name (Get-Plain ([string]$script:Place.name)) $Small 62) 1 1 $Small $White; for ($x = 0; $x -lt 62; $x++) { Fill-Box (1 + $x) 9 1 2 (Get-Heat (-20 + 58 * $x / 61)) } }
     else { $t = [string]$now.Year; Write-Text $t 1 2 $Mid $White; $q = $script:Days[$now.ToString('yyyy-MM-dd', $Inv)]; if ($q -and $Moods.Contains($q)) { $c = $Moods[$q][1]; Write-Right $Moods[$q][0] 51 4 $Small $c; Fill-Disc 57.5 6 5.4 $c; Fill-Box 55 4 1 2 (20, 20, 30); Fill-Box 59 4 1 2 (20, 20, 30); $up = $q -in 'great', 'good'; $flat = $q -eq 'okay'; Fill-Box 55 8 5 1 (20, 20, 30); if (-not $flat) { Fill-Box 54 $(if ($up) { 7 } else { 9 }) 1 1 (20, 20, 30); Fill-Box 60 $(if ($up) { 7 } else { 9 }) 1 1 (20, 20, 30) } } else { $x = 34; foreach ($v in $Moods.Values) { Fill-Box $x 4 4 4 $v[1]; $x += 6 } } }
     Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; return [Math]::Max(60, ((Get-Now).Date.AddDays(1) - (Get-Now)).TotalSeconds + 2)
+} {
+    # a mood for today, or nothing again
+    param($b) if ($Style -eq 'warmth') { return }; $k = (Get-Now).ToString('yyyy-MM-dd', $Inv); $v = $b.ToLowerInvariant(); if ($Moods.Contains($v)) { $script:Days[$k] = $v } else { $script:Days.Remove($k) }; try { Set-Content $Memory @($script:Days.Keys | Sort-Object | ForEach-Object { "$_ $($script:Days[$_])" }) } catch { }
 } 'YEAR' (200, 110, 50) "Can't look up the temperatures right now. Trying again by itself."

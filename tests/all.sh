@@ -22,9 +22,9 @@ if want "$1" logic; then        # no windows
   command -v python > /dev/null && { timeout 110 python tests/faces_test.py > build/t-faces.txt 2>&1; timeout 290 python tests/face_styles.py > build/t-styles.txt 2>&1; show t-faces t-styles; }
 fi
 if want "$1" windows; then      # these can share the screen
-  for x in window default lost; do timeout 90 $PS tests/app-tests.ps1 -Part $x < /dev/null > build/t-$x.txt 2>&1 & done
+  for x in window default lost buttons; do timeout 90 $PS tests/app-tests.ps1 -Part $x < /dev/null > build/t-$x.txt 2>&1 & done
   timeout 100 $PS tests/update-tests.ps1 < /dev/null > build/t-update.txt 2>&1 &
-  wait; show t-window t-default t-lost t-update
+  wait; show t-window t-default t-lost t-buttons t-update
 fi
 if want "$1" alone; then        # menus close when another window takes the focus
   for x in menus extras; do timeout 60 $PS tests/app-tests.ps1 -Part $x < /dev/null > build/t-$x.txt 2>&1; done; show t-menus t-extras

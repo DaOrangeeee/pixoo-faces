@@ -1,9 +1,32 @@
 {
     "name":  "To-do list",
-    "description":  "Up to five things to do. Check them off under Set up, and there is confetti at the end. Three styles.",
+    "description":  "Up to five things to do. Check them off in the app, and there is confetti at the end. Three styles.",
     "category":  "Other",
     "script":  "to-do-list.ps1",
     "preview":  "preview.gif",
+    "live":  true,
+    "buttons":  [
+                    {
+                        "label":  "{TASK1}",
+                        "flip":  "DONE1"
+                    },
+                    {
+                        "label":  "{TASK2}",
+                        "flip":  "DONE2"
+                    },
+                    {
+                        "label":  "{TASK3}",
+                        "flip":  "DONE3"
+                    },
+                    {
+                        "label":  "{TASK4}",
+                        "flip":  "DONE4"
+                    },
+                    {
+                        "label":  "{TASK5}",
+                        "flip":  "DONE5"
+                    }
+                ],
     "settings":  [
                      {
                          "name":  "STYLE",
@@ -94,6 +117,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2027-01-01",
-                    "revision":  1
+                    "revision":  2
                 }
 }

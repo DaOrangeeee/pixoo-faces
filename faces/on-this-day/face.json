@@ -4,6 +4,13 @@
   "category": "Other",
   "script": "on-this-day.ps1",
   "preview": "preview.gif",
+  "live": true,
+  "buttons": [
+    {
+      "label": "Next",
+      "press": "NEXT"
+    }
+  ],
   "settings": [
     {
       "name": "STYLE",

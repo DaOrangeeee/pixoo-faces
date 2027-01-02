@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
+using System.Web.Script.Serialization;
 
 namespace PixooFaces
 {
@@ -35,6 +36,28 @@ namespace PixooFaces
         readonly Dictionary<string, DateTime> badAlerts = new Dictionary<string, DateTime>();
         public Action<string> OnReported;       // "problem: ..." text, or null after "ok"
         public Action<string> OnTrouble;        // crash or start trouble, or null when it is over
+
+        // what the buttons under the preview did since the script started, for scripts that read it
+        readonly object pressGate = new object(); readonly List<object> presses = new List<object>(); int pressed; volatile bool again;
+        string LiveFile { get { return Path.Combine(Path.GetDirectoryName(output), "live.json"); } }
+
+        /// <summary>Tells the script about a button and the newest settings. name is null when only settings changed.</summary>
+        public void Press(string name, Dictionary<string, string> settings)
+        {
+            Settings = settings;
+            if (every.HasValue) { again = true; RunNow(); return; }
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                lock (pressGate)
+                {
+                    if (Stopping) return;
+                    if (name != null) { presses.Add(new Dictionary<string, object> { { "n", ++pressed }, { "name", name } }); if (presses.Count > 50) presses.RemoveAt(0); }
+                    try { SafeFile.Write(LiveFile, new JavaScriptSerializer().Serialize(new Dictionary<string, object> { { "settings", Settings }, { "presses", presses } })); }
+                    catch (IOException e) { Log.Write("Button not passed on: " + e.Message); }
+                    catch (UnauthorizedAccessException e) { Log.Write("Button not passed on: " + e.Message); }
+                }
+            });
+        }
 
         public ScriptRunner(string scriptPath, string faceFolder, string outputPath, double? everySeconds)
         {
@@ -90,7 +113,7 @@ namespace PixooFaces
                     crashShown = true;
                     Tell(OnTrouble, trouble + " Trying again in " + Words((int)wait) + ".");
                 }
-                hurry.Reset();
+                hurry.Reset(); if (again) continue;        // pressed while it ran, so that run didn't know yet
                 WaitHandle.WaitAny(new WaitHandle[] { stopped, hurry }, TimeSpan.FromMilliseconds(Math.Min(int.MaxValue, wait * UnitMs)));
             }
         }
@@ -108,11 +131,12 @@ namespace PixooFaces
         /// <summary>Returns null after a good run of an "every" script, otherwise what went wrong.</summary>
         string RunOnce()
         {
-            string program, args;
+            again = false; string program, args;       // this run knows all presses so far
             string cannot = Command(script, out program, out args);
             if (cannot != null) return cannot;
             firstErr = lastErr = null;
-            var env = new Dictionary<string, string> { { "FACE_OUTPUT", output }, { "PYTHONUNBUFFERED", "1" } };
+            lock (pressGate) { presses.Clear(); pressed = 0; try { File.Delete(LiveFile); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+            var env = new Dictionary<string, string> { { "FACE_OUTPUT", output }, { "FACE_LIVE", LiveFile }, { "PYTHONUNBUFFERED", "1" } };
             if (Alerts != null) env["FACE_ALERTS"] = Alerts;
             foreach (var s in Settings) env["FACE_SET_" + s.Key] = s.Value;
             foreach (var k in Keys) env[k.Key] = k.Value;

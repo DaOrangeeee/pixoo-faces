@@ -63,6 +63,10 @@ Open **Get faces**, pick a category and choose **Add**. The face is then under *
 
 ![Games, a tiny world, pets and more](docs/useful-3.png)
 
+Some faces have buttons right under the preview: count points, check off tasks, feed your pet or pause the timer.
+
+![Buttons under the preview](docs/buttons.png)
+
 ![The gallery with categories](docs/gallery.png)
 
 | Category | Faces |

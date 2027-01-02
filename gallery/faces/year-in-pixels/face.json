@@ -1,9 +1,36 @@
 {
     "name":  "Year in pixels",
-    "description":  "One colored dot for every day: how you felt, or how warm it was in your city. Two styles.",
+    "description":  "One colored dot for every day: how you felt, with a button for each mood, or how warm it was in your city. Two styles.",
     "category":  "Time and weather",
     "script":  "year-in-pixels.ps1",
     "preview":  "preview.gif",
+    "live":  true,
+    "buttons":  [
+                    {
+                        "label":  "Great",
+                        "press":  "GREAT"
+                    },
+                    {
+                        "label":  "Good",
+                        "press":  "GOOD"
+                    },
+                    {
+                        "label":  "Okay",
+                        "press":  "OKAY"
+                    },
+                    {
+                        "label":  "Low",
+                        "press":  "LOW"
+                    },
+                    {
+                        "label":  "Bad",
+                        "press":  "BAD"
+                    },
+                    {
+                        "label":  "Clear today",
+                        "press":  "NONE"
+                    }
+                ],
     "settings":  [
                      {
                          "name":  "STYLE",
@@ -54,14 +81,14 @@
                                              "label":  "Bad"
                                          }
                                      ],
-                         "help":  "Choose a mood and the day below, then save. Older days stay."
+                         "help":  "For a day you forgot. For today, use the buttons under the preview."
                      },
                      {
                          "name":  "DAY",
                          "label":  "For which day of the month",
                          "type":  "number",
                          "default":  "",
-                         "help":  "Like 14. Change it every day you add a mood."
+                         "help":  "Like 14."
                      },
                      {
                          "name":  "CITY",
@@ -74,6 +101,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2027-01-01",
-                    "revision":  1
+                    "revision":  2
                 }
 }

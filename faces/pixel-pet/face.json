@@ -1,9 +1,24 @@
 {
   "name": "Pixel pet",
-  "description": "A pet that sleeps, eats, plays and grows up over the weeks. Choose a cat, a dog or a dragon.",
+  "description": "A pet that sleeps, eats, plays and grows up over the weeks. Feed it, play or cuddle. Choose a cat, a dog or a dragon.",
   "category": "Games",
   "script": "pixel-pet.ps1",
   "preview": "preview.gif",
+  "live": true,
+  "buttons": [
+    {
+      "label": "Feed",
+      "press": "FEED"
+    },
+    {
+      "label": "Play",
+      "press": "PLAY"
+    },
+    {
+      "label": "Cuddle",
+      "press": "CUDDLE"
+    }
+  ],
   "settings": [
     {
       "name": "STYLE",

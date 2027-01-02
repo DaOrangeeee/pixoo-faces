@@ -252,6 +252,49 @@ namespace PixooFaces
 
         public void Notice(string text) { noticeText.Text = text; noticeBox.Visibility = Visibility.Visible; notice.Stop(); notice.Start(); }
 
+        // ---- the buttons of the face that is on ----
+        string buttonsNow = ""; readonly List<Action<Dictionary<string, string>>> buttonValues = new List<Action<Dictionary<string, string>>>();
+
+        void ShowButtons(Face f)
+        {
+            var p = Get<WrapPanel>("NowButtons"); var v = f == null || f.Buttons.Count == 0 || c.NeedsSetUp(f) ? null : c.Choices.For(f.Id, f.Settings);
+            var all = v == null ? new List<FaceButton>() : f.Buttons.Where(b => b.Text(v) != null).ToList();
+            string now = f == null ? "" : f.Id + "\n" + f.Stamp + "\n" + string.Join("\n", all.Select(b => b.Text(v)));
+            if (now != buttonsNow)      // made again only when they change, so the keyboard stays where it is
+            {
+                buttonsNow = now; p.Children.Clear(); buttonValues.Clear();
+                foreach (var b in all) p.Children.Add(b.Add != null ? Counter(f, b, b.Text(v)) : b.Flip != null ? Flip(f, b, b.Text(v)) : Plain(f, b, b.Text(v), 1, b.Text(v)));
+            }
+            foreach (var a in buttonValues) a(v);
+            p.Visibility = all.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        void Press(Face f, FaceButton b, int times) { if (!c.Press(f.Id, b, times)) Notice("Windows did not let the app save this. It lasts until you quit."); }
+
+        Button Plain(Face f, FaceButton b, string text, int times, string name)
+        {
+            var k = new Button { Content = new TextBlock { Text = text, MaxWidth = 210, TextTrimming = TextTrimming.CharacterEllipsis }, Margin = new Thickness(0, 0, 8, 8) };
+            System.Windows.Automation.AutomationProperties.SetName(k, name); k.Click += delegate { Press(f, b, times); }; return k;
+        }
+
+        /// <summary>Minus, the name with its number, and plus, in one piece.</summary>
+        UIElement Counter(Face f, FaceButton b, string text)
+        {
+            var less = Plain(f, b, "\u2212", -1, text + " minus"); var more = Plain(f, b, "+", 1, text + " plus"); less.Margin = more.Margin = new Thickness(0);
+            less.Padding = more.Padding = new Thickness(13, 6, 13, 8); less.FontSize = more.FontSize = 16;
+            var n = new TextBlock { FontWeight = FontWeights.SemiBold, MinWidth = 18, TextAlignment = TextAlignment.Center }; buttonValues.Add(delegate(Dictionary<string, string> v) { n.Text = v[b.Add]; });
+            var s = new StackPanel { Orientation = Orientation.Horizontal }; s.Children.Add(less); s.Children.Add(new TextBlock { Text = text, Foreground = B("Muted"), MaxWidth = 110, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 7, 1) });
+            n.VerticalAlignment = VerticalAlignment.Center; n.Margin = new Thickness(0, 0, 8, 1); s.Children.Add(n); s.Children.Add(more);
+            return new Border { Child = s, Background = B("Surface"), CornerRadius = new CornerRadius(7), Margin = new Thickness(0, 0, 8, 8) };
+        }
+
+        UIElement Flip(Face f, FaceButton b, string text)
+        {
+            var k = new CheckBox { Style = (Style)W.FindResource("Switch"), Content = new TextBlock { Text = text, MaxWidth = 150, TextTrimming = TextTrimming.CharacterEllipsis }, Margin = new Thickness(0, 2, 18, 10) };
+            System.Windows.Automation.AutomationProperties.SetName(k, text); RoutedEventHandler turn = delegate { if (!refreshing) Press(f, b, 1); }; k.Checked += turn; k.Unchecked += turn;       // not Click, which screen readers don't cause
+            buttonValues.Add(delegate(Dictionary<string, string> v) { k.IsChecked = v[b.Flip] == "1"; }); return k;
+        }
+
         void Refresh()
         {
             refreshing = true;
@@ -286,6 +329,7 @@ namespace PixooFaces
                 if (on != null && c.Link.State == LinkState.Connected && c.Link.ScreenOn == false) nowAbout.Text = "The Pixoo screen is off.";
                 if (on != null && c.Link.State == LinkState.Missing) nowAbout.Text = "Goes back on when the Pixoo is found.";
                 if (c.AlertFrom != null) nowAbout.Text = "Pop-up from " + c.AlertFrom + ".";
+                ShowButtons(cur);
                 string bad = c.FaceProblem ?? (c.Link.Refused != "" ? c.Link.Refused : null);
                 problemBox.Visibility = bad == null ? Visibility.Collapsed : Visibility.Visible; problemText.Text = bad ?? ""; problemText.ToolTip = bad;
 

@@ -12,6 +12,13 @@
                      "help":  "Free from makapix.club. Open the guide for the steps."
                  }
              ],
+    "live":  true,
+    "buttons":  [
+                    {
+                        "label":  "Next picture",
+                        "press":  "NEXT"
+                    }
+                ],
     "settings":  [
                      {
                          "name":  "FEED",
@@ -60,6 +67,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2027-01-01",
-                    "revision":  1
+                    "revision":  2
                 }
 }

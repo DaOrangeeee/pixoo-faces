@@ -792,7 +792,7 @@ namespace PixooFaces
         /// <summary>Everything that keeps a face out of the gallery. An empty list means it may go in.</summary>
         public static List<string> Problems(Dictionary<string, byte[]> files)
         {
-            var r = new List<string>(); string s; object o;
+            var r = new List<string>(); string s; object o, s2;
             if (files.Count > MostFiles) r.Add("It has " + files.Count + " files. " + MostFiles + " is the most.");
             if (files.Values.Sum(x => (long)x.Length) > MostBytes) r.Add("It is larger than 10 MB.");
             foreach (var x in files)
@@ -827,6 +827,12 @@ namespace PixooFaces
                 var a = o as object[];
                 if (a == null || a.Length > 12 || !a.All(k => { var d = k as Dictionary<string, object>; return d != null && GoodName(Str(d, "name"), names) && new[] { "text", "choice", "number", "switch" }.Contains(Str(d, "type")); }))
                     r.Add("\"settings\" in face.json should be a list of at most 12, each with a name in capitals and a type.");
+            }
+            if (r.Count == 0 && j.TryGetValue("buttons", out o) && o != null)
+            {
+                string wrong; var made = j.TryGetValue("settings", out s2) && s2 is object[] ? ((object[])s2).OfType<Dictionary<string, object>>().Select(d => new FaceSetting { Name = Str(d, "name"), Type = Str(d, "type") ?? "text" }).ToList() : new List<FaceSetting>();
+                var b = FaceButton.Read(o, made, out wrong); if (wrong != null) r.Add(wrong);
+                else foreach (var one in b) if ((s = WordsProblem("label", Regex.Replace(one.Label, @"[{}_]", " ").Trim(), 60, false)) != null) { r.Add(s); break; }
             }
             return r;
         }

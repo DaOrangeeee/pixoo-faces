@@ -1,4 +1,4 @@
-# Your to-do list, for the Pixoo Faces app. Check things off under Set up. Nothing leaves this PC.
+# Your to-do list, for the Pixoo Faces app. Check things off with the switches in the app. Nothing leaves this PC.
 # Shared by the faces: the start, fonts, drawing and asking the web. tools\build-faces.ps1 copies it into each face.
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
 if (-not $env:FACE_OUTPUT) { Write-Output 'problem: Run this face from the Pixoo Faces app.'; exit 1 }
@@ -484,16 +484,41 @@ function Start-Face([scriptblock]$draw, [string]$title, $c, [string]$sorry, [dou
         $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait)); while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(1000, [Math]::Max(1, $ms))) }
     }
 }
+# The buttons under the preview in the app. Needs base.ps1 and more.ps1. Older versions of the app have none; the face then works as always.
+$script:LiveSets = $null; $script:LiveSeen = 0; $script:LiveStamp = 0L
+function Get-Setting([string]$name, [string]$default) {
+    # like the one in base.ps1, but it also knows what changed since the script started
+    $v = if ($script:LiveSets -and $script:LiveSets.ContainsKey($name)) { [string]$script:LiveSets[$name] } else { [Environment]::GetEnvironmentVariable("FACE_SET_$name") }; if ($null -eq $v -or -not $v.Trim()) { return $default }; return $v.Trim()
+}
+function Read-Live {
+    # null when nothing happened, else the names of the buttons pressed since the last time
+    if (-not $env:FACE_LIVE -or -not [IO.File]::Exists($env:FACE_LIVE)) { return $null }
+    try { $at = [IO.File]::GetLastWriteTimeUtc($env:FACE_LIVE).Ticks; if ($at -eq $script:LiveStamp) { return $null }; $j = $Json.DeserializeObject([IO.File]::ReadAllText($env:FACE_LIVE)); $script:LiveStamp = $at } catch { return $null }      # being written right now
+    $script:LiveSets = $j.settings; $new = @(foreach ($p in $j.presses) { if ($p.n -gt $script:LiveSeen) { $script:LiveSeen = $p.n; [string]$p.name } }); return , $new
+}
+function Start-Live([scriptblock]$draw, [scriptblock]$onPress, [string]$title, $c, [string]$sorry, [double]$retry = 60) {
+    # like Start-Face, and $onPress gets the name of every button. It draws again right after
+    if ($TestWeb) { $retry = 1 }; $drawn = $false; $null = Read-Live
+    while ($true) {
+        $wait = $retry
+        try { $wait = [double]@(& $draw)[-1]; $drawn = $true; Write-Output 'ok' }
+        catch {
+            $m = "$_"; $say = $sorry; if ($m -like 'HELP|*') { $p = $m.Split('|'); Show-Notice $title $c @($p[1], $p[2] | Where-Object { $_ }); $say = $p[3]; $wait = 86400 }
+            elseif (-not $drawn) { Show-Notice $title $c ('NO ANSWER', 'TRYING AGAIN') }; $drawn = $true; if ($env:PIXOO_FACE_TEST) { Write-Output "problem: $say ($m, line $($_.InvocationInfo.ScriptLineNumber))" } else { Write-Output "problem: $say" }
+        }
+        $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait))
+        while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(120, [Math]::Max(1, $ms))); $new = Read-Live; if ($null -ne $new) { foreach ($b in $new) { try { & $onPress $b } catch { Write-Output "problem: $sorry" } }; break } }
+    }
+}
 $Style = Get-Setting 'STYLE' 'paper'       # paper, night or cards
-$list = @(foreach ($i in 1..5) { $t = Get-Setting "TASK$i" ''; if ($t) { @{ T = (Get-Plain $t); D = (Get-Setting "DONE$i" '0') -eq '1' } } }); $done = @($list | Where-Object { $_.D }).Count
-if (-not $list.Count) { Show-SetUp 'TO DO' (230, 150, 40) 'A TASK'; Wait-ForHelp 'Type what you want to do under Set up.' }
+if (-not @(1..5 | Where-Object { Get-Setting "TASK$_" '' }).Count) { Show-SetUp 'TO DO' (230, 150, 40) 'A TASK'; Wait-ForHelp 'Type what you want to do under Set up.' }
 $Cards = @(255, 120, 110), @(255, 190, 80), @(110, 206, 130), @(90, 170, 250), @(190, 130, 250)
 function Draw-Check($x, $y, [bool]$on, $c) { Fill-Box $x $y 7 7 $c; Fill-Box ($x + 1) ($y + 1) 5 5 $script:Back; if ($on) { Draw-Line ($x + 1) ($y + 3) ($x + 3) ($y + 5) 1.5 (40, 190, 90); Draw-Line ($x + 3) ($y + 5) ($x + 7) ($y - 1) 1.5 (40, 190, 90) } }
-Start-Face {
-    Clear-Face $null
+Start-Live {
+    $list = @(foreach ($i in 1..5) { $t = Get-Setting "TASK$i" ''; if ($t) { @{ T = (Get-Plain $t); D = (Get-Setting "DONE$i" '0') -eq '1' } } }); $done = @($list | Where-Object { $_.D }).Count; Clear-Face $null
     if ($done -eq $list.Count) {
         # everything is done: confetti
-        $all = @(); foreach ($k in 0..11) { Clear-Face $null; Fill-Down 0 0 64 64 (40, 90, 160) (16, 26, 70); for ($n = 0; $n -lt 34; $n++) { $y = [int](($n * 29 + 64 * $k / 12.0 * (1 + $n % 2)) % 64); $x = (($n * 23) + [int](2 * [Math]::Sin($k * [Math]::PI / 6 + $n))) % 64; if ($x -ge 0) { Fill-Box $x $y $(if (($k + $n) % 4 -lt 2) { 2 } else { 1 }) 2 $Cards[$n % 5] } }; Fill-Disc 32 22 12.5 (20, 60, 40); Fill-Disc 32 22 11.5 (50, 200, 100); Draw-Line 26 22 30 27 3 $White; Draw-Line 30 27 39 17 3 $White; Write-Clear 'ALL DONE' (Get-Middle 'ALL DONE' $Mid) 42 $Mid $White; $t = "$done OF $done"; Write-Clear $t (Get-Middle $t $Small) 54 $Small $Yellow; $all += , $script:Px.Clone() }; Save-Loop $all 110; if ($TestWeb) { return 1 }; return 3600
+        $all = @(); foreach ($k in 0..11) { Clear-Face $null; Fill-Down 0 0 64 64 (40, 90, 160) (16, 26, 70); for ($n = 0; $n -lt 34; $n++) { $y = [int](($n * 29 + 64 * $k / 12.0 * (1 + $n % 2)) % 64); $x = (($n * 23) + [int](2 * [Math]::Sin($k * [Math]::PI / 6 + $n))) % 64; if ($x -ge 0) { Fill-Box $x $y $(if (($k + $n) % 4 -lt 2) { 2 } else { 1 }) 2 $Cards[$n % 5] } }; Fill-Disc 32 22 12.5 (20, 60, 40); Fill-Disc 32 22 11.5 (50, 200, 100); Draw-Line 26 22 30 27 3 $White; Draw-Line 30 27 39 17 3 $White; Write-Clear 'ALL DONE' (Get-Middle 'ALL DONE' $Mid) 42 $Mid $White; $t = "$done OF $done"; Write-Clear $t (Get-Middle $t $Small) 54 $Small $Yellow; if ($k -eq 0) { Save-Face $env:FACE_OUTPUT }; $all += , $script:Px.Clone() }; Save-Loop $all 110; if ($TestWeb) { return 1 }; return 3600
     }
     $y = 10; $n = 0; $order = @($list | Where-Object { -not $_.D }) + @($list | Where-Object { $_.D })
     switch ($Style) { 'night' { $script:Back = 18, 20, 36; Clear-Face $script:Back; Show-Bar 'TO DO' "$done/$($list.Count)" (110, 80, 230) } 'cards' { $script:Back = 250, 250, 250; Clear-Face (28, 30, 44); $w = [int](62 * $done / $list.Count); Fill-Box 1 2 62 4 (60, 64, 90); Fill-Box 1 2 $w 4 (70, 220, 120); $y = 9 } default { $script:Back = 252, 248, 232; Clear-Face $script:Back; for ($j = 18; $j -lt 64; $j += 11) { Fill-Box 0 $j 64 1 (186, 210, 236) }; Fill-Box 9 0 1 64 (240, 150, 150); Write-Text 'TO DO' 12 2 $Small (220, 80, 70); Write-Right "$done/$($list.Count)" 62 2 $Small (150, 140, 130); $y = 10 } }
@@ -503,4 +528,4 @@ Start-Face {
         foreach ($t in $lines) { if ($i.D) { Fill-Box ($tx - 1) ($ty + 2) ((Get-Width $t $Small) + 2) 1 (Mix-Color $c $script:Back 0.5) }; Write-Text $t $tx $ty $Small $c; $ty += 7 }; $y += 11 + $tall; $n++
     }
     Save-Face $env:FACE_OUTPUT; if ($TestWeb) { return 1 }; return 3600
-} 'TO DO' (230, 150, 40) "Can't draw the list right now."
+} { } 'TO DO' (230, 150, 40) "Can't draw the list right now."

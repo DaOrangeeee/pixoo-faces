@@ -1,6 +1,7 @@
 # New pixel art by people of Makapix Club, for the Pixoo Faces app. It needs a free player key from makapix.club. All pictures belong to their artists.
 . "$PSScriptRoot\..\_shared\base.ps1"
 . "$PSScriptRoot\..\_shared\more.ps1"
+. "$PSScriptRoot\..\_shared\buttons.ps1"
 $Feed2 = Get-Setting 'FEED' 'promoted'; $Word = (Get-Setting 'WORD' '').TrimStart('#', '@'); $Every = Get-Number 'MINUTES' 15 1 1440; $Credit = (Get-Setting 'CREDIT' '1') -eq '1'; $Pink = 200, 60, 130
 if (-not $env:MAKAPIX_ACCESS) { Show-SetUp 'PIXEL ART' $Pink 'A FREE KEY'; Wait-ForHelp 'Paste your player key from makapix.club under Set up.' }; if ($Feed2 -in 'hashtag', 'by_user' -and -not $Word) { Show-SetUp 'PIXEL ART' $Pink 'A NAME'; Wait-ForHelp 'Type the hashtag or the artist under Set up.' }
 $Ask = 'https://makapix.club/api/player/rpc'; $Vault = 'https://vault.makapix.club'; if ($TestWeb) { $Ask = "$TestWeb/rpc"; $Vault = $TestWeb }; $script:Queue = New-Object Collections.ArrayList
@@ -10,10 +11,10 @@ function Get-More {
     try { $r = $q.GetResponse(); $s = New-Object IO.StreamReader $r.GetResponseStream(), ([Text.Encoding]::UTF8); try { $j = $Json.DeserializeObject($s.ReadToEnd()) } finally { $s.Close(); $r.Close() } } catch [Net.WebException] { $a = $_.Exception.Response; if ($a) { $n = [int]$a.StatusCode; $a.Close(); if ($n -in 401, 403) { throw 'HELP|KEY NOT|ACCEPTED|Makapix Club did not accept the key. Make a new player key and paste it under Set up.' } }; throw }
     foreach ($p in $j.posts) { if ($p.width -eq 64 -and $p.height -eq 64 -and "$($p.storage_shard)" -match '^[\w/-]+$' -and "$($p.storage_key)" -match '^[\w-]+$') { [void]$script:Queue.Add(@{ Url = "$Vault/$($p.storage_shard)/$($p.storage_key).gif"; By = (Get-Plain ([string]$p.owner_handle)) }) } }
 }
-Start-Face {
+Start-Live {
     if (-not $script:Queue.Count) { Get-More }; if (-not $script:Queue.Count) { Show-Notice 'PIXEL ART' $Pink ('NOTHING', 'FOUND'); return 1800 }
     $p = $script:Queue[0]; $script:Queue.RemoveAt(0); $q = [Net.WebRequest]::Create($p.Url); $q.Timeout = 20000; $q.AllowAutoRedirect = $false; $q.UserAgent = 'PixooFaces/1.8'; $r = $q.GetResponse(); $ms = New-Object IO.MemoryStream; try { $r.GetResponseStream().CopyTo($ms) } finally { $r.Close() }; $b = $ms.ToArray(); if ($b.Length -lt 20 -or [Text.Encoding]::ASCII.GetString($b, 0, 3) -ne 'GIF') { throw 'not a picture' }
-    if ($Credit -and $p.By) { $i = [Drawing.Image]::FromStream($ms); Clear-Face $null; Draw-Picture $i 0 0 64 64; $i.Dispose(); $t = Limit-Text "BY $($p.By)" $Small 60; Fill-Shade 0 55 64 9 (0, 0, 0) 0.7; Write-Text $t 2 57 $Small $White; Save-Face $env:FACE_OUTPUT; Start-Sleep -Seconds 4 }
+    if ($Credit -and $p.By) { $i = [Drawing.Image]::FromStream($ms); Clear-Face $null; Draw-Picture $i 0 0 64 64; $i.Dispose(); $t = Limit-Text "BY $($p.By)" $Small 60; Fill-Shade 0 55 64 9 (0, 0, 0) 0.7; Write-Text $t 2 57 $Small $White; Save-Face $env:FACE_OUTPUT; Start-Sleep -Seconds 3 }
     $new = "$($env:FACE_OUTPUT).new"; [IO.File]::WriteAllBytes($new, $b); for ($n = 0; $n -lt 20; $n++) { try { if ([IO.File]::Exists($env:FACE_OUTPUT)) { [IO.File]::Replace($new, $env:FACE_OUTPUT, [NullString]::Value) } else { [IO.File]::Move($new, $env:FACE_OUTPUT) }; break } catch { Start-Sleep -Milliseconds 50 } }
     return 60 * $Every
-} 'PIXEL ART' $Pink "Can't get new art right now. Trying again by itself." 120
+} { } 'PIXEL ART' $Pink "Can't get new art right now. Trying again by itself." 120

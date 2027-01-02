@@ -5,6 +5,21 @@
   "script": "focus-timer.ps1",
   "preview": "preview.gif",
   "alertSeconds": 10,
+  "live": true,
+  "buttons": [
+    {
+      "label": "Pause or go on",
+      "press": "PAUSE"
+    },
+    {
+      "label": "Skip",
+      "press": "SKIP"
+    },
+    {
+      "label": "Start over",
+      "press": "AGAIN"
+    }
+  ],
   "settings": [
     {
       "name": "STYLE",

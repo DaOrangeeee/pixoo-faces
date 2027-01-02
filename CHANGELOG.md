@@ -1,9 +1,12 @@
-Faster everywhere, and color calibration for your Pixoo.
+Buttons for your faces, right under the preview.
 
-- **Faster:** pictures reach the Pixoo in about half the time, and a live face you showed a moment ago is back at once
-- **Smoother:** the record in Now playing really spins, the equalizer dances, and Countdown has moving fireworks, confetti and snow. The Pixoo plays these loops by itself
-- **Livelier:** PC monitor, prices, standings and headlines change sooner, and the space and night scenes move faster
-- **Color calibration** in Settings: nine numbered boxes appear on your Pixoo, you pick the one that looks white, three times. Then check it on a test picture and fine-tune with sliders
+- **Scoreboard:** plus and minus for every player, and New game
+- **To-do list:** check things off with a click
+- **Drink water:** count the glasses you really drank
+- **Pixel pet:** feed it, play with it or cuddle it
+- **Year in pixels:** add today's mood with one click
+- **Focus timer:** pause, skip or start over. On this day and Pixel art club have a Next button
+- **For people who make faces:** your own live faces can have buttons too. The guide shows how
 
 **Have these faces already?** Open Get faces and choose Update on them.
 

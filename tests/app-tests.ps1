@@ -1,4 +1,4 @@
-# Tests of the finished app window against the stand-in Pixoo. Run each part on its own: -Part window | default | lost | menus | extras
+# Tests of the finished app window against the stand-in Pixoo. Run each part on its own: -Part window | default | lost | buttons | menus | extras
 param([Parameter(Mandatory)][string]$Part)
 . "$PSScriptRoot\ui.ps1"
 $dir = "$env:TEMP\pixoo app $Part $(Get-Random)"; New-Item -ItemType Directory "$dir\Faces\live" | Out-Null
@@ -25,6 +25,15 @@ try {
         Until 'and opens the first one' { [U]::IsWindowVisible($hw) }
         $w = $AE::FromHandle($hw); Click $w 'Settings'; Start-Sleep -Milliseconds 300; Click $w 'Quit Pixoo Faces'
         if (-not $p.WaitForExit(8000)) { throw 'did not quit' }; 'PASS quit'; Until 'script and child ended with it' { Gone $ids } 5
+    }
+    if ($Part -eq 'buttons') {
+        # the buttons under the preview
+        New-Item -ItemType Directory "$dir\Faces\score" | Out-Null; Copy-Item "$dir\Faces\live\run.ps1" "$dir\Faces\score"
+        Set-Content "$dir\Faces\score\face.json" '{"name":"Score","script":"run.ps1","live":true,"settings":[{"name":"WHO","type":"text","default":"Mia"},{"name":"THIRD","type":"text"},{"name":"N","type":"number","default":"4"},{"name":"DONE","type":"switch"}],"buttons":[{"label":"{WHO}","add":"N"},{"label":"{THIRD}","add":"N"},{"label":"Milk","flip":"DONE"},{"label":"New game","set":{"N":"0"}},{"label":"Hey","press":"HEY"}]}'
+        function Kept($t) { try { (Get-Content "$dir\data\face-settings.json" -Raw) -match $t } catch { $false } }
+        Until 'the face is there' { Find $w 'Show Score now' }; if (Find $w 'Mia plus') { throw 'buttons of a face that is not on' }; Click $w 'Show Score now'; Until 'its buttons come' { Find $w 'Mia plus' }; if (Find $w ' plus') { throw 'a button without a name' }; 'PASS a button without a name is hidden'
+        Click $w 'Mia plus'; Until 'plus' { Kept '"N":"5"' }; Click $w 'Mia minus'; Until 'minus' { Kept '"N":"4"' }; (Find $w 'Milk').GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle(); Until 'switch' { Kept '"DONE":"1"' }; Click $w 'New game'; Until 'sets a value' { Kept '"N":"0"' }; Until 'the number in the window' { Find $w '0' }
+        Click $w 'Hey'; $live = { Get-ChildItem $dir -Recurse -Filter live.json | ForEach-Object { [IO.File]::ReadAllText($_.FullName) } }; Until 'the script is told' { "$(& $live)" -match 'HEY' }; Click $w 'Show Live now'; Until 'they go with the face' { -not (Find $w 'Mia plus') }
     }
     if ($Part -eq 'lost') {
         $ids = Pids; $p.Kill(); Until 'script and child end even when the app is killed' { Gone $ids } 5

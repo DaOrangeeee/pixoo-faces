@@ -157,6 +157,25 @@ namespace PixooFaces
             Sync(); Raise(); return saved;
         }
 
+        /// <summary>One of the buttons under the preview. times is -1 for the minus of a counter. False when it could not be kept for the next start.</summary>
+        public bool Press(string id, FaceButton b, int times)
+        {
+            var f = Store.Get(id); if (f == null || !f.Buttons.Contains(b)) return true;
+            bool saved = true; var values = Choices.For(id, f.Settings);
+            if (b.Press == null)
+            {
+                b.Do(values, times);
+                if (!f.Live) return SetUp(id, null, values);
+                saved = Choices.Set(id, values);
+            }
+            lock (gate)
+            {
+                Live l; if (live.TryGetValue(id, out l)) l.Runner.Press(b.Press, Choices.For(id, f.Settings));
+                waiting.Clear(); if (alert != null) NextAlert();        // what the owner does is not hidden by a pop-up
+            }
+            Raise(); return saved;
+        }
+
         // ---- alerts: a picture that covers the face for a few seconds ----
         sealed class Alert { public string From; public FaceImage Image; public double Seconds; public DateTime Came; }
         public static int AlertTooOldMs = 60000, AlertStuckMs = 30000;

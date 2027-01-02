@@ -1,9 +1,37 @@
 {
     "name":  "Scoreboard",
-    "description":  "Points for two to four players on game night. Change them under Set up. Three styles.",
+    "description":  "Points for two to four players on game night. Change them with the buttons in the app. Three styles.",
     "category":  "Games",
     "script":  "scoreboard.ps1",
     "preview":  "preview.gif",
+    "live":  true,
+    "buttons":  [
+                    {
+                        "label":  "{NAME1}",
+                        "add":  "POINTS1"
+                    },
+                    {
+                        "label":  "{NAME2}",
+                        "add":  "POINTS2"
+                    },
+                    {
+                        "label":  "{NAME3}",
+                        "add":  "POINTS3"
+                    },
+                    {
+                        "label":  "{NAME4}",
+                        "add":  "POINTS4"
+                    },
+                    {
+                        "label":  "New game",
+                        "set":  {
+                                    "POINTS1":  "0",
+                                    "POINTS2":  "0",
+                                    "POINTS3":  "0",
+                                    "POINTS4":  "0"
+                                }
+                    }
+                ],
     "settings":  [
                      {
                          "name":  "STYLE",
@@ -88,6 +116,6 @@
     "author":  "Pixoo Faces",
     "gallery":  {
                     "added":  "2027-01-01",
-                    "revision":  1
+                    "revision":  2
                 }
 }

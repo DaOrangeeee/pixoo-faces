@@ -72,6 +72,35 @@ An option can also have a picture from the face's folder. **Set up** then shows 
 { "value": "flip", "label": "Flip cards", "picture": "styles/flip.png" }
 ```
 
+## Buttons under the preview
+
+Up to eight buttons appear in the app while the face is on:
+
+```json
+"live": true,
+"buttons": [
+  { "label": "{NAME1}", "add": "POINTS1" },
+  { "label": "Milk", "flip": "MILK" },
+  { "label": "New game", "set": { "POINTS1": "0" } },
+  { "label": "Feed", "press": "FEED" }
+]
+```
+
+- `add` counts a `number` setting up and down. `by` changes the step.
+- `flip` turns a `switch` setting on and off.
+- `set` gives settings new values.
+- `press` only tells the script, by name.
+
+A name in braces shows the value of that setting. The button is hidden while it is empty.
+
+Without `live`, the app starts the script again after a change. With `"live": true` it keeps running and reads the file in `FACE_LIVE` when that changes. The file is not there until the first press:
+
+```json
+{ "settings": { "POINTS1": "3" }, "presses": [ { "n": 1, "name": "FEED" } ] }
+```
+
+`n` counts up, so the script knows which presses are new.
+
 ## Alerts: pop up over any face
 
 For messages, scores or reminders:

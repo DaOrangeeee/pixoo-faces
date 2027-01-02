@@ -484,9 +484,35 @@ function Start-Face([scriptblock]$draw, [string]$title, $c, [string]$sorry, [dou
         $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait)); while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(1000, [Math]::Max(1, $ms))) }
     }
 }
+# The buttons under the preview in the app. Needs base.ps1 and more.ps1. Older versions of the app have none; the face then works as always.
+$script:LiveSets = $null; $script:LiveSeen = 0; $script:LiveStamp = 0L
+function Get-Setting([string]$name, [string]$default) {
+    # like the one in base.ps1, but it also knows what changed since the script started
+    $v = if ($script:LiveSets -and $script:LiveSets.ContainsKey($name)) { [string]$script:LiveSets[$name] } else { [Environment]::GetEnvironmentVariable("FACE_SET_$name") }; if ($null -eq $v -or -not $v.Trim()) { return $default }; return $v.Trim()
+}
+function Read-Live {
+    # null when nothing happened, else the names of the buttons pressed since the last time
+    if (-not $env:FACE_LIVE -or -not [IO.File]::Exists($env:FACE_LIVE)) { return $null }
+    try { $at = [IO.File]::GetLastWriteTimeUtc($env:FACE_LIVE).Ticks; if ($at -eq $script:LiveStamp) { return $null }; $j = $Json.DeserializeObject([IO.File]::ReadAllText($env:FACE_LIVE)); $script:LiveStamp = $at } catch { return $null }      # being written right now
+    $script:LiveSets = $j.settings; $new = @(foreach ($p in $j.presses) { if ($p.n -gt $script:LiveSeen) { $script:LiveSeen = $p.n; [string]$p.name } }); return , $new
+}
+function Start-Live([scriptblock]$draw, [scriptblock]$onPress, [string]$title, $c, [string]$sorry, [double]$retry = 60) {
+    # like Start-Face, and $onPress gets the name of every button. It draws again right after
+    if ($TestWeb) { $retry = 1 }; $drawn = $false; $null = Read-Live
+    while ($true) {
+        $wait = $retry
+        try { $wait = [double]@(& $draw)[-1]; $drawn = $true; Write-Output 'ok' }
+        catch {
+            $m = "$_"; $say = $sorry; if ($m -like 'HELP|*') { $p = $m.Split('|'); Show-Notice $title $c @($p[1], $p[2] | Where-Object { $_ }); $say = $p[3]; $wait = 86400 }
+            elseif (-not $drawn) { Show-Notice $title $c ('NO ANSWER', 'TRYING AGAIN') }; $drawn = $true; if ($env:PIXOO_FACE_TEST) { Write-Output "problem: $say ($m, line $($_.InvocationInfo.ScriptLineNumber))" } else { Write-Output "problem: $say" }
+        }
+        $until = [datetime]::UtcNow.AddSeconds([Math]::Max(0.2, $wait))
+        while (($ms = ($until - [datetime]::UtcNow).TotalMilliseconds) -gt 0) { Start-Sleep -Milliseconds ([int][Math]::Min(120, [Math]::Max(1, $ms))); $new = Read-Live; if ($null -ne $new) { foreach ($b in $new) { try { & $onPress $b } catch { Write-Output "problem: $sorry" } }; break } }
+    }
+}
 $Style = Get-Setting 'STYLE' 'ring'; $PopUps = (Get-Setting 'POPUPS' '1') -eq '1'       # ring, tomato or cup
 $Work = Get-Number 'WORK' 25 1 180; $Rest = Get-Number 'BREAK' 5 1 60; $Rounds = Get-Number 'ROUNDS' 4 1 12; $LongRest = Get-Number 'LONG' 15 1 90
-$WorkColor = 255, 96, 72; $RestColor = 70, 220, 150; $script:Began = Get-Now; $script:Was = ''; if ($env:PIXOO_FACE_BEGAN) { $script:Began = [datetime]::Parse($env:PIXOO_FACE_BEGAN, $Inv) }
+$WorkColor = 255, 96, 72; $RestColor = 70, 220, 150; $script:Began = Get-Now; $script:Was = ''; $script:Held = $null; if ($env:PIXOO_FACE_BEGAN) { $script:Began = [datetime]::Parse($env:PIXOO_FACE_BEGAN, $Inv) }
 function Get-Part([datetime]$now) {
     # where in the day of work we are: @{ Work; Round; Left (seconds); Share (0 to 1) }
     $cycle = $Rounds * $Work + ($Rounds - 1) * $Rest + $LongRest; $m = (($now - $script:Began).TotalMinutes) % $cycle
@@ -496,7 +522,7 @@ function Get-Part([datetime]$now) {
 function Format-Clock([double]$s) { if ($s -gt 60) { return [string][int][Math]::Ceiling($s / 60) }; return "0:$('{0:00}' -f [int][Math]::Min(59, [Math]::Ceiling($s)))" }
 function Draw-Rounds($p, $y) { $x = 32 - [int]($Rounds * 5 / 2) + 1; for ($i = 1; $i -le $Rounds; $i++) { Fill-Box $x $y 3 3 $(if ($i -lt $p.Round -or ($i -eq $p.Round -and -not $p.Work)) { $WorkColor } elseif ($i -eq $p.Round) { $Yellow } else { 60, 64, 88 }); $x += 5 } }
 function Show-Timer($p) {
-    $c = if ($p.Work) { $WorkColor } else { $RestColor }; $word = if ($p.Work) { 'FOCUS' } else { 'BREAK' }; $t = Format-Clock $p.Left; $unit = if ($t -match ':') { '' } else { 'MIN' }; Clear-Face $null; Fill-Down 0 0 64 64 (Mix-Color $c (4, 5, 16) 0.88) (4, 5, 16)
+    $c = if ($p.Work) { $WorkColor } else { $RestColor }; $word = if ($script:Held) { 'PAUSED' } elseif ($p.Work) { 'FOCUS' } else { 'BREAK' }; $t = Format-Clock $p.Left; $unit = if ($t -match ':') { '' } else { 'MIN' }; Clear-Face $null; Fill-Down 0 0 64 64 (Mix-Color $c (4, 5, 16) 0.88) (4, 5, 16)
     if ($Style -eq 'tomato') {
         # a tomato that is eaten up from above, or a green one for the break
         $skin = if ($p.Work) { @(236, 56, 44), @(150, 22, 30) } else { @(110, 200, 80), @(40, 110, 50) }; $top = 12 + 40 * $p.Share
@@ -511,8 +537,11 @@ function Show-Timer($p) {
     for ($y = 0; $y -lt 60; $y++) { for ($x = 2; $x -lt 62; $x++) { $dx = $x - 31.5; $dy = $y - 29; $r = [Math]::Sqrt($dx * $dx + $dy * $dy); $a = 3.2 - [Math]::Abs($r - 25); if ($a -le 0) { continue }; $turn = [Math]::Atan2($dx, - $dy) / (2 * [Math]::PI); if ($turn -lt 0) { $turn += 1 }; Set-Dot $x $y $(if ($turn -ge $p.Share) { Mix-Color $c (255, 255, 255) (0.35 * $turn) } else { 40, 42, 64 }) $a } }
     Write-Middle $word 14 $Small $c; $s = if ((Get-Width $t $Big) * 2 -le 40) { 2 } else { 1 }; if ($s -eq 1 -and (Get-Width $t $Mid) * 2 -le 42) { Write-Text $t (Get-Middle $t $Mid 2) 22 $Mid $White 2 } else { Write-Text $t (Get-Middle $t $Big $s) $(if ($s -eq 2) { 22 } else { 26 }) $Big $White $s }; if ($unit) { Write-Middle $unit 39 $Small $Gray }; Draw-Rounds $p 60
 }
-Start-Face {
-    $p = Get-Part (Get-Now); $k = "$($p.Work)$($p.Round)"
+Start-Live {
+    $p = Get-Part $(if ($script:Held) { $script:Held } else { Get-Now }); $k = "$($p.Work)$($p.Round)"
     if ($script:Was -and $script:Was -ne $k -and $PopUps) { $c = if ($p.Work) { $WorkColor } else { $RestColor }; Clear-Face $null; Fill-Down 0 0 64 64 $c (Mix-Color $c (0, 0, 0) 0.65); Write-Best $(if ($p.Work) { 'BACK TO' } else { 'WELL DONE' }) 12 $White; Write-Best $(if ($p.Work) { 'WORK' } else { 'TAKE A' }) 24 $White; if (-not $p.Work) { Write-Best 'BREAK' 34 $White }; $t = "$(if ($p.Work) { $Work } elseif ($p.Round -eq $Rounds) { $LongRest } else { $Rest }) MINUTES"; Write-Clear $t (Get-Middle $t $Small) 50 $Small $Yellow; Send-Alert }
-    $script:Was = $k; Show-Timer $p; Save-Face $env:FACE_OUTPUT; if ($p.Left -le 61) { return 3 }; return [Math]::Max(1, [Math]::Min(20, ($p.Left % 60) + 0.1))
+    $script:Was = $k; Show-Timer $p; if ($script:Held) { Save-Face $env:FACE_OUTPUT; return 3600 }; Save-Face $env:FACE_OUTPUT; if ($p.Left -le 61) { return 3 }; return [Math]::Max(1, [Math]::Min(20, ($p.Left % 60) + 0.1))
+} {
+    # PAUSE stops and goes on, SKIP goes to the next part, AGAIN starts the day over
+    param($b) $now = Get-Now; switch ($b) { 'PAUSE' { if ($script:Held) { $script:Began += $now - $script:Held; $script:Held = $null } else { $script:Held = $now } } 'SKIP' { if ($script:Held) { $script:Began += $now - $script:Held; $script:Held = $null }; $script:Began = $script:Began.AddSeconds(- (Get-Part $now).Left - 0.05); $script:Was = '' } 'AGAIN' { $script:Began = $now; $script:Held = $null; $script:Was = '' } }
 } 'FOCUS' (200, 60, 50) "Can't draw the timer right now."

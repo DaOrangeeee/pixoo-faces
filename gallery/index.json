@@ -666,23 +666,23 @@
     {
       "id": "drink-water",
       "name": "Drink water",
-      "description": "A glass that fills through the day, with a pop-up for every glass. Two styles.",
+      "description": "A glass that fills through the day, with a pop-up for every glass. Count your own with a button. Two styles.",
       "category": "Other",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-31",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "drink-water.ps1",
-          "size": 35513,
-          "sha256": "dfbc6540be8f6eb54b31c9b7439ae05d5e6738433c075b78e5fbf44c91fee3e5"
+          "size": 39156,
+          "sha256": "584ced3ab181ca86fa571183f119aca16f0be15cfc9fa14167052126634e4b87"
         },
         {
           "path": "face.json",
-          "size": 2525,
-          "sha256": "c116725359c944abdc45b4bc884ca6adac061d2437266148d30e711b0e80df99"
+          "size": 2891,
+          "sha256": "fb7591a0cc13220787c7f8ca1ae87c0b8306029d93f26cde8b9b5444699d2e4a"
         },
         {
           "path": "preview.gif",
@@ -894,18 +894,18 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-31",
-      "revision": 1,
+      "revision": 3,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 2990,
-          "sha256": "d1236840785e0c342659db3ac9d9ea2a8d28351538d3a0ea7b8c22271ce250d8"
+          "size": 3462,
+          "sha256": "c9c80fb8f432dba6de130b238fcc90c07f57c56724a5ba444a2a31e00ef289ad"
         },
         {
           "path": "focus-timer.ps1",
-          "size": 37091,
-          "sha256": "97155dcc3f0101fd95ffc3175443228b2dfa65c6114c94a3b06d25f86dc18eb4"
+          "size": 40250,
+          "sha256": "6eace9277b1826d9bb060855589f410aad3d6e9f5bb7768b925f146a75f61504"
         },
         {
           "path": "preview.gif",
@@ -1756,18 +1756,18 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2026-12-31",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 1617,
-          "sha256": "f1c3a35e855b4dee6bcc7dae156885a9adcc7c97c99885ec8a834180283c40db"
+          "size": 1807,
+          "sha256": "324da14e8a5fa68ef73114bd1eb8042a43017867e8d398234eb2a1a0b2347b54"
         },
         {
           "path": "on-this-day.ps1",
-          "size": 34976,
-          "sha256": "5b9f58e528f536941e1f42244bcfe97935318b800def11968970df38a93e203c"
+          "size": 37461,
+          "sha256": "c3cdd09b288136cfe732a89e46d902abbfd424ea17a313a890f0d64fc25932f7"
         },
         {
           "path": "preview.gif",
@@ -1868,7 +1868,7 @@
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2027-01-01",
-      "revision": 1,
+      "revision": 2,
       "needs": [
         "Makapix player key"
       ],
@@ -1880,13 +1880,13 @@
         },
         {
           "path": "face.json",
-          "size": 2751,
-          "sha256": "55978945ac00be95c730190dd4577385bb978e2939e24d6bd830fdfdc3b6d903"
+          "size": 2949,
+          "sha256": "e1b320e4b8641dba62a0b11b7f304cda2dfd60ea46eabe349d87d69a9c767e28"
         },
         {
           "path": "pixel-art-club.ps1",
-          "size": 35237,
-          "sha256": "58e138357df78b0261403da89db17711935b2e56ad5b53d3f738a50123d51414"
+          "size": 37722,
+          "sha256": "837ad4ad83cd8b36ba5b7a529f67e507ca86edb116043db97992128edf80760c"
         },
         {
           "path": "preview.gif",
@@ -1899,23 +1899,23 @@
     {
       "id": "pixel-pet",
       "name": "Pixel pet",
-      "description": "A pet that sleeps, eats, plays and grows up over the weeks. Choose a cat, a dog or a dragon.",
+      "description": "A pet that sleeps, eats, plays and grows up over the weeks. Feed it, play or cuddle. Choose a cat, a dog or a dragon.",
       "category": "Games",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2027-01-01",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 2828,
-          "sha256": "df0c3541a0efc394e5c046faf0c2b32ca04ee41d16742c7bec6c5d523aca7002"
+          "size": 3311,
+          "sha256": "acc8d7b53d28b790ccad120f80b46a6cedd3e196f46fc3280708487542022b0a"
         },
         {
           "path": "pixel-pet.ps1",
-          "size": 40856,
-          "sha256": "041668c463de3504eb54e62a2d6973a597aa3956ea064033d41804f059c3bda2"
+          "size": 43888,
+          "sha256": "d21d927cd94223a29cb77d5f4a4d594f65339a51ac1e77571aca53c4b01d52ec"
         },
         {
           "path": "preview.gif",
@@ -2147,18 +2147,18 @@
     {
       "id": "scoreboard",
       "name": "Scoreboard",
-      "description": "Points for two to four players on game night. Change them under Set up. Three styles.",
+      "description": "Points for two to four players on game night. Change them with the buttons in the app. Three styles.",
       "category": "Games",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2027-01-01",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 3827,
-          "sha256": "c716eabf7f76d98be5608c84821992158342bcbe7d576c82d1c5a7dfe7276178"
+          "size": 4823,
+          "sha256": "3303c7f7e0989a027afadde0f19fd5f5965c1e7b039cda704cb02afd25f7f555"
         },
         {
           "path": "preview.gif",
@@ -2167,8 +2167,8 @@
         },
         {
           "path": "scoreboard.ps1",
-          "size": 35433,
-          "sha256": "9b53140e1c2da6e4abe4f58203a105801ff4a38e73ebab5180941111c5a22714"
+          "size": 37935,
+          "sha256": "8bf258afdbad1000f0bcd628823cabc8dd67c2767032e439e8efa3c7bbac493a"
         },
         {
           "path": "styles/chalk.png",
@@ -2670,18 +2670,18 @@
     {
       "id": "to-do-list",
       "name": "To-do list",
-      "description": "Up to five things to do. Check them off under Set up, and there is confetti at the end. Three styles.",
+      "description": "Up to five things to do. Check them off in the app, and there is confetti at the end. Three styles.",
       "category": "Other",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2027-01-01",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 4014,
-          "sha256": "a6d7dc5bec34d8f436809764745f8b1c3a754be8aeaaf60b75ddfeadde5803c3"
+          "size": 4745,
+          "sha256": "520ab0d30aa4787ed2e1c279c28a008c132ea936a7f319969e39360ce3d1d9c0"
         },
         {
           "path": "preview.gif",
@@ -2705,8 +2705,8 @@
         },
         {
           "path": "to-do-list.ps1",
-          "size": 34961,
-          "sha256": "c9154c454af37f460b7e9bb63efba809e2a46ad7451e60e6c63c7c8f1045ee04"
+          "size": 37554,
+          "sha256": "5df3ad791a05dc7e30d7a37d95b5a602a3195e816d050f0b69dd6c311f46d36c"
         }
       ],
       "preview": "preview.gif"
@@ -3031,18 +3031,18 @@
     {
       "id": "year-in-pixels",
       "name": "Year in pixels",
-      "description": "One colored dot for every day: how you felt, or how warm it was in your city. Two styles.",
+      "description": "One colored dot for every day: how you felt, with a button for each mood, or how warm it was in your city. Two styles.",
       "category": "Time and weather",
       "author": "Pixoo Faces",
       "kind": "script",
       "added": "2027-01-01",
-      "revision": 1,
+      "revision": 2,
       "needs": [],
       "files": [
         {
           "path": "face.json",
-          "size": 3734,
-          "sha256": "0a59a0f5da890b8232359bc0697accfbeb8115d0a38e8e611c17a3be970641bf"
+          "size": 4589,
+          "sha256": "abc65ac79ed163ae643e38f3c49f309398f9aac4b24266fe40ef8a96e746501a"
         },
         {
           "path": "preview.gif",
@@ -3061,8 +3061,8 @@
         },
         {
           "path": "year-in-pixels.ps1",
-          "size": 36647,
-          "sha256": "49145932c5f2dfbe2b7130ee6a7327fbc2ae9285f737dce78170891af9bfcae0"
+          "size": 39501,
+          "sha256": "e65ed3b99de35811391ebf148b8f428a2949614972d498195b0d91cc9dfdfbc2"
         }
       ],
       "preview": "preview.gif"

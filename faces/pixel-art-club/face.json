@@ -12,6 +12,13 @@
       "help": "Free from makapix.club. Open the guide for the steps."
     }
   ],
+  "live": true,
+  "buttons": [
+    {
+      "label": "Next picture",
+      "press": "NEXT"
+    }
+  ],
   "settings": [
     {
       "name": "FEED",
