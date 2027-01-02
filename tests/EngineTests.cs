@@ -12,6 +12,8 @@ static class EngineTests {
         public void Dispose() { if (C != null) C.Dispose(); P.Dispose(); Check("Pixoo commands were all valid: " + string.Join("; ", P.Errors), P.Errors.Count == 0); try { Directory.Delete(Dir, true); } catch (IOException) { } }
     }
     static void Until(string what, Func<bool> ok, int ms = 20000) { var t = Stopwatch.StartNew(); while (!ok()) { if (t.ElapsedMilliseconds > ms) throw new Exception("never happened: " + what); Thread.Sleep(20); } }
+    /// <summary>The text of a file a script may be writing right now; empty while it is blocked.</summary>
+    static string Calm(string path) { for (int i = 0; ; i++) try { using (var f = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))) return f.ReadToEnd(); } catch (IOException) { if (i == 40) return ""; Thread.Sleep(50); } }
     static void Check(string what, bool ok) { if (!ok) throw new Exception("wrong: " + what); }
     static void Png(string path, Color c, int size = 64) { using (var b = new Bitmap(size, size)) { using (var g = Graphics.FromImage(b)) g.Clear(c); b.Save(path, ImageFormat.Png); } }
     static bool Alive(int pid) { try { return !Process.GetProcessById(pid).HasExited; } catch (ArgumentException) { return false; } }
@@ -50,9 +52,9 @@ static class EngineTests {
         r.Script("tick", "{\"name\":\"Tick\",\"script\":\"run.ps1\"}", Paint + "$c=Start-Process ping.exe '-t','127.0.0.1' -WindowStyle Hidden -PassThru\n\"$PID $($c.Id)\"|Out-File -Encoding ascii '" + pids + "'\nPaint Blue\nStart-Sleep 1\nPaint Lime\nwhile($true){Start-Sleep 1}");
         r.Go(); r.Ready("tick"); Thread.Sleep(700); Check("nothing ran before being picked", !File.Exists(pids));
         r.C.ShowNow("tick"); Until("first picture", () => r.Shows(Color.Blue)); Until("second picture", () => r.Shows(Color.Lime));
-        var ids = File.ReadAllText(pids).Trim().Split(' ').Select(int.Parse).ToArray(); Check("both running", ids.All(Alive)); Check("no window", Process.GetProcessById(ids[0]).MainWindowHandle == IntPtr.Zero);
+        var ids = Calm(pids).Trim().Split(' ').Select(int.Parse).ToArray(); Check("both running", ids.All(Alive)); Check("no window", Process.GetProcessById(ids[0]).MainWindowHandle == IntPtr.Zero);
         r.C.ShowNow("red.png"); Check("script and child ended", !ids.Any(Alive)); Until("red", () => r.Shows(Color.Red)); Thread.Sleep(700); Check("old script cannot draw", r.Shows(Color.Red));
-        File.Delete(pids); r.C.ShowNow("tick"); Until("again", () => r.Shows(Color.Lime) && File.Exists(pids) && File.ReadAllText(pids).Trim().Contains(" ")); ids = File.ReadAllText(pids).Trim().Split(' ').Select(int.Parse).ToArray();
+        File.Delete(pids); r.C.ShowNow("tick"); Until("again", () => r.Shows(Color.Lime) && File.Exists(pids) && Calm(pids).Trim().Contains(" ")); ids = Calm(pids).Trim().Split(' ').Select(int.Parse).ToArray();
         r.C.Dispose(); Check("quit ends them", !ids.Any(Alive));
     } }
     static void Crashes() { using (var r = new Rig()) {
