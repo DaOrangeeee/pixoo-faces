@@ -9,7 +9,8 @@ $All = 'discord', 'twitch', 'youtube', 'nfl', 'college-football', 'college-baske
     'crypto-prices', 'stock-prices', 'headlines', 'free-games', 'rocket-launch', 'space-station',
     'whos-live', 'subscribers', 'standings', 'game-day',
     'focus-timer', 'time-flies', 'day-counter', 'drink-water', 'internet-check', 'exchange-rates',
-    'air-and-uv', 'earthquakes', 'on-this-day', 'planes-above', 'steam-players', 'github-stats', 'server-members'
+    'air-and-uv', 'earthquakes', 'on-this-day', 'planes-above', 'steam-players', 'github-stats', 'server-members',
+    'tiny-world', 'pixel-pet', 'scoreboard', 'to-do-list', 'year-in-pixels', 'smart-home', 'pixel-art-club'
 
 if ($UpdateTeams) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12

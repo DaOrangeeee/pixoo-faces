@@ -1,0 +1,11 @@
+{
+    "name":  "Neon ribbons",
+    "description":  "Glowing lines swing and fold over each other.",
+    "category":  "Art",
+    "picture":  "neon-ribbons.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

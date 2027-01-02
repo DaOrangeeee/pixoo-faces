@@ -1,0 +1,11 @@
+{
+    "name":  "Falling blocks",
+    "description":  "A block game that plays itself and always gets a perfect clear.",
+    "category":  "Art",
+    "picture":  "falling-blocks.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

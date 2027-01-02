@@ -1,0 +1,74 @@
+{
+  "name": "Year in pixels",
+  "description": "One colored dot for every day: how you felt, or how warm it was in your city. Two styles.",
+  "category": "Time and weather",
+  "script": "year-in-pixels.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "mood",
+      "options": [
+        {
+          "value": "mood",
+          "label": "Mood",
+          "picture": "styles/mood.png"
+        },
+        {
+          "value": "warmth",
+          "label": "Temperature",
+          "picture": "styles/warmth.png"
+        }
+      ]
+    },
+    {
+      "name": "MOOD",
+      "label": "Mood",
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "Add nothing"
+        },
+        {
+          "value": "great",
+          "label": "Great"
+        },
+        {
+          "value": "good",
+          "label": "Good"
+        },
+        {
+          "value": "okay",
+          "label": "Okay"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "bad",
+          "label": "Bad"
+        }
+      ],
+      "help": "Choose a mood and the day below, then save. Older days stay."
+    },
+    {
+      "name": "DAY",
+      "label": "For which day of the month",
+      "type": "number",
+      "default": "",
+      "help": "Like 14. Change it every day you add a mood."
+    },
+    {
+      "name": "CITY",
+      "label": "City, for the temperatures",
+      "type": "text",
+      "default": "",
+      "help": "Add the state or country if there are several, like Portland, Maine."
+    }
+  ]
+}

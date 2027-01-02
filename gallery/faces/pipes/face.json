@@ -1,0 +1,11 @@
+{
+    "name":  "Pipes",
+    "description":  "Shiny pipes grow until the screen is full, like on an old computer.",
+    "category":  "Art",
+    "picture":  "pipes.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

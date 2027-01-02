@@ -1,0 +1,18 @@
+SMART HOME
+
+This face shows lights, doors and temperatures from Home Assistant. It only reads.
+It never switches anything, and it only talks to the address you type.
+
+1. Open Home Assistant in your browser and click your name at the bottom left.
+2. Open the Security tab. At the bottom, under Long-lived access tokens,
+   click Create token. Give it a name, like Pixoo.
+3. Copy the long text and paste it in Pixoo Faces under Set up. Home Assistant
+   shows it only once.
+4. Type the address you use for Home Assistant, like homeassistant.local.
+   Without a port the face uses 8123.
+5. Type the names of up to six things, like light.kitchen. You find them in
+   Home Assistant under Settings, Devices & services, Entities.
+
+Good to know: this key can do everything your Home Assistant user can do.
+Make a separate user without administrator rights for it if you can.
+The app keeps the key encrypted on this PC.

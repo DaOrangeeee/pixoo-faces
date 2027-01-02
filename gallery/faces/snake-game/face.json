@@ -1,0 +1,11 @@
+{
+    "name":  "Snake",
+    "description":  "A snake that hunts apples, grows, and starts over.",
+    "category":  "Art",
+    "picture":  "snake-game.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

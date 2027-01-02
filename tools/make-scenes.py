@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import numpy as np
 from PIL import Image
 import kit
-for m in ('cosmos', 'space', 'night', 'cozy'):
+for m in ('cosmos', 'space', 'night', 'cozy', 'arcade'):
     if os.path.exists(os.path.join(HERE, 'scenes', m + '.py')): importlib.import_module(m)
 def write(path, frames, cs):
     """One color table for the whole loop, so colors never flicker. Written by hand to keep every frame complete."""
@@ -19,7 +19,7 @@ def write(path, frames, cs):
         d = lzw.lzw(f.tolist(), 8); o += b'\x21\xF9\x04\x04' + struct.pack('<H', cs) + b'\0\0\x2C' + struct.pack('<HHHHB', 0, 0, 64, 64, 0) + b'\x08' + b''.join(bytes([len(d[i:i + 255])]) + d[i:i + 255] for i in range(0, len(d), 255)) + b'\0'
     open(path, 'wb').write(o + b'\x3B'); return len(o)
 # how strongly the last step brings out small and large detail
-HOW = {'campfire': (.4, .15, 1.12), 'firefly-forest': (.35, .1, 1.12), 'night-train': (.35, .1, 1.1), 'lighthouse': (.4, .12, 1.12), 'window-cat': (.3, .08, 1.08), 'snowy-cabin': (.35, .1, 1.08), 'night-drive': (.35, .1, 1.15), 'noodle-bar': (.35, .1, 1.12), 'earth': (.9, .3, 1.15), 'aurora': (.7, .4, 1.2), 'gas-giant': (.8, .25, 1.2), 'rocket': (.35, .12, 1.12), 'astronaut': (.35, .12, 1.12), 'mars-base': (.35, .15, 1.1), 'warp-speed': (.3, .1, 1.2), 'solar-system': (.45, .15, 1.15), 'moonrise': (.6, .2, 1.1)}
+HOW = {**{n: (0, 0, 1, 0) for n in ('falling-blocks', 'snake-game', 'maze-chase', 'brick-breaker', 'pipes', 'bouncing-smile', 'neon-ribbons', 'code-rain')}, 'campfire': (.4, .15, 1.12), 'firefly-forest': (.35, .1, 1.12), 'night-train': (.35, .1, 1.1), 'lighthouse': (.4, .12, 1.12), 'window-cat': (.3, .08, 1.08), 'snowy-cabin': (.35, .1, 1.08), 'night-drive': (.35, .1, 1.15), 'noodle-bar': (.35, .1, 1.12), 'earth': (.9, .3, 1.15), 'aurora': (.7, .4, 1.2), 'gas-giant': (.8, .25, 1.2), 'rocket': (.35, .12, 1.12), 'astronaut': (.35, .12, 1.12), 'mars-base': (.35, .15, 1.1), 'warp-speed': (.3, .1, 1.2), 'solar-system': (.45, .15, 1.15), 'moonrise': (.6, .2, 1.1)}
 def some(job):
     """Draws a few frames of one scene."""
     name, which, n = job; draw = next(a for a in kit.ALL if a[0] == name)[5](); return [kit.crisp(np.clip(draw(f / n), 0, 1), *HOW.get(name, (.55, .25))).astype(np.float32) for f in which]

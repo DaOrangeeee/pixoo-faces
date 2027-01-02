@@ -1,0 +1,91 @@
+{
+    "name":  "Smart home",
+    "description":  "Lights, doors, locks and temperatures from Home Assistant. It only looks and never switches anything. Three styles.",
+    "category":  "Other",
+    "script":  "smart-home.ps1",
+    "preview":  "preview.gif",
+    "guide":  "READ ME.txt",
+    "keys":  [
+                 {
+                     "name":  "HOME_ACCESS",
+                     "label":  "Home Assistant key",
+                     "help":  "A long-lived access key. Open the guide for the steps."
+                 }
+             ],
+    "settings":  [
+                     {
+                         "name":  "ADDRESS",
+                         "label":  "Address of Home Assistant",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Like homeassistant.local or 192.168.1.20.",
+                         "required":  true
+                     },
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "house",
+                         "options":  [
+                                         {
+                                             "value":  "house",
+                                             "label":  "House",
+                                             "picture":  "styles/house.png"
+                                         },
+                                         {
+                                             "value":  "tiles",
+                                             "label":  "Tiles",
+                                             "picture":  "styles/tiles.png"
+                                         },
+                                         {
+                                             "value":  "list",
+                                             "label":  "List",
+                                             "picture":  "styles/list.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "THING1",
+                         "label":  "First thing",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Like light.kitchen or sensor.bedroom_temperature. The guide shows where to find the names.",
+                         "required":  true
+                     },
+                     {
+                         "name":  "THING2",
+                         "label":  "Second thing",
+                         "type":  "text",
+                         "default":  ""
+                     },
+                     {
+                         "name":  "THING3",
+                         "label":  "Third thing",
+                         "type":  "text",
+                         "default":  ""
+                     },
+                     {
+                         "name":  "THING4",
+                         "label":  "Fourth thing",
+                         "type":  "text",
+                         "default":  ""
+                     },
+                     {
+                         "name":  "THING5",
+                         "label":  "Fifth thing",
+                         "type":  "text",
+                         "default":  ""
+                     },
+                     {
+                         "name":  "THING6",
+                         "label":  "Sixth thing",
+                         "type":  "text",
+                         "default":  ""
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

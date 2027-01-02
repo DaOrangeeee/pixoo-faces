@@ -1,0 +1,62 @@
+{
+  "name": "Tiny world",
+  "description": "A tiny town, beach or mountain that has the same sun, moon, clouds, rain and snow as your city. Three places.",
+  "category": "Time and weather",
+  "script": "tiny-world.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "CITY",
+      "label": "City",
+      "type": "text",
+      "default": "",
+      "help": "Add the state or country if there are several, like Portland, Maine.",
+      "required": true
+    },
+    {
+      "name": "STYLE",
+      "label": "Place",
+      "type": "choice",
+      "default": "town",
+      "options": [
+        {
+          "value": "town",
+          "label": "Town",
+          "picture": "styles/town.png"
+        },
+        {
+          "value": "beach",
+          "label": "Beach",
+          "picture": "styles/beach.png"
+        },
+        {
+          "value": "mountain",
+          "label": "Mountain",
+          "picture": "styles/mountain.png"
+        }
+      ]
+    },
+    {
+      "name": "INFO",
+      "label": "Show the time and temperature",
+      "type": "switch",
+      "default": "1"
+    },
+    {
+      "name": "UNITS",
+      "label": "Temperature in",
+      "type": "choice",
+      "default": "f",
+      "options": [
+        {
+          "value": "f",
+          "label": "Fahrenheit"
+        },
+        {
+          "value": "c",
+          "label": "Celsius"
+        }
+      ]
+    }
+  ]
+}

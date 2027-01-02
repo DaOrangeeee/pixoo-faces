@@ -1,0 +1,11 @@
+{
+    "name":  "Maze chase",
+    "description":  "A small robot collects lights while three slimes are right behind it.",
+    "category":  "Art",
+    "picture":  "maze-chase.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

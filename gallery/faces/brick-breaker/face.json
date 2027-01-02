@@ -1,0 +1,11 @@
+{
+    "name":  "Brick breaker",
+    "description":  "Paddle, ball and bricks that burst, without anyone playing.",
+    "category":  "Art",
+    "picture":  "brick-breaker.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

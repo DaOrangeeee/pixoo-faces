@@ -61,16 +61,18 @@ Open **Get faces**, pick a category and choose **Add**. The face is then under *
 
 ![Night scenes and more useful faces](docs/useful-2.png)
 
+![Games, a tiny world, pets and more](docs/useful-3.png)
+
 ![The gallery with categories](docs/gallery.png)
 
 | Category | Faces |
 |---|---|
 | **Sports** | NFL, NBA, MLB, NHL, college football, men's and women's college basketball, standings, game day countdown |
 | **Chat and social** | Discord, Twitch chat, YouTube live chat, who's live on Twitch, YouTube subscribers, Discord members |
-| **Time and weather** | Clock, world clock, calendar, countdown, reminders, day counter, time flies, weather, weather warnings, air and sun, moon and sun |
-| **Games** | Minecraft server, Steam players, free games of the week |
-| **Other** | Focus timer, drink water, now playing, PC monitor, internet check, planes above, earthquakes, on this day, headlines, crypto and stock prices, exchange rates, GitHub stats, next rocket launch, space station |
-| **Art** | Campfire, night train, lighthouse, cat at the window, snowy cabin, night drive, northern lights, planets, a fireplace, an aquarium and more |
+| **Time and weather** | Clock, world clock, calendar, countdown, reminders, day counter, time flies, year in pixels, tiny world, weather, weather warnings, air and sun, moon and sun |
+| **Games** | Pixel pet, scoreboard, Minecraft server, Steam players, free games of the week |
+| **Other** | To-do list, focus timer, drink water, smart home, now playing, PC monitor, internet check, planes above, earthquakes, on this day, headlines, crypto and stock prices, exchange rates, GitHub stats, next rocket launch, space station |
+| **Art** | Games that play themselves, old screensavers, pixel art club, campfire, night train, lighthouse, cat at the window, snowy cabin, night drive, northern lights, planets, a fireplace, an aquarium and more |
 
 Faces from the community appear here too, with their maker's name. A person looks at each one before it is added. Something wrong with one? Open its **⋯** menu and choose **Report this face**.
 
@@ -82,10 +84,12 @@ Some faces need to know something first, like your city. Their card shows **Set 
 |---|---|
 | Clock | Nothing. You can pick colors and 12 or 24 hours |
 | Sports | Nothing. It shows all of today's games, or pick one team |
-| Weather, weather warnings, air and sun, moon and sun, planes above, world clock | Your city |
+| Tiny world, weather, weather warnings, air and sun, moon and sun, planes above, world clock | Your city |
 | Countdown, day counter, reminders | The date, or what to remember |
-| Focus timer, drink water, time flies, now playing, PC monitor, internet check, headlines, crypto prices, exchange rates, on this day, earthquakes, free games, rocket launch, space station | Nothing |
+| Pixel pet, scoreboard, to-do list, year in pixels, focus timer, drink water, time flies, now playing, PC monitor, internet check, headlines, crypto prices, exchange rates, on this day, earthquakes, free games, rocket launch, space station | Nothing |
 | Steam players, GitHub stats, Discord members | The game, the project or an invite link |
+| Smart home | The address of Home Assistant and a key from it |
+| Pixel art club | A free key from makapix.club |
 | Standings, game day | Your league or team |
 | Who's live | The names of the streamers. No Twitch account needed |
 | Calendar | The private link of your Google, Outlook or Apple calendar. About 2 minutes |

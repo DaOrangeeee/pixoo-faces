@@ -1,0 +1,11 @@
+{
+    "name":  "Bouncing smile",
+    "description":  "A smile floats from edge to edge and changes color at every bump.",
+    "category":  "Art",
+    "picture":  "bouncing-smile.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

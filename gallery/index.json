@@ -118,6 +118,54 @@
       "preview": "aurora.gif"
     },
     {
+      "id": "bouncing-smile",
+      "name": "Bouncing smile",
+      "description": "A smile floats from edge to edge and changes color at every bump.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "bouncing-smile.gif",
+          "size": 60208,
+          "sha256": "07f5f26f1ecad0d4f734700e9538296984d789b1247602fd9d6458eeb52383a2"
+        },
+        {
+          "path": "face.json",
+          "size": 340,
+          "sha256": "2e58cf5e4ba8cac9cd6d53dd26995bde82510026ab115d7d7780ffc66d668510"
+        }
+      ],
+      "preview": "bouncing-smile.gif"
+    },
+    {
+      "id": "brick-breaker",
+      "name": "Brick breaker",
+      "description": "Paddle, ball and bricks that burst, without anyone playing.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "brick-breaker.gif",
+          "size": 43919,
+          "sha256": "ef262709c093ebbf4ce9bc2fbfeb439fd742268ea435497dede000f2e6967c17"
+        },
+        {
+          "path": "face.json",
+          "size": 332,
+          "sha256": "cba5fe8d6b485967fe2be98eef5300aab4d81c56923a52d568cd54063e3fbcb2"
+        }
+      ],
+      "preview": "brick-breaker.gif"
+    },
+    {
       "id": "calendar",
       "name": "Calendar",
       "description": "The next events of your Google, Outlook or Apple calendar, with a pop-up before they start. Needs a private link; the guide shows where to find it. Three styles.",
@@ -250,6 +298,30 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "code-rain",
+      "name": "Code rain",
+      "description": "Green signs pour down the screen.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "code-rain.gif",
+          "size": 52356,
+          "sha256": "2bb4ec32e14ad9963a9170c01cf5ce0e1d2dfb42a4d5216e558fd3eeb2670e1c"
+        },
+        {
+          "path": "face.json",
+          "size": 298,
+          "sha256": "88367b18697dc38c26990767d02e568a515680efa3b0cde2c9876937eecf69f5"
+        }
+      ],
+      "preview": "code-rain.gif"
     },
     {
       "id": "college-basketball",
@@ -743,6 +815,30 @@
       "preview": "preview.gif"
     },
     {
+      "id": "falling-blocks",
+      "name": "Falling blocks",
+      "description": "A block game that plays itself and always gets a perfect clear.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 338,
+          "sha256": "9caabd1f39893209cb4954091741e8cf0cb0091b9e055c84f174d6a73c8c6209"
+        },
+        {
+          "path": "falling-blocks.gif",
+          "size": 28298,
+          "sha256": "9fb1fba0379126f7223e524c30a895c716b8f4f5f67b70e326d01ce749db1bcd"
+        }
+      ],
+      "preview": "falling-blocks.gif"
+    },
+    {
       "id": "firefly-forest",
       "name": "Firefly forest",
       "description": "Fireflies dance between glowing mushrooms in a moonlit forest.",
@@ -1117,6 +1213,30 @@
       "preview": "mars-base.gif"
     },
     {
+      "id": "maze-chase",
+      "name": "Maze chase",
+      "description": "A small robot collects lights while three slimes are right behind it.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 336,
+          "sha256": "3eb5ebe4a03d580a33191149c3417cb8849ec1b33ecafc0d574f4d52adf6cf96"
+        },
+        {
+          "path": "maze-chase.gif",
+          "size": 66343,
+          "sha256": "f790e52b4225be84badf56562a67b75475005966bd05a4e7f3aa902816b46305"
+        }
+      ],
+      "preview": "maze-chase.gif"
+    },
+    {
       "id": "milky-way",
       "name": "Milky Way",
       "description": "The Milky Way over a quiet mountain lake, with a shooting star now and then.",
@@ -1369,6 +1489,30 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "neon-ribbons",
+      "name": "Neon ribbons",
+      "description": "Glowing lines swing and fold over each other.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 316,
+          "sha256": "42bfcdc4b13c1bd3110511c4bcbdf8ff828d8af313fcc72b84643494f62c9016"
+        },
+        {
+          "path": "neon-ribbons.gif",
+          "size": 121751,
+          "sha256": "11f35af417ba6fce30ba541c1ed3ee219da30b8bf70896b42a929fadffdcb604"
+        }
+      ],
+      "preview": "neon-ribbons.gif"
     },
     {
       "id": "nfl",
@@ -1693,6 +1837,110 @@
       "preview": "preview.gif"
     },
     {
+      "id": "pipes",
+      "name": "Pipes",
+      "description": "Shiny pipes grow until the screen is full, like on an old computer.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 324,
+          "sha256": "1f0c3130cad17494d01bc64d406fa1afea313bfdad5ea4bfe17ebcdf269003e0"
+        },
+        {
+          "path": "pipes.gif",
+          "size": 39555,
+          "sha256": "b4e3eebac42c062b59f2ad564b41e06ce23a718e04571aa22ca23547cee19f2a"
+        }
+      ],
+      "preview": "pipes.gif"
+    },
+    {
+      "id": "pixel-art-club",
+      "name": "Pixel art club",
+      "description": "New pixel art by the artists of Makapix Club, with their names. Needs a free key from makapix.club.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [
+        "Makapix player key"
+      ],
+      "files": [
+        {
+          "path": "READ ME.txt",
+          "size": 564,
+          "sha256": "711075f8e4254d964926269f916b44d8dbfe94bc424f9a2ae2e4ba2ba2ce6527"
+        },
+        {
+          "path": "face.json",
+          "size": 2751,
+          "sha256": "55978945ac00be95c730190dd4577385bb978e2939e24d6bd830fdfdc3b6d903"
+        },
+        {
+          "path": "pixel-art-club.ps1",
+          "size": 35237,
+          "sha256": "58e138357df78b0261403da89db17711935b2e56ad5b53d3f738a50123d51414"
+        },
+        {
+          "path": "preview.gif",
+          "size": 3805,
+          "sha256": "3d42823a3d2a666a68fc51c56e2ff9e9837902c3036983d1cdc0dcfdce42bfe8"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "pixel-pet",
+      "name": "Pixel pet",
+      "description": "A pet that sleeps, eats, plays and grows up over the weeks. Choose a cat, a dog or a dragon.",
+      "category": "Games",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 2828,
+          "sha256": "df0c3541a0efc394e5c046faf0c2b32ca04ee41d16742c7bec6c5d523aca7002"
+        },
+        {
+          "path": "pixel-pet.ps1",
+          "size": 40856,
+          "sha256": "041668c463de3504eb54e62a2d6973a597aa3956ea064033d41804f059c3bda2"
+        },
+        {
+          "path": "preview.gif",
+          "size": 4771,
+          "sha256": "681cce49c3a292b36a453e4e54dd5a7dee02319244a174d833f8dfc05f260f0e"
+        },
+        {
+          "path": "styles/cat.png",
+          "size": 2189,
+          "sha256": "363e01ee1b6ba18dc43fec198a350813e9dc2d276f44e7771c6ef1aebdad0c94"
+        },
+        {
+          "path": "styles/dog.png",
+          "size": 2198,
+          "sha256": "51f6dc452637018ca868555d57c0770318cf44f32b3bfa9ab909c6b93450acc2"
+        },
+        {
+          "path": "styles/dragon.png",
+          "size": 2574,
+          "sha256": "bb62b73e84fd93870aa93b475255fb68669db7827e46b17df9725e8689e70954"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "planes-above",
       "name": "Planes above",
       "description": "The planes around your city right now: flight, airline and height. Three styles.",
@@ -1897,6 +2145,50 @@
       "preview": "saturn.gif"
     },
     {
+      "id": "scoreboard",
+      "name": "Scoreboard",
+      "description": "Points for two to four players on game night. Change them under Set up. Three styles.",
+      "category": "Games",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 3827,
+          "sha256": "c716eabf7f76d98be5608c84821992158342bcbe7d576c82d1c5a7dfe7276178"
+        },
+        {
+          "path": "preview.gif",
+          "size": 4443,
+          "sha256": "7e9e459dd7bf9d9851f7dba9201dfe8d15a07c37b2ea292c4a8fa9c3edbd7312"
+        },
+        {
+          "path": "scoreboard.ps1",
+          "size": 35433,
+          "sha256": "9b53140e1c2da6e4abe4f58203a105801ff4a38e73ebab5180941111c5a22714"
+        },
+        {
+          "path": "styles/chalk.png",
+          "size": 829,
+          "sha256": "aa5177d3cbfd675309fe4e8c83c850188eb457677a99866a2b07ca8a486aba80"
+        },
+        {
+          "path": "styles/split.png",
+          "size": 1469,
+          "sha256": "9d548dec823ea1e0f2b3b49fd2651d0d642f7f0920642e4bb2d9cd4cffac3f2b"
+        },
+        {
+          "path": "styles/stadium.png",
+          "size": 1043,
+          "sha256": "2145ebfee1693bc058d55642535c0f3165e918bd31266193f7330fba97b48df6"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "server-members",
       "name": "Discord members",
       "description": "The members of a Discord server and how many are online, with a pop-up for new ones. No bot needed. Two styles.",
@@ -1934,6 +2226,81 @@
         }
       ],
       "preview": "preview.gif"
+    },
+    {
+      "id": "smart-home",
+      "name": "Smart home",
+      "description": "Lights, doors, locks and temperatures from Home Assistant. It only looks and never switches anything. Three styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [
+        "Home Assistant key"
+      ],
+      "files": [
+        {
+          "path": "READ ME.txt",
+          "size": 912,
+          "sha256": "5fdf5010579fa96d5387e103c13b3fad1dcea9ccef107ab6ba1e8466960dd4b6"
+        },
+        {
+          "path": "face.json",
+          "size": 3859,
+          "sha256": "1135ef54a9b06aefd5a1784368bb7b60fd34ba3d0224dc3701c35a4d00c2a987"
+        },
+        {
+          "path": "preview.gif",
+          "size": 3713,
+          "sha256": "ab804e9c9bbc6962c3cf043073a3bd7a3e19bbd8c210bc3e820bd2ba8be98e36"
+        },
+        {
+          "path": "smart-home.ps1",
+          "size": 39096,
+          "sha256": "e751d0770cb14dc8d345d3184642ab9e670a004ffd2ec43f7e94b34016e5a9f7"
+        },
+        {
+          "path": "styles/house.png",
+          "size": 2151,
+          "sha256": "b3ed778ec9733dbe9d677e4af20dc2ed13ae1a090f957861a06776deba00b383"
+        },
+        {
+          "path": "styles/list.png",
+          "size": 1020,
+          "sha256": "0b485e6b144341689f3c3d61eb9db62b1b67126039c9788a5dfa54feff2c5f0b"
+        },
+        {
+          "path": "styles/tiles.png",
+          "size": 1164,
+          "sha256": "2ec4c5cd6f4e5b381a89d80af87a9a3a1e02cbd180f6814d9c49d7c6e8eddb02"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "snake-game",
+      "name": "Snake",
+      "description": "A snake that hunts apples, grows, and starts over.",
+      "category": "Art",
+      "author": "Pixoo Faces",
+      "kind": "animation",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 312,
+          "sha256": "e0e92a34acab296c2fce1592ea12c01f723293854b8a8e9237717da04ee5c5b2"
+        },
+        {
+          "path": "snake-game.gif",
+          "size": 19070,
+          "sha256": "55d1432f6d3def350716556b34efc1890a61e4e6a1a6c1858f2b9eafefe3430c"
+        }
+      ],
+      "preview": "snake-game.gif"
     },
     {
       "id": "snowy-cabin",
@@ -2257,6 +2624,94 @@
       "preview": "preview.gif"
     },
     {
+      "id": "tiny-world",
+      "name": "Tiny world",
+      "description": "A tiny town, beach or mountain that has the same sun, moon, clouds, rain and snow as your city. Three places.",
+      "category": "Time and weather",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 3031,
+          "sha256": "c8877df5822b97292861acf3b1d5f2363b045f816bb12e9d1a39213d01421088"
+        },
+        {
+          "path": "preview.gif",
+          "size": 5230,
+          "sha256": "e25b8f784da06484a025dce7850b3ad361a6ceba98e770b3582b4ed384b3653b"
+        },
+        {
+          "path": "styles/beach.png",
+          "size": 1995,
+          "sha256": "12ff4ffdf7f88fa1017e385d76f220c79b096604494e154f691cef4538f0ac9d"
+        },
+        {
+          "path": "styles/mountain.png",
+          "size": 2430,
+          "sha256": "0e989ab73ff2740fbf870528562777a0fd3fc54835c7c22780406ef0a112191c"
+        },
+        {
+          "path": "styles/town.png",
+          "size": 2055,
+          "sha256": "3343dc1896ba38cd7f49f916b22f895013dfbc96cca75959405487925ba004d5"
+        },
+        {
+          "path": "tiny-world.ps1",
+          "size": 44688,
+          "sha256": "74fe3587ff73a8f464c53542eff9a65844817908095c5bf348a97062207f6417"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "to-do-list",
+      "name": "To-do list",
+      "description": "Up to five things to do. Check them off under Set up, and there is confetti at the end. Three styles.",
+      "category": "Other",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 4014,
+          "sha256": "a6d7dc5bec34d8f436809764745f8b1c3a754be8aeaaf60b75ddfeadde5803c3"
+        },
+        {
+          "path": "preview.gif",
+          "size": 2430,
+          "sha256": "51cb4bb7f557af4741216152c127f520b4ccca4da453d01177835baa356619ef"
+        },
+        {
+          "path": "styles/cards.png",
+          "size": 1024,
+          "sha256": "11d229740444af523159daf2361168581ecb388a4e652730e7ca2d1b3bfb8d2c"
+        },
+        {
+          "path": "styles/night.png",
+          "size": 938,
+          "sha256": "96bf44f3e51015caa8b3951babde2e2ba72a641fd77773699d5a37fea532a374"
+        },
+        {
+          "path": "styles/paper.png",
+          "size": 983,
+          "sha256": "5806d658452c6cc7746ba51272e75f4cad46ff728eba931bbecb8ffae0cfc3c7"
+        },
+        {
+          "path": "to-do-list.ps1",
+          "size": 34961,
+          "sha256": "c9154c454af37f460b7e9bb63efba809e2a46ad7451e60e6c63c7c8f1045ee04"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
       "id": "twitch",
       "name": "Twitch chat",
       "description": "The newest messages in the chat of any Twitch channel. No account needed. Four styles.",
@@ -2569,6 +3024,45 @@
           "path": "world-clock.ps1",
           "size": 37678,
           "sha256": "6d963f7ec10fc1ceb371ae91354dc8e2a90c67f105dc231561380b3870cd4c84"
+        }
+      ],
+      "preview": "preview.gif"
+    },
+    {
+      "id": "year-in-pixels",
+      "name": "Year in pixels",
+      "description": "One colored dot for every day: how you felt, or how warm it was in your city. Two styles.",
+      "category": "Time and weather",
+      "author": "Pixoo Faces",
+      "kind": "script",
+      "added": "2027-01-01",
+      "revision": 1,
+      "needs": [],
+      "files": [
+        {
+          "path": "face.json",
+          "size": 3734,
+          "sha256": "0a59a0f5da890b8232359bc0697accfbeb8115d0a38e8e611c17a3be970641bf"
+        },
+        {
+          "path": "preview.gif",
+          "size": 4000,
+          "sha256": "912c7b9115ffca37de4a68a21f1a43cf5cadc2db094b1a845139eeb7d16796f7"
+        },
+        {
+          "path": "styles/mood.png",
+          "size": 1209,
+          "sha256": "a9787a61bec7be7a03ef112c5181381c4879c7a267d55cf331c705dd0dda4d4d"
+        },
+        {
+          "path": "styles/warmth.png",
+          "size": 1901,
+          "sha256": "d69f0df4d2a80ab05d4567521d9ffd9722a8b268e865644d05c36bf4bf57cf57"
+        },
+        {
+          "path": "year-in-pixels.ps1",
+          "size": 36647,
+          "sha256": "49145932c5f2dfbe2b7130ee6a7327fbc2ae9285f737dce78170891af9bfcae0"
         }
       ],
       "preview": "preview.gif"

@@ -1,0 +1,94 @@
+{
+  "name": "To-do list",
+  "description": "Up to five things to do. Check them off under Set up, and there is confetti at the end. Three styles.",
+  "category": "Other",
+  "script": "to-do-list.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Style",
+      "type": "choice",
+      "default": "paper",
+      "options": [
+        {
+          "value": "paper",
+          "label": "Paper",
+          "picture": "styles/paper.png"
+        },
+        {
+          "value": "night",
+          "label": "Night",
+          "picture": "styles/night.png"
+        },
+        {
+          "value": "cards",
+          "label": "Cards",
+          "picture": "styles/cards.png"
+        }
+      ]
+    },
+    {
+      "name": "TASK1",
+      "label": "First task",
+      "type": "text",
+      "default": "",
+      "help": "Short ones fit best, like Call mom.",
+      "required": true
+    },
+    {
+      "name": "DONE1",
+      "label": "Done",
+      "type": "switch",
+      "default": "0"
+    },
+    {
+      "name": "TASK2",
+      "label": "Second task",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "name": "DONE2",
+      "label": "Done",
+      "type": "switch",
+      "default": "0"
+    },
+    {
+      "name": "TASK3",
+      "label": "Third task",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "name": "DONE3",
+      "label": "Done",
+      "type": "switch",
+      "default": "0"
+    },
+    {
+      "name": "TASK4",
+      "label": "Fourth task",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "name": "DONE4",
+      "label": "Done",
+      "type": "switch",
+      "default": "0"
+    },
+    {
+      "name": "TASK5",
+      "label": "Fifth task",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "name": "DONE5",
+      "label": "Done",
+      "type": "switch",
+      "default": "0"
+    }
+  ]
+}

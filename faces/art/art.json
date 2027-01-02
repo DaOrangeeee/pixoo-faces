@@ -11,9 +11,21 @@
     "name": "Northern lights",
     "description": "Green and violet lights dance over snowy mountains and a frozen lake."
   },
+  "bouncing-smile": {
+    "name": "Bouncing smile",
+    "description": "A smile floats from edge to edge and changes color at every bump."
+  },
+  "brick-breaker": {
+    "name": "Brick breaker",
+    "description": "Paddle, ball and bricks that burst, without anyone playing."
+  },
   "campfire": {
     "name": "Campfire",
     "description": "A crackling campfire beside a tent, under the pines and the stars."
+  },
+  "code-rain": {
+    "name": "Code rain",
+    "description": "Green signs pour down the screen."
   },
   "deep-space": {
     "name": "Deep space",
@@ -22,6 +34,10 @@
   "earth": {
     "name": "Earth",
     "description": "Our planet turning in the sunlight, with clouds and city lights at night."
+  },
+  "falling-blocks": {
+    "name": "Falling blocks",
+    "description": "A block game that plays itself and always gets a perfect clear."
   },
   "firefly-forest": {
     "name": "Firefly forest",
@@ -43,6 +59,10 @@
     "name": "Mars base",
     "description": "Evening at a small base on Mars, with a rover on patrol."
   },
+  "maze-chase": {
+    "name": "Maze chase",
+    "description": "A small robot collects lights while three slimes are right behind it."
+  },
   "milky-way": {
     "name": "Milky Way",
     "description": "The Milky Way over a quiet mountain lake, with a shooting star now and then."
@@ -50,6 +70,10 @@
   "moonrise": {
     "name": "Moon over the sea",
     "description": "A huge moon behind drifting clouds, with its light on the waves."
+  },
+  "neon-ribbons": {
+    "name": "Neon ribbons",
+    "description": "Glowing lines swing and fold over each other."
   },
   "night-drive": {
     "name": "Night drive",
@@ -63,6 +87,10 @@
     "name": "Noodle bar",
     "description": "Steam and neon at a tiny street kitchen on a rainy night."
   },
+  "pipes": {
+    "name": "Pipes",
+    "description": "Shiny pipes grow until the screen is full, like on an old computer."
+  },
   "rainy-city": {
     "name": "Rainy city",
     "description": "Neon and headlights on a wet street at night."
@@ -74,6 +102,10 @@
   "saturn": {
     "name": "Saturn",
     "description": "The ringed planet with its shadow falling across thousands of icy rings."
+  },
+  "snake-game": {
+    "name": "Snake",
+    "description": "A snake that hunts apples, grows, and starts over."
   },
   "snowy-cabin": {
     "name": "Snowy cabin",

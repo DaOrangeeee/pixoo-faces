@@ -1,0 +1,65 @@
+{
+    "name":  "Pixel art club",
+    "description":  "New pixel art by the artists of Makapix Club, with their names. Needs a free key from makapix.club.",
+    "category":  "Art",
+    "script":  "pixel-art-club.ps1",
+    "preview":  "preview.gif",
+    "guide":  "READ ME.txt",
+    "keys":  [
+                 {
+                     "name":  "MAKAPIX_ACCESS",
+                     "label":  "Makapix player key",
+                     "help":  "Free from makapix.club. Open the guide for the steps."
+                 }
+             ],
+    "settings":  [
+                     {
+                         "name":  "FEED",
+                         "label":  "Which art",
+                         "type":  "choice",
+                         "default":  "promoted",
+                         "options":  [
+                                         {
+                                             "value":  "promoted",
+                                             "label":  "Recommended"
+                                         },
+                                         {
+                                             "value":  "all",
+                                             "label":  "Everything"
+                                         },
+                                         {
+                                             "value":  "hashtag",
+                                             "label":  "One hashtag"
+                                         },
+                                         {
+                                             "value":  "by_user",
+                                             "label":  "One artist"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "WORD",
+                         "label":  "Hashtag or artist",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Only for the last two choices."
+                     },
+                     {
+                         "name":  "MINUTES",
+                         "label":  "Minutes until the next one",
+                         "type":  "number",
+                         "default":  "15"
+                     },
+                     {
+                         "name":  "CREDIT",
+                         "label":  "Show the name of the artist",
+                         "type":  "switch",
+                         "default":  "1"
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

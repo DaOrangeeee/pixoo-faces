@@ -1,0 +1,60 @@
+{
+  "name": "Pixel pet",
+  "description": "A pet that sleeps, eats, plays and grows up over the weeks. Choose a cat, a dog or a dragon.",
+  "category": "Games",
+  "script": "pixel-pet.ps1",
+  "preview": "preview.gif",
+  "settings": [
+    {
+      "name": "STYLE",
+      "label": "Pet",
+      "type": "choice",
+      "default": "cat",
+      "options": [
+        {
+          "value": "cat",
+          "label": "Cat",
+          "picture": "styles/cat.png"
+        },
+        {
+          "value": "dog",
+          "label": "Dog",
+          "picture": "styles/dog.png"
+        },
+        {
+          "value": "dragon",
+          "label": "Dragon",
+          "picture": "styles/dragon.png"
+        }
+      ]
+    },
+    {
+      "name": "NAME",
+      "label": "Name",
+      "type": "text",
+      "default": "",
+      "help": "Short names are easiest to read."
+    },
+    {
+      "name": "WAKE",
+      "label": "Wakes up at",
+      "type": "number",
+      "default": "7",
+      "help": "The hour, from 4 to 12."
+    },
+    {
+      "name": "BED",
+      "label": "Goes to bed at",
+      "type": "number",
+      "default": "22",
+      "help": "The hour, from 18 to 24. 22 is 10 in the evening."
+    },
+    {
+      "name": "BORN",
+      "label": "Birthday",
+      "type": "text",
+      "default": "",
+      "help": "Empty means the first day it was on your Pixoo."
+    }
+  ]
+}

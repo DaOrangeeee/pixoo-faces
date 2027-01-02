@@ -1,0 +1,14 @@
+PIXEL ART CLUB
+
+This face shows 64 x 64 pixel art from Makapix Club, a free community of pixel
+artists. Every picture belongs to its artist.
+
+1. Make a free account on https://makapix.club
+2. Open https://makapix.club/players and add a player. It gives you a key for it.
+3. Copy the key and paste it in Pixoo Faces under Set up.
+
+Use a player key only, never your password. The app keeps the key encrypted
+on this PC and only sends it to makapix.club.
+
+With Everything you see all new art, also art that nobody has looked at yet.
+Recommended is the calmer choice.

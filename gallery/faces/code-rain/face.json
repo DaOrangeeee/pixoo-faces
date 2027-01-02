@@ -1,0 +1,11 @@
+{
+    "name":  "Code rain",
+    "description":  "Green signs pour down the screen.",
+    "category":  "Art",
+    "picture":  "code-rain.gif",
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}

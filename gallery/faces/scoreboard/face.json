@@ -1,0 +1,93 @@
+{
+    "name":  "Scoreboard",
+    "description":  "Points for two to four players on game night. Change them under Set up. Three styles.",
+    "category":  "Games",
+    "script":  "scoreboard.ps1",
+    "preview":  "preview.gif",
+    "settings":  [
+                     {
+                         "name":  "STYLE",
+                         "label":  "Style",
+                         "type":  "choice",
+                         "default":  "stadium",
+                         "options":  [
+                                         {
+                                             "value":  "stadium",
+                                             "label":  "Stadium",
+                                             "picture":  "styles/stadium.png"
+                                         },
+                                         {
+                                             "value":  "chalk",
+                                             "label":  "Chalkboard",
+                                             "picture":  "styles/chalk.png"
+                                         },
+                                         {
+                                             "value":  "split",
+                                             "label":  "Big colors",
+                                             "picture":  "styles/split.png"
+                                         }
+                                     ]
+                     },
+                     {
+                         "name":  "GAME",
+                         "label":  "Game",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Like Ping pong. Can stay empty."
+                     },
+                     {
+                         "name":  "NAME1",
+                         "label":  "First player",
+                         "type":  "text",
+                         "default":  "HOME"
+                     },
+                     {
+                         "name":  "POINTS1",
+                         "label":  "Points",
+                         "type":  "number",
+                         "default":  "0"
+                     },
+                     {
+                         "name":  "NAME2",
+                         "label":  "Second player",
+                         "type":  "text",
+                         "default":  "GUEST"
+                     },
+                     {
+                         "name":  "POINTS2",
+                         "label":  "Points",
+                         "type":  "number",
+                         "default":  "0"
+                     },
+                     {
+                         "name":  "NAME3",
+                         "label":  "Third player",
+                         "type":  "text",
+                         "default":  "",
+                         "help":  "Empty means nobody."
+                     },
+                     {
+                         "name":  "POINTS3",
+                         "label":  "Points",
+                         "type":  "number",
+                         "default":  "0"
+                     },
+                     {
+                         "name":  "NAME4",
+                         "label":  "Fourth player",
+                         "type":  "text",
+                         "default":  ""
+                     },
+                     {
+                         "name":  "POINTS4",
+                         "label":  "Points",
+                         "type":  "number",
+                         "default":  "0"
+                     }
+                 ],
+    "author":  "Pixoo Faces",
+    "gallery":  {
+                    "added":  "2027-01-01",
+                    "revision":  1
+                }
+}
